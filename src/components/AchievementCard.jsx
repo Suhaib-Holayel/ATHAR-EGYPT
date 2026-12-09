@@ -1,5 +1,5 @@
 import { MapPin, ShieldCheck } from 'lucide-react';
-import SectorGraphic from './SectorGraphic.jsx';
+import Media from './Media.jsx';
 import PillarBadge from './PillarBadge.jsx';
 import { useLang } from '../i18n.js';
 
@@ -13,7 +13,7 @@ export default function AchievementCard({ item, onOpen, highlighted }) {
     >
       <button onClick={() => onOpen(item)} className="flex h-full flex-col text-start" aria-haspopup="dialog">
         <div className="relative">
-          <SectorGraphic type={item.graphic} className="block aspect-[320/130] w-full" />
+          <Media item={item} className="block aspect-[2/1] w-full" />
           <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
             <PillarBadge pillar={item.pillar} onDark />
             <span

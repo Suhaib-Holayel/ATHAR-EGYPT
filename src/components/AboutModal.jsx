@@ -28,8 +28,8 @@ export default function AboutModal({ open, onClose }) {
       color: 'text-verified',
       title: tx('سياسة التحقق من المصادر الأولية', 'Primary-source verification policy'),
       body: tx(
-        'لا يُنشر أي إنجاز في «أثر» دون مصدر رسمي أولي. كل بطاقة مرتبطة مباشرةً بصفحة على موقع الهيئة العامة للاستعلامات (sis.gov.eg)، وتُنقل الأرقام كما وردت في المصدر أو في البيانات الحكومية المعلنة. لا روابط مخترعة، ولا صور من مصادر مجهولة — جميع الرسوم مرسومة برمجيًا داخل الموقع.',
-        'No milestone appears in Athar without a primary official source. Every card links directly to a page on the State Information Service website (sis.gov.eg), and figures are reported as published there or in official government statements. No invented links and no images of unknown origin — every graphic is drawn in code inside the site.'
+        'لا يُنشر أي إنجاز في «أثر» دون مصدر رسمي أولي. كل بطاقة مرتبطة مباشرةً بصفحة على موقع الهيئة العامة للاستعلامات (sis.gov.eg)، وتُنقل الأرقام كما وردت في المصدر أو في البيانات الحكومية المعلنة. لا روابط مخترعة، ولا صور من مصادر مجهولة: الصور الحقيقية مأخوذة من ويكيميديا كومنز بتراخيص حرة مع نسبتها لأصحابها، وما لا تتوفر له صورة حرة يُعرض برسم مُنفَّذ برمجيًا.',
+        'No milestone appears in Athar without a primary official source. Every card links directly to a page on the State Information Service website (sis.gov.eg), and figures are reported as published there or in official government statements. No invented links and no images of unknown origin: real photos come from Wikimedia Commons under free licences and are credited, and milestones without a free photo use artwork drawn in code.'
       ),
     },
     {

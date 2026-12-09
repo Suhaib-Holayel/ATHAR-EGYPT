@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, HeartHandshake, MapPin, ShieldCheck, X } from 'lucide-react';
-import SectorGraphic from './SectorGraphic.jsx';
+import Media, { PhotoCredit } from './Media.jsx';
 import PillarBadge from './PillarBadge.jsx';
 import { useLang } from '../i18n.js';
 
@@ -55,7 +55,7 @@ export default function DetailDrawer({ item, onClose }) {
         {shown && (
           <>
             <div className="relative shrink-0">
-              <SectorGraphic type={shown.graphic} className="block h-40 w-full sm:h-48" />
+              <Media item={shown} eager className="block h-48 w-full sm:h-60" />
               <button
                 ref={closeRef}
                 onClick={onClose}
@@ -70,6 +70,7 @@ export default function DetailDrawer({ item, onClose }) {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 pb-10 pt-6 sm:px-8">
+              <PhotoCredit image={shown.image} className="-mt-3 mb-3 block truncate" />
               <p className="flex items-center gap-1.5 text-sm font-semibold text-nile/55">
                 <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
                 {t(shown.location)}
