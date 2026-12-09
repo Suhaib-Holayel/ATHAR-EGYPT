@@ -15,8 +15,8 @@ export default function Footer({ onAbout }) {
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
             {tx(
-              'سجل رقمي موثق لإنجازات مصر — مشاركة في مسابقة «أبدع لوطنك 2» تحت شعار «مصر: هويتي وانتمائي وحلمي للمستقبل».',
-              'A verified digital chronicle of Egypt’s milestones — an entry to «Ibdaa Li Watanak 2» under the theme “Egypt: My Identity, My Belonging, and My Dream for the Future.”'
+              'سجل رقمي موثق لإنجازات مصر، مشاركة في مسابقة «أبدع لوطنك 2» تحت شعار «مصر: هويتي وانتمائي وحلمي للمستقبل».',
+              'A verified digital chronicle of Egypt’s milestones, an entry to «Ibdaa Li Watanak 2» under the theme “Egypt: My Identity, My Belonging, and My Dream for the Future.”'
             )}
           </p>
         </div>
@@ -32,8 +32,8 @@ export default function Footer({ onAbout }) {
           </button>
           <p className="mt-6 max-w-sm text-xs leading-relaxed text-white/40 lg:ms-auto">
             {tx(
-              'مشروع طلابي مستقل للمسابقة — ليس موقعًا رسميًا للقنصلية أو لأي جهة حكومية.',
-              'An independent student project — not an official website of the Consulate or any government body.'
+              'مشروع طلابي مستقل للمسابقة، ليس موقعًا رسميًا للقنصلية أو لأي جهة حكومية.',
+              'An independent student project, not an official website of the Consulate or any government body.'
             )}
           </p>
           <p className="mt-2 text-xs text-white/40">© {new Date().getFullYear()} ATHAR</p>

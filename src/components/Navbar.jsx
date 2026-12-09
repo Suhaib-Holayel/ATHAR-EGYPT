@@ -49,8 +49,8 @@ export default function Navbar({ onPillar, onAbout }) {
             </span>
             <span className="mt-1 hidden truncate text-[11px] font-semibold text-nile/55 sm:block">
               {tx(
-                'مشاركة مسابقة أبدع لوطنك 2 — القنصلية المصرية بجدة',
-                'Entry to «Ibdaa Li Watanak 2» — Consulate of Egypt in Jeddah'
+                'مشاركة مسابقة أبدع لوطنك 2، القنصلية المصرية بجدة',
+                'Entry to «Ibdaa Li Watanak 2»، Consulate of Egypt in Jeddah'
               )}
             </span>
           </span>
@@ -61,7 +61,7 @@ export default function Navbar({ onPillar, onAbout }) {
             <li key={l.key}>
               <button
                 onClick={l.action}
-                className="rounded-full px-3.5 py-2 text-sm font-semibold text-nile/75 transition hover:bg-nile/5 hover:text-nile"
+                className="rounded-sm px-3.5 py-2 text-sm font-semibold text-nile/75 transition hover:bg-nile/5 hover:text-nile"
               >
                 {l.label}
               </button>
@@ -72,14 +72,14 @@ export default function Navbar({ onPillar, onAbout }) {
         <div className="ms-auto flex items-center gap-2 lg:ms-2">
           <button
             onClick={onAbout}
-            className="hidden items-center gap-1.5 rounded-full border border-hairline bg-white px-3.5 py-2 text-sm font-semibold text-nile transition hover:border-gold sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-sm border border-hairline bg-white px-3.5 py-2 text-sm font-semibold text-nile transition hover:border-gold sm:inline-flex"
           >
             <Info className="h-4 w-4 text-gold" aria-hidden="true" />
             {tx('عن أثر والمنهجية', 'About & Methodology')}
           </button>
           <button
             onClick={toggleLang}
-            className="inline-flex items-center gap-1.5 rounded-full bg-nile px-3.5 py-2 text-sm font-bold text-white transition hover:bg-nile-700"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-nile px-3.5 py-2 text-sm font-bold text-white transition hover:bg-nile-700"
             aria-label={tx('Switch to English', 'التبديل إلى العربية')}
           >
             <Languages className="h-4 w-4 text-gold" aria-hidden="true" />

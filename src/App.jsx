@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LangContext } from './i18n.js';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
+import Corridor from './components/Corridor.jsx';
 import Explorer from './components/Explorer.jsx';
 import VisionWall from './components/VisionWall.jsx';
 import DetailDrawer from './components/DetailDrawer.jsx';
@@ -9,8 +10,8 @@ import AboutModal from './components/AboutModal.jsx';
 import Footer from './components/Footer.jsx';
 
 const TITLES = {
-  ar: 'أَثَر | ATHAR — أثر مصر: سجل الإنجاز الموثق',
-  en: "ATHAR | أَثَر — Egypt's Impact Chronicle",
+  ar: 'أَثَر | ATHAR | أثر مصر: سجل الإنجاز الموثق',
+  en: "ATHAR | أَثَر | Egypt's Impact Chronicle",
 };
 
 function initialLang() {
@@ -29,6 +30,7 @@ export default function App() {
   const [region, setRegion] = useState(null);
   const [active, setActive] = useState(null);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const corridor = useRef(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -44,13 +46,8 @@ export default function App() {
 
   const langValue = useMemo(() => ({ lang, setLang }), [lang]);
 
-  const scrollToExplore = () => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' });
-
-  const goPillar = (p) => {
-    setPillar(p);
-    setRegion(null);
-    scrollToExplore();
-  };
+  // Navbar pillars walk to that hall of the gallery; the index below keeps its own filters.
+  const goPillar = (p) => corridor.current?.goToHall(p);
 
   const closeDrawer = useCallback(() => setActive(null), []);
   const closeAbout = useCallback(() => setAboutOpen(false), []);
@@ -59,7 +56,8 @@ export default function App() {
     <LangContext.Provider value={langValue}>
       <Navbar onPillar={goPillar} onAbout={() => setAboutOpen(true)} />
       <main>
-        <Hero onExplore={scrollToExplore} />
+        <Hero onExplore={() => corridor.current?.goToStart()} />
+        <Corridor ref={corridor} onOpen={setActive} />
         <Explorer
           pillar={pillar}
           setPillar={setPillar}

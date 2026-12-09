@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, HeartHandshake, MapPin, ShieldCheck, X } from 'lucide-react';
+import { ExternalLink, MapPin, ShieldCheck, X } from 'lucide-react';
+import { MESSAGES } from '../data/messages.js';
 import Media, { PhotoCredit } from './Media.jsx';
 import PillarBadge from './PillarBadge.jsx';
 import { useLang } from '../i18n.js';
@@ -30,6 +31,7 @@ export default function DetailDrawer({ item, onClose }) {
   }, [open, onClose]);
 
   const hidden = isAr ? '-translate-x-full' : 'translate-x-full';
+  const msg = shown ? MESSAGES[shown.id] : null;
 
   return (
     <div
@@ -84,10 +86,38 @@ export default function DetailDrawer({ item, onClose }) {
 
               <p className="mt-5 text-base leading-loose text-nile/80">{t(shown.overview)}</p>
 
-              <h3 className="eyebrow mt-8">{tx('مؤشرات رئيسية', 'Key metrics')}</h3>
+              {shown.unique && (
+                <div className="mt-8 border-s-2 border-gold ps-5">
+                  <h3 className="font-display text-2xl text-nile">
+                    {tx('ما الذي يميزه', 'What makes it unique')}
+                  </h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {t(shown.unique).map((line) => (
+                      <li key={line} className="flex gap-3 text-[15px] leading-relaxed text-nile/80">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {msg && (
+                <div className="mt-8 border-t border-hairline pt-6">
+                  <h3 className="font-display text-2xl text-nile">
+                    {tx('الحجم بلغة قريبة منك', 'The scale, in everyday terms')}
+                  </h3>
+                  <p className="mt-2 text-[17px] font-semibold leading-relaxed text-nile">{t(msg.scale)}</p>
+                  <p className="mt-2 text-[11px] text-nile/45">
+                    {tx('تقدير مبسّط محسوب من الأرقام الرسمية.', 'A simplified estimate calculated from the official figures.')}
+                  </p>
+                </div>
+              )}
+
+              <h3 className="mt-8 border-t border-hairline pt-6 font-display text-2xl text-nile">{tx('مؤشرات رئيسية', 'Key metrics')}</h3>
               <dl className="mt-3 grid grid-cols-3 gap-2.5">
                 {shown.stats.map((s, i) => (
-                  <div key={i} className="hairline-card p-3.5">
+                  <div key={i} className="border-s border-gold/50 ps-3.5">
                     <dt className="sr-only">{t(s.label)}</dt>
                     <dd className="text-lg font-extrabold leading-tight text-nile sm:text-xl">{t(s.value)}</dd>
                     <dd className="mt-1 text-xs leading-snug text-nile/55">{t(s.label)}</dd>
@@ -95,15 +125,23 @@ export default function DetailDrawer({ item, onClose }) {
                 ))}
               </dl>
 
-              <div className="mt-6 rounded-2xl border border-gold/35 bg-gold-soft p-5">
-                <h3 className="flex items-center gap-2 text-sm font-extrabold text-gold-dark">
-                  <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+              <div className="mt-8 border-t border-hairline pt-6">
+                <h3 className="font-display text-2xl text-nile">
                   {tx('الأثر المجتمعي', 'Human Impact')}
                 </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-nile/85">{t(shown.impact)}</p>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-verified/30 bg-white p-5 shadow-card">
+              {msg && (
+                <div className="mt-8 border-t border-hairline pt-6">
+                  <h3 className="font-display text-2xl text-nile">
+                    {tx('لماذا يهم لمستقبل مصر المستدام', 'Why it matters for a sustainable Egypt')}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-nile/85">{t(msg.sustain)}</p>
+                </div>
+              )}
+
+              <div className="mt-10 border border-verified/40 bg-white p-5">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-verified/10">
                     <ShieldCheck className="h-6 w-6 text-verified" aria-hidden="true" />
@@ -115,7 +153,7 @@ export default function DetailDrawer({ item, onClose }) {
                     <p className="text-xs text-nile/55">
                       {tx('الناشر:', 'Publisher:')}{' '}
                       <span className="font-semibold text-nile/80">
-                        {shown.source.publisher.ar} — {shown.source.publisher.en}
+                        {shown.source.publisher.ar} · {shown.source.publisher.en}
                       </span>
                     </p>
                   </div>

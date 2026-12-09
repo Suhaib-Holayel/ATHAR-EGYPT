@@ -45,7 +45,7 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
   }, [base]);
 
   const tabs = [
-    { key: 'all', label: tx('الكل', 'All'), sub: tx(`${ACHIEVEMENTS.length} إنجازات`, `${ACHIEVEMENTS.length} milestones`) },
+    { key: 'all', label: tx('الكل', 'All'), sub: tx(`${ACHIEVEMENTS.length} إنجازًا`, `${ACHIEVEMENTS.length} milestones`) },
     ...Object.entries(PILLARS).map(([key, p]) => ({ key, label: t(p), sub: t(p.sub) })),
   ];
 
@@ -58,9 +58,8 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="eyebrow">{tx('الفصلان الأول والثاني — الأرشيف', 'Chapters I & II — The Archive')}</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-nile sm:text-5xl">
-              {tx('ثمانية إنجازات، ثمانية مصادر رسمية', 'Eight milestones, eight official sources')}
+              {tx('فهرس المعرض: ابحث وصفِّ', 'The gallery index: search and filter')}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-nile/65">
               {tx(
@@ -103,7 +102,7 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={tx('ابحث: أسوان، طاقة، Museum…', 'Search: Aswan, energy, متحف…')}
-              className="w-full rounded-full border border-hairline bg-white py-3 pe-10 ps-10 text-sm text-nile shadow-card placeholder:text-nile/35 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
+              className="w-full rounded-sm border border-hairline bg-white py-3 pe-10 ps-10 text-sm text-nile shadow-card placeholder:text-nile/35 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
             />
             {query && (
               <button
@@ -153,7 +152,7 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
                     setPillar('all');
                     setRegion(null);
                   }}
-                  className="mt-5 rounded-full bg-nile px-5 py-2.5 text-sm font-bold text-white"
+                  className="mt-5 rounded-sm bg-nile px-5 py-2.5 text-sm font-bold text-white"
                 >
                   {tx('إعادة ضبط الكل', 'Reset all filters')}
                 </button>

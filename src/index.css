@@ -2,6 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Brand tokens (from the brief), colours as RGB triplets so Tailwind can apply opacity ---- */
+:root {
+  --c-alabaster: 250 249 246; /* #FAF9F6 canvas */
+  --c-nile: 11 31 58; /* #0B1F3A brand ink */
+  --c-nile-800: 19 43 77;
+  --c-nile-700: 28 58 99;
+  --c-vault: 5 14 28; /* gallery darkness */
+  --c-gold: 197 155 39; /* #C59B27 pharaonic gold */
+  --c-gold-dark: 138 106 20; /* gold for text on light (AA) */
+  --c-gold-soft: 246 239 217;
+  --c-verified: 5 150 105; /* #059669 */
+  --c-hairline: 229 231 235; /* #E5E7EB */
+  --font-sans: 'Cairo', system-ui, sans-serif;
+  --font-display: 'Amiri', 'Cairo', serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 200ms;
+  --nav-h: 72px;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -33,7 +52,7 @@
   }
 }
 
-/* Map pin pulse — transform-box makes SVG scale around the pin itself */
+/* Map pin pulse, transform-box makes SVG scale around the pin itself */
 .pin-pulse {
   transform-box: fill-box;
   transform-origin: center;

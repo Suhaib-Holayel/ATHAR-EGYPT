@@ -36,7 +36,7 @@ async function copyText(text) {
 function VisionCard({ v, onDelete, fresh }) {
   const { tx } = useLang();
   const [copied, setCopied] = useState(false);
-  const text = `«${v.dream}»\n— ${v.name}، ${v.city}\n#أثر_مصر #أبدع_لوطنك`;
+  const text = `«${v.dream}»\n, ${v.name}، ${v.city}\n#أثر_مصر #أبدع_لوطنك`;
 
   const copy = async () => {
     if (await copyText(text)) {
@@ -47,7 +47,7 @@ function VisionCard({ v, onDelete, fresh }) {
 
   return (
     <article
-      className={`relative flex flex-col rounded-2xl border-2 border-gold bg-white p-6 shadow-card ${
+      className={`relative flex flex-col rounded-2xl border border-gold bg-white p-6 shadow-card ${
         fresh ? 'animate-fade-up' : ''
       }`}
     >
@@ -57,7 +57,7 @@ function VisionCard({ v, onDelete, fresh }) {
           {tx('بطاقة رؤية أثر', 'Athar Vision Card')}
         </span>
         {v.sample && (
-          <span className="rounded-full bg-nile/5 px-2 py-0.5 text-[10px] font-bold text-nile/50">
+          <span className="rounded-sm bg-nile/5 px-2 py-0.5 text-[10px] font-bold text-nile/50">
             {tx('نموذج', 'Sample')}
           </span>
         )}
@@ -83,7 +83,7 @@ function VisionCard({ v, onDelete, fresh }) {
           )}
           <button
             onClick={copy}
-            className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-2 text-xs font-bold text-nile transition hover:border-gold"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-hairline px-3 py-2 text-xs font-bold text-nile transition hover:border-gold"
           >
             {copied ? <Check className="h-3.5 w-3.5 text-verified" /> : <Copy className="h-3.5 w-3.5 text-gold" />}
             {copied ? tx('تم النسخ', 'Copied') : tx('نسخ نص الرؤية', 'Copy vision text')}
@@ -105,7 +105,7 @@ export default function VisionWall() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(visions));
     } catch {
-      /* storage full or blocked — the wall still works for this visit */
+      /* storage full or blocked, the wall still works for this visit */
     }
   }, [visions]);
 
@@ -137,14 +137,13 @@ export default function VisionWall() {
     <section id="wall" className="border-t border-hairline py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="eyebrow">{tx('الفصل الثالث — حلمي للمستقبل', 'Chapter III — My Dream for the Future')}</p>
           <h2 className="mt-3 font-display text-4xl leading-tight text-nile sm:text-5xl">
-            {tx('جدار الرؤى: حلمي لمصر', 'The Vision Wall: My Dream for Egypt')}
+            {tx('القاعة الأخيرة: حلمي لمصر', 'The final hall: My Dream for Egypt')}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-nile/65">
             {tx(
-              'الإنجاز يبدأ بحلم. اكتب حلمك لمصر ليظهر فورًا على الجدار بطاقةَ رؤية بإطار ذهبي — إلى جانب أحلام شباب مصريين في جدة.',
-              'Every milestone starts as a dream. Write yours for Egypt and it appears instantly on the wall as a gold-framed vision card — beside the dreams of young Egyptians in Jeddah.'
+              'الإنجاز يبدأ بحلم. اكتب حلمك لمصر ليظهر فورًا على الجدار بطاقةَ رؤية بإطار ذهبي، إلى جانب أحلام شباب مصريين في جدة.',
+              'Every milestone starts as a dream. Write yours for Egypt and it appears instantly on the wall as a gold-framed vision card, beside the dreams of young Egyptians in Jeddah.'
             )}
           </p>
         </div>

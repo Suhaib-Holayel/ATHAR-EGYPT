@@ -1,5 +1,5 @@
-// Inline SVG header art for each achievement card — no external images.
-const G = '#C59B27';
+// Inline SVG art for milestones without a free photo. Gold comes from the brand token via currentColor.
+const G = 'currentColor';
 const W = 'rgba(255,255,255,0.85)';
 const F = 'rgba(255,255,255,0.12)';
 
@@ -123,6 +123,96 @@ const scenes = {
       <text x="260" y="30" fill={G} fontSize="11" fontWeight="700" textAnchor="middle">SA</text>
     </>
   ),
+  port: (
+    <>
+      <path d="M20 112 H300" stroke={W} strokeWidth="1" />
+      {[70, 130].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 112 V36 M${x - 10} 112 L${x} 70 L${x + 10} 112`} fill="none" stroke={W} strokeWidth="1.2" />
+          <path d={`M${x - 34} 36 H${x + 46} M${x + 20} 36 V58`} stroke={G} strokeWidth="2" />
+          <rect x={x + 14} y="58" width="12" height="7" fill={G} />
+        </g>
+      ))}
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2, 3, 4, 5].map((c) => (
+          <rect key={`${r}-${c}`} x={170 + c * 20} y={98 - r * 10} width="18" height="8" fill={(r + c) % 3 === 0 ? G : F} stroke={W} strokeWidth="0.6" />
+        ))
+      )}
+      <path d="M160 112 L172 124 H296 L306 112" fill="none" stroke={G} strokeWidth="1.6" />
+    </>
+  ),
+  canal: (
+    <>
+      <path d="M20 40 H300" stroke={W} strokeWidth="1" opacity="0.4" />
+      <path d="M132 40 L56 124 M188 40 L264 124" stroke={W} strokeWidth="1.2" />
+      <path d="M160 40 V124" stroke={G} strokeWidth="1" strokeDasharray="4 6" />
+      <path d="M152 56 H168 L166 62 H154 Z" fill={W} opacity="0.7" />
+      <rect x="146" y="80" width="28" height="14" fill={F} stroke={W} strokeWidth="1" />
+      <path d="M134 94 H186 L178 110 H142 Z" fill={G} />
+      <circle cx="252" cy="26" r="7" fill="none" stroke={G} strokeWidth="1.4" />
+    </>
+  ),
+  roads: (
+    <>
+      <path d="M20 96 H300" stroke={W} strokeWidth="9" opacity="0.18" />
+      <path d="M20 96 H300" stroke={G} strokeWidth="1.2" strokeDasharray="10 8" />
+      <path d="M50 126 Q160 10 270 126" fill="none" stroke={W} strokeWidth="9" opacity="0.18" />
+      <path d="M50 126 Q160 10 270 126" fill="none" stroke={W} strokeWidth="1.2" />
+      {[104, 160, 216].map((x) => (
+        <path key={x} d={`M${x} 96 V${x === 160 ? 70 : 84}`} stroke={W} strokeWidth="1.2" />
+      ))}
+    </>
+  ),
+  logistics: (
+    <>
+      <path d="M56 44 L122 92 L192 52 L252 96 L284 38 M122 92 L160 112 M192 52 L284 38" fill="none" stroke={W} strokeWidth="1.1" />
+      {[[56, 44], [122, 92], [192, 52], [252, 96], [284, 38], [160, 112]].map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="6" fill={G} stroke="rgb(var(--c-nile))" strokeWidth="2" />
+      ))}
+      {[[70, 60], [206, 66], [232, 104]].map(([x, y]) => (
+        <rect key={x} x={x} y={y} width="18" height="9" fill={F} stroke={W} strokeWidth="0.8" />
+      ))}
+    </>
+  ),
+  rail: (
+    <>
+      <path d="M20 100 H300" stroke={W} strokeWidth="2" />
+      {[70, 150, 230].map((x) => (
+        <path key={x} d={`M${x} 101 V124`} stroke={W} strokeWidth="1.2" />
+      ))}
+      <path d="M60 96 H214 Q250 96 262 84 Q240 62 200 62 H60 Z" fill={F} stroke={G} strokeWidth="1.8" />
+      {[76, 106, 136, 166].map((x) => (
+        <rect key={x} x={x} y="70" width="22" height="10" rx="1" fill={W} opacity="0.7" />
+      ))}
+      <path d="M204 70 Q226 70 240 82 H204 Z" fill={W} opacity="0.7" />
+      <path d="M18 70 H46 M10 82 H46 M26 58 H46" stroke={G} strokeWidth="1.2" />
+    </>
+  ),
+  gas: (
+    <>
+      <path d="M20 104 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke={W} strokeWidth="1" opacity="0.5" />
+      <rect x="84" y="60" width="80" height="14" fill={F} stroke={W} strokeWidth="1.1" />
+      <path d="M94 74 V112 M154 74 V112 M94 92 L154 74 M154 92 L94 74" fill="none" stroke={W} strokeWidth="1.1" />
+      <path d="M112 60 V30 L140 60" fill="none" stroke={G} strokeWidth="1.6" />
+      <path d="M112 30 q-7 -11 0 -20 q7 9 0 20" fill={G} />
+      <path d="M200 92 H288 L278 106 H210 Z" fill={F} stroke={G} strokeWidth="1.5" />
+      {[222, 244, 266].map((x) => (
+        <path key={x} d={`M${x - 9} 92 a9 9 0 0 1 18 0`} fill={F} stroke={W} strokeWidth="1" />
+      ))}
+    </>
+  ),
+  nuclear: (
+    <>
+      <path d="M20 112 H300" stroke={W} strokeWidth="1" />
+      {[60, 122].map((x) => (
+        <path key={x} d={`M${x} 112 C${x + 8} 90 ${x + 8} 70 ${x + 3} 46 H${x + 37} C${x + 32} 70 ${x + 32} 90 ${x + 40} 112 Z`} fill={F} stroke={W} strokeWidth="1.2" />
+      ))}
+      <path d="M196 112 V80 a28 28 0 0 1 56 0 V112 Z" fill={F} stroke={G} strokeWidth="1.8" />
+      <circle cx="224" cy="82" r="5" fill={G} />
+      <rect x="260" y="86" width="30" height="26" fill={F} stroke={W} strokeWidth="1.1" />
+      <path d="M74 38 q6 -8 0 -16 M136 38 q6 -8 0 -16" fill="none" stroke={W} strokeWidth="1" opacity="0.5" />
+    </>
+  ),
   city: (
     <>
       {[
@@ -147,13 +237,13 @@ const scenes = {
 
 export default function SectorGraphic({ type, className = '' }) {
   return (
-    <svg viewBox="0 0 320 130" className={className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg viewBox="0 0 320 130" className={`text-gold ${className}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <pattern id={`grid-${type}`} width="16" height="16" patternUnits="userSpaceOnUse">
           <path d="M16 0 H0 V16" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
         </pattern>
       </defs>
-      <rect width="320" height="130" fill="#0B1F3A" />
+      <rect width="320" height="130" className="fill-nile" />
       <rect width="320" height="130" fill={`url(#grid-${type})`} />
       {scenes[type]}
     </svg>

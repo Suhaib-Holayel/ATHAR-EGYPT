@@ -7,7 +7,7 @@ export default function AchievementCard({ item, onOpen, highlighted }) {
   const { t, tx } = useLang();
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift ${
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-card transition-shadow duration-200 ease-out hover:shadow-lift ${
         highlighted ? 'border-gold ring-2 ring-gold/30' : 'border-hairline'
       }`}
     >
@@ -17,7 +17,7 @@ export default function AchievementCard({ item, onOpen, highlighted }) {
           <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
             <PillarBadge pillar={item.pillar} onDark />
             <span
-              className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur"
+              className="inline-flex items-center gap-1 rounded-sm bg-white/10 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur"
               title={tx('مصدر رسمي موثق', 'Verified official source')}
             >
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />

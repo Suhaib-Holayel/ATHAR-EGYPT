@@ -3,28 +3,34 @@ export default {
   content: { relative: true, files: ['./index.html', './src/**/*.{js,jsx}'] },
   theme: {
     extend: {
+      // Every brand value lives in CSS variables (src/index.css); Tailwind only points at them.
       colors: {
-        alabaster: '#FAF9F6',
+        alabaster: 'rgb(var(--c-alabaster) / <alpha-value>)',
         nile: {
-          DEFAULT: '#0B1F3A',
-          800: '#132B4D',
-          700: '#1C3A63',
+          DEFAULT: 'rgb(var(--c-nile) / <alpha-value>)',
+          800: 'rgb(var(--c-nile-800) / <alpha-value>)',
+          700: 'rgb(var(--c-nile-700) / <alpha-value>)',
         },
+        vault: 'rgb(var(--c-vault) / <alpha-value>)',
         gold: {
-          DEFAULT: '#C59B27',
-          dark: '#8A6A14',
-          soft: '#F6EFD9',
+          DEFAULT: 'rgb(var(--c-gold) / <alpha-value>)',
+          dark: 'rgb(var(--c-gold-dark) / <alpha-value>)',
+          soft: 'rgb(var(--c-gold-soft) / <alpha-value>)',
         },
-        verified: '#059669',
-        hairline: '#E5E7EB',
+        verified: 'rgb(var(--c-verified) / <alpha-value>)',
+        hairline: 'rgb(var(--c-hairline) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Cairo', 'system-ui', 'sans-serif'],
-        display: ['Amiri', 'Cairo', 'serif'],
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
       },
+      transitionTimingFunction: {
+        out: 'var(--ease-out)',
+      },
+      borderRadius: { sm: '1px', DEFAULT: '2px', md: '2px', lg: '2px', xl: '3px', '2xl': '3px', '3xl': '4px' },
       boxShadow: {
-        card: '0 1px 2px rgba(11,31,58,0.04), 0 8px 24px -12px rgba(11,31,58,0.12)',
-        lift: '0 2px 4px rgba(11,31,58,0.06), 0 24px 48px -16px rgba(11,31,58,0.22)',
+        card: '0 1px 0 rgb(11 31 58 / 0.03)',
+        lift: '0 18px 40px -24px rgb(11 31 58 / 0.35)',
       },
       keyframes: {
         fadeUp: {

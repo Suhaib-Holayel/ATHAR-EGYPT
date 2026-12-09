@@ -1,8 +1,8 @@
-# أَثَر | ATHAR — أثر مصر
+# أَثَر | ATHAR | أثر مصر
 
 **Egypt's Impact Chronicle.** An entry to the «أبدع لوطنك 2» programming competition (Consulate General of Egypt in Jeddah), under the theme «مصر: هويتي وانتمائي وحلمي للمستقبل».
 
-A bilingual (Arabic RTL / English LTR) chronicle of eight Egyptian milestones. Every milestone links to an official State Information Service source.
+A bilingual (Arabic RTL / English LTR) chronicle of fifteen Egyptian milestones. Every milestone links to an official State Information Service source.
 
 ## Run locally
 

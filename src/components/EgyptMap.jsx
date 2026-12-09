@@ -71,7 +71,7 @@ export default function EgyptMap({ selected, onSelect, counts }) {
         {selected && (
           <button
             onClick={() => onSelect(null)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold-soft px-3 py-1.5 text-xs font-bold text-gold-dark transition hover:bg-gold hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-gold/40 bg-gold-soft px-3 py-1.5 text-xs font-bold text-gold-dark transition hover:bg-gold hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             {tx('إعادة ضبط الخريطة', 'Reset map filter')}
@@ -148,13 +148,13 @@ export default function EgyptMap({ selected, onSelect, counts }) {
         )}
       </div>
 
-      {/* Accessible legend — doubles as a pin list on small screens */}
+      {/* Accessible legend, doubles as a pin list on small screens */}
       <ul className="flex flex-wrap gap-2 border-t border-hairline px-4 py-3.5">
         {Object.entries(REGIONS).map(([key, r]) => (
           <li key={key}>
             <button
               onClick={() => onSelect(selected === key ? null : key)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-xs font-semibold transition ${
                 selected === key
                   ? 'border-nile bg-nile text-white'
                   : 'border-hairline bg-white text-nile/75 hover:border-gold'

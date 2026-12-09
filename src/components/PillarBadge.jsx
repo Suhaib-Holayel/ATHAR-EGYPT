@@ -17,7 +17,7 @@ export default function PillarBadge({ pillar, onDark = false }) {
   const p = PILLARS[pillar];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+      className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-[11px] font-bold ${
         (onDark ? STYLES : STYLES_LIGHT)[pillar]
       }`}
     >
