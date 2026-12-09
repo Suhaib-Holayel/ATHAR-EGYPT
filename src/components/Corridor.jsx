@@ -1,9 +1,10 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowDown, BookOpen, MapPin, PenLine, ShieldCheck } from 'lucide-react';
+import { ArrowDown, BookOpen, ChevronLeft, ChevronRight, Lightbulb, MapPin, PenLine, ShieldCheck, ZoomIn } from 'lucide-react';
 import { ACHIEVEMENTS, PILLARS } from '../data/achievements.js';
 import Media from './Media.jsx';
 import { MESSAGES } from '../data/messages.js';
 import { useLang } from '../i18n.js';
+import { useViewer } from '../viewer.js';
 
 // The Athar Gallery: a dark exhibition corridor. Scrolling down moves the visitor sideways
 // through three halls (one per competition pillar); each milestone is a lit exhibit with a plaque.
@@ -25,10 +26,13 @@ const HALL_TEXT = {
 
 const HALLS = Object.keys(PILLARS).map((key) => ({
   key,
-  items: ACHIEVEMENTS.filter((a) => a.pillar === key),
+  items: ACHIEVEMENTS.filter((a) => a.pillar === key && a.featured),
 }));
-const TOTAL = ACHIEVEMENTS.length;
+const TOTAL = HALLS.reduce((n, h) => n + h.items.length, 0);
+const ALL = ACHIEVEMENTS.length;
 const pad = (n) => String(n).padStart(2, '0');
+// Sideways pixels travelled per pixel of vertical scroll: keeps the walk short.
+const SPEED = 1.7;
 
 function HallIntro({ hall, index, innerRef }) {
   const { t, tx } = useLang();
@@ -61,9 +65,10 @@ function HallIntro({ hall, index, innerRef }) {
 
 function Exhibit({ item, number, onOpen }) {
   const { t, tx } = useLang();
+  const view = useViewer();
   const lead = item.stats[0];
   return (
-    <article data-panel className="relative flex w-[min(80vw,460px)] shrink-0 flex-col justify-center">
+    <article data-panel data-n={number} className="relative flex w-[min(80vw,460px)] shrink-0 flex-col justify-center">
       {/* spotlight from the ceiling */}
       <div
         className="pointer-events-none absolute inset-x-[-15%] top-0 h-[70%]"
@@ -74,13 +79,23 @@ function Exhibit({ item, number, onOpen }) {
         {tx('القطعة', 'Exhibit')} {pad(number)} / {pad(TOTAL)}
       </p>
       <button
-        onClick={() => onOpen(item)}
+        onClick={() => (item.image ? view(item) : onOpen(item))}
         className="group relative block overflow-hidden rounded-sm ring-1 ring-gold/40 transition-shadow duration-200 ease-out hover:ring-gold focus-visible:ring-2 focus-visible:ring-gold"
         style={{ boxShadow: '0 30px 60px -20px rgb(0 0 0 / 0.8)' }}
-        aria-label={tx(`افتح لوحة ${t(item.title)}`, `Open the plaque for ${t(item.title)}`)}
+        aria-label={
+          item.image
+            ? tx(`كبّر صورة ${t(item.title)}`, `Enlarge the photo of ${t(item.title)}`)
+            : tx(`افتح لوحة ${t(item.title)}`, `Open the plaque for ${t(item.title)}`)
+        }
         tabIndex={-1}
       >
         <Media item={item} className="block aspect-[4/3] max-h-[32vh] w-full [@media(max-height:700px)]:max-h-[22vh]" />
+        {item.image && (
+          <span className="absolute bottom-2 end-2 inline-flex items-center gap-1.5 rounded-sm bg-vault/75 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors duration-200 group-hover:bg-gold group-hover:text-vault">
+            <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+            {tx('كبّر الصورة', 'Enlarge photo')}
+          </span>
+        )}
       </button>
 
       {/* the plaque */}
@@ -124,8 +139,9 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
   const bgRef = useRef(null);
   const fillRef = useRef(null);
   const hallRefs = useRef({});
-  const geo = useRef({ top: 0, distance: 0, vw: 0, trackW: 0, halls: [] });
+  const geo = useRef({ top: 0, distance: 0, scrollLen: 0, vw: 0, trackW: 0, halls: [], exhibits: [], stops: [] });
   const [active, setActive] = useState(-1);
+  const [pos, setPos] = useState(0);
   const [height, setHeight] = useState(null);
 
   // Distance of a panel from the corridor entrance, in reading direction.
@@ -136,7 +152,7 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
 
   const apply = useCallback(() => {
     const g = geo.current;
-    const p = g.distance ? Math.min(1, Math.max(0, (window.scrollY - g.top) / g.distance)) : 0;
+    const p = g.scrollLen ? Math.min(1, Math.max(0, (window.scrollY - g.top) / g.scrollLen)) : 0;
     const x = p * g.distance;
     const dir = isAr ? 1 : -1;
     if (trackRef.current) trackRef.current.style.transform = `translate3d(${dir * x}px,0,0)`;
@@ -148,6 +164,11 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
       if (centre >= start) idx = i;
     });
     setActive((prev) => (prev === idx ? prev : idx));
+    let n = 0;
+    g.exhibits.forEach((e) => {
+      if (centre >= e.start) n = e.n;
+    });
+    setPos((prev) => (prev === n ? prev : n));
   }, [isAr]);
 
   const measure = useCallback(() => {
@@ -157,17 +178,23 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
     const vw = stickyRef.current.clientWidth;
     const trackW = track.scrollWidth;
     const distance = Math.max(0, trackW - vw);
+    const fromStart = (el) => (isAr ? trackW - el.offsetLeft - el.offsetWidth : el.offsetLeft);
+    const panels = [...track.querySelectorAll('[data-panel]')];
     geo.current = {
       top: section.getBoundingClientRect().top + window.scrollY,
       distance,
+      scrollLen: distance / SPEED,
       vw,
       trackW,
+      exhibits: panels.filter((el) => el.dataset.n).map((el) => ({ start: fromStart(el), n: Number(el.dataset.n) })),
+      // where each panel sits when centred on screen
+      stops: panels.map((el) => Math.min(distance, Math.max(0, fromStart(el) - (vw - el.offsetWidth) / 2))),
       halls: HALLS.map((h) => {
         const el = hallRefs.current[h.key];
         return el ? (isAr ? trackW - el.offsetLeft - el.offsetWidth : el.offsetLeft) : 0;
       }),
     };
-    setHeight(distance + window.innerHeight);
+    setHeight(distance / SPEED + window.innerHeight);
     apply();
   }, [apply, isAr]);
 
@@ -197,8 +224,35 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
 
   const scrollToX = useCallback((x, behavior = 'smooth') => {
     const g = geo.current;
-    window.scrollTo({ top: g.top + Math.min(g.distance, Math.max(0, x)), behavior });
+    window.scrollTo({ top: g.top + Math.min(g.distance, Math.max(0, x)) / SPEED, behavior });
   }, []);
+
+  // Step to the next or previous panel (buttons and arrow keys).
+  const step = useCallback(
+    (dir) => {
+      const g = geo.current;
+      const x = Math.min(g.distance, Math.max(0, (window.scrollY - g.top) * SPEED));
+      const target = dir > 0 ? g.stops.find((v) => v > x + 8) : [...g.stops].reverse().find((v) => v < x - 8);
+      if (target !== undefined) scrollToX(target);
+      else if (dir > 0) document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' });
+    },
+    [scrollToX]
+  );
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.target.closest?.('input, textarea, select') || document.body.style.overflow === 'hidden') return;
+      const g = geo.current;
+      const y = window.scrollY;
+      if (y < g.top - 40 || y > g.top + g.scrollLen + 40) return;
+      e.preventDefault();
+      const forward = isAr ? e.key === 'ArrowLeft' : e.key === 'ArrowRight';
+      step(forward ? 1 : -1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isAr, step]);
 
   useImperativeHandle(ref, () => ({
     goToStart: () => scrollToX(0),
@@ -266,10 +320,26 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
           </div>
         </div>
 
+        {/* walk controls */}
+        <div className="absolute inset-x-0 bottom-[2.2vh] z-10 flex items-center justify-center gap-3 px-4">
+          <button onClick={() => step(-1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-gold hover:text-gold" aria-label={tx('السابق', 'Previous')}>
+            {isAr ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
+          </button>
+          <span className="min-w-[5.5rem] text-center text-xs font-semibold tabular-nums text-white/60" aria-live="polite">
+            {pos ? `${pad(pos)} / ${pad(TOTAL)}` : tx('المدخل', 'Entrance')}
+          </span>
+          <button onClick={() => step(1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-gold hover:text-gold" aria-label={tx('التالي', 'Next')}>
+            {isAr ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
+          </button>
+          <a href="#explore" className="ms-3 text-xs font-semibold text-white/50 underline-offset-4 hover:text-gold hover:underline">
+            {tx('تخطَّ إلى الفهرس', 'Skip to the index')}
+          </a>
+        </div>
+
         {/* the corridor */}
         <div
           ref={trackRef}
-          className="relative flex h-full w-max items-center gap-[7vw] pb-[6vh] pe-[12vw] ps-[8vw] pt-[calc(var(--nav-h)+48px)] will-change-transform"
+          className="relative flex h-full w-max items-center gap-[7vw] pb-[9vh] pe-[12vw] ps-[8vw] pt-[calc(var(--nav-h)+48px)] will-change-transform"
           onFocus={onFocus}
         >
           <section data-panel className="flex w-[min(86vw,620px)] shrink-0 flex-col justify-center">
@@ -279,13 +349,13 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-white/60">
               {tx(
-                `ثلاث قاعات، ${TOTAL} قطعة، ولكل قطعة مصدر رسمي يمكنك فتحه. مرّر للأسفل لتتجوّل في المعرض.`,
-                `Three halls, ${TOTAL} exhibits, and an official source behind every one. Scroll down to walk the gallery.`
+                `ثلاث قاعات و${TOTAL} قطعة مختارة من ${ALL} مشروعًا في الفهرس، ولكل منها مصدر رسمي يمكنك فتحه. مرّر للأسفل لتتجوّل في المعرض.`,
+                `Three halls and ${TOTAL} exhibits chosen from the ${ALL} projects in the index, each with an official source you can open. Scroll down to walk the gallery.`
               )}
             </p>
             <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white/45">
               <ArrowDown className="h-4 w-4 text-gold" aria-hidden="true" />
-              {tx('مرّر للتجوّل', 'Scroll to walk')}
+              {tx('مرّر للتجوّل، أو استخدم الأسهم', 'Scroll to walk, or use the arrows')}
             </span>
           </section>
 
@@ -307,18 +377,25 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
           <section data-panel className="flex w-[min(86vw,520px)] shrink-0 flex-col justify-center">
             <p className="text-sm font-bold text-gold">{tx('نهاية المعرض', 'End of the gallery')}</p>
             <h2 className="mt-3 font-display text-5xl leading-tight sm:text-6xl">
-              {tx('القاعة الأخيرة تنتظر حلمك', 'The last hall is waiting for your dream')}
+              {tx('الدور الآن على فكرتك', 'Now it is your idea’s turn')}
             </h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-white/60">
               {tx(
-                'كل إنجاز في هذا المعرض بدأ حلمًا. اكتب حلمك لمصر وضعه على جدار الرؤى.',
-                'Every exhibit in this gallery began as a dream. Write yours for Egypt and hang it on the Vision Wall.'
+                'كل إنجاز في هذا المعرض بدأ فكرة. ضع فكرتك في مختبر أفكار الشباب، أو اكتب حلمك لمصر على جدار الرؤى.',
+                'Every exhibit in this gallery began as an idea. Put yours in the Youth Think Tank, or write your dream for Egypt on the Vision Wall.'
               )}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="#wall"
+                href="#thinktank"
                 className="inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-3 text-sm font-bold text-vault transition-colors duration-200 hover:bg-white"
+              >
+                <Lightbulb className="h-4 w-4" aria-hidden="true" />
+                {tx('ضع فكرتك', 'Add your idea')}
+              </a>
+              <a
+                href="#wall"
+                className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-gold"
               >
                 <PenLine className="h-4 w-4" aria-hidden="true" />
                 {tx('اكتب حلمك', 'Write your dream')}

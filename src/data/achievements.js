@@ -2,6 +2,8 @@
 // Every `source.url` below is an official State Information Service (SIS) page supplied
 // with the project brief, plus the SIS reports on Sokhna Port (May 2026). Do not add a milestone without a primary official source.
 
+import { MORE, MORE_IMAGES, MORE_REGIONS } from './more.js';
+
 export const PILLARS = {
   identity: {
     ar: 'هويتي',
@@ -32,6 +34,7 @@ export const REGIONS = {
   sokhna: { ar: 'العين السخنة', en: 'Ain Sokhna Port', lon: 32.36, lat: 29.6 },
   aswan: { ar: 'أسوان', en: 'Aswan', lon: 32.9, lat: 24.09 },
   redsea: { ar: 'البحر الأحمر، تبوك', en: 'Red Sea, Tabuk Interconnection', lon: 36.57, lat: 28.38 },
+  ...MORE_REGIONS,
 };
 
 const SIS = {
@@ -39,7 +42,7 @@ const SIS = {
   en: 'State Information Service (SIS)',
 };
 
-export const ACHIEVEMENTS = [
+const CORE = [
   {
     id: 'gem',
     pillar: 'identity',
@@ -533,32 +536,52 @@ export const ACHIEVEMENTS = [
   },
 ];
 
+// Sector of each gallery milestone (the eight sectors live in sectors.js).
+const CORE_SECTOR = {
+  gem: 'culture', arts: 'culture', 'suez-canal': 'transport', 'hayah-karima': 'human', 'health-100m': 'human',
+  benban: 'energy', monorail: 'transport', 'national-roads': 'transport', 'egypt-saudi-grid': 'energy',
+  'sokhna-port': 'transport', 'ports-network': 'transport', 'high-speed-rail': 'transport', 'gas-hub': 'energy',
+  dabaa: 'energy', 'nac-sczone': 'cities',
+};
+
+// The gallery walk shows the featured milestones; the index lists every project.
+export const ACHIEVEMENTS = [
+  ...CORE.map((a) => ({ ...a, image: a.image ?? MORE_IMAGES[a.id], sector: CORE_SECTOR[a.id], featured: true })),
+  ...MORE.map((a) => ({ ...a, source: { ...a.source, publisher: SIS } })),
+];
+
 export const SAMPLE_VISIONS = [
   {
     id: 'sample-1',
     sample: true,
-    name: 'سارة أحمد',
-    city: 'جدة، المملكة العربية السعودية',
-    dream:
-      'أحلم بمصر تكون فيها كل قرية متصلة بالإنترنت السريع، وكل طالب في الصعيد يتعلم البرمجة كما نتعلمها هنا في جدة، حتى يصنع شبابنا التطبيقات بدل أن يستهلكوها.',
+    name: { ar: 'سارة أحمد', en: 'Sara Ahmed' },
+    city: { ar: 'جدة، المملكة العربية السعودية', en: 'Jeddah, Saudi Arabia' },
+    dream: {
+      ar: 'أحلم بمصر تكون فيها كل قرية متصلة بالإنترنت السريع، وكل طالب في الصعيد يتعلم البرمجة كما نتعلمها هنا في جدة، حتى يصنع شبابنا التطبيقات بدل أن يستهلكوها.',
+      en: 'I dream of an Egypt where every village has fast internet, and every student in Upper Egypt learns to code as we do here in Jeddah, so our young people build apps instead of only using them.',
+    },
     date: '2026-11-20',
   },
   {
     id: 'sample-2',
     sample: true,
-    name: 'يوسف محمود',
-    city: 'جدة، المملكة العربية السعودية',
-    dream:
-      'حلمي أن أعود مهندسًا في الطاقة المتجددة، وأن أشارك في توسعة بنبان والربط الكهربائي بين مصر والسعودية؛ جسرٌ يضيء البلدين اللذين كبرت بينهما.',
+    name: { ar: 'يوسف محمود', en: 'Youssef Mahmoud' },
+    city: { ar: 'جدة، المملكة العربية السعودية', en: 'Jeddah, Saudi Arabia' },
+    dream: {
+      ar: 'حلمي أن أعود مهندسًا في الطاقة المتجددة، وأن أشارك في توسعة بنبان والربط الكهربائي بين مصر والسعودية؛ جسرٌ يضيء البلدين اللذين كبرت بينهما.',
+      en: 'My dream is to return as a renewable-energy engineer and take part in expanding Benban and the power link between Egypt and Saudi Arabia: a bridge that lights the two countries I grew up between.',
+    },
     date: '2026-11-24',
   },
   {
     id: 'sample-3',
     sample: true,
-    name: 'مريم خالد',
-    city: 'جدة، المملكة العربية السعودية',
-    dream:
-      'أريد أن يعرف كل طفل مصري في الغربة قصة أجداده من المتحف المصري الكبير، هويتنا ليست ماضيًا نحفظه فقط، بل مستقبل نبنيه.',
+    name: { ar: 'مريم خالد', en: 'Mariam Khaled' },
+    city: { ar: 'جدة، المملكة العربية السعودية', en: 'Jeddah, Saudi Arabia' },
+    dream: {
+      ar: 'أريد أن يعرف كل طفل مصري في الغربة قصة أجداده من المتحف المصري الكبير، هويتنا ليست ماضيًا نحفظه فقط، بل مستقبل نبنيه.',
+      en: 'I want every Egyptian child abroad to know the story of their ancestors from the Grand Egyptian Museum. Our identity is not only a past we memorise; it is a future we build.',
+    },
     date: '2026-12-01',
   },
 ];

@@ -18,7 +18,16 @@ export default function Navbar({ onPillar, onAbout }) {
   const links = [
     { key: 'identity', label: tx('هويتي', 'My Identity'), action: () => onPillar('identity') },
     { key: 'belonging', label: tx('انتمائي', 'My Belonging'), action: () => onPillar('belonging') },
-    { key: 'future', label: tx('حلمي للمستقبل', 'My Dream'), action: () => onPillar('future') },
+    {
+      key: 'future',
+      label: tx('حلمي للمستقبل', 'My Dream'),
+      action: () => document.getElementById('thinktank')?.scrollIntoView({ behavior: 'smooth' }),
+    },
+    {
+      key: 'index',
+      label: tx('الخريطة والفهرس', 'Map & Index'),
+      action: () => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' }),
+    },
     {
       key: 'wall',
       label: tx('جدار الرؤى', 'Vision Wall'),
@@ -50,7 +59,7 @@ export default function Navbar({ onPillar, onAbout }) {
             <span className="mt-1 hidden truncate text-[11px] font-semibold text-nile/55 sm:block">
               {tx(
                 'مشاركة مسابقة أبدع لوطنك 2، القنصلية المصرية بجدة',
-                'Entry to «Ibdaa Li Watanak 2»، Consulate of Egypt in Jeddah'
+                'Entry to «Ibdaa Li Watanak 2», Consulate of Egypt in Jeddah'
               )}
             </span>
           </span>

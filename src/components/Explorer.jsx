@@ -1,8 +1,10 @@
-import { useMemo } from 'react';
-import { Search, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { ACHIEVEMENTS, PILLARS, REGIONS } from '../data/achievements.js';
+import { SECTORS } from '../data/sectors.js';
 import EgyptMap from './EgyptMap.jsx';
-import AchievementCard from './AchievementCard.jsx';
+import Media from './Media.jsx';
+import PillarBadge from './PillarBadge.jsx';
 import { useLang } from '../i18n.js';
 
 // Normalise Arabic (diacritics, alef/ya/ta-marbuta variants) and case for forgiving search.
@@ -20,23 +22,36 @@ const INDEX = Object.fromEntries(
     norm(
       [
         a.title.ar, a.title.en, a.location.ar, a.location.en, a.summary.ar, a.summary.en,
-        a.metric.ar, a.metric.en, ...a.regions.flatMap((r) => [REGIONS[r].ar, REGIONS[r].en]),
+        a.metric.ar, a.metric.en, SECTORS[a.sector]?.ar, SECTORS[a.sector]?.en,
+        ...a.regions.flatMap((r) => [REGIONS[r].ar, REGIONS[r].en]),
       ].join(' ')
     ),
   ])
 );
 
+const PAGE = 8;
+
 export default function Explorer({ pillar, setPillar, query, setQuery, region, setRegion, onOpen }) {
-  const { t, tx } = useLang();
+  const { t, tx, isAr } = useLang();
+  const [sector, setSector] = useState('all');
+  const [limit, setLimit] = useState(PAGE);
+
+  // Any change of filter starts the list from the top again.
+  useEffect(() => setLimit(PAGE), [pillar, query, region, sector]);
 
   const base = useMemo(() => {
     const words = norm(query).split(/\s+/).filter(Boolean);
     return ACHIEVEMENTS.filter(
-      (a) => (pillar === 'all' || a.pillar === pillar) && words.every((w) => INDEX[a.id].includes(w))
+      (a) =>
+        (pillar === 'all' || a.pillar === pillar) &&
+        (sector === 'all' || a.sector === sector) &&
+        words.every((w) => INDEX[a.id].includes(w))
     );
-  }, [pillar, query]);
+  }, [pillar, query, sector]);
 
   const results = region ? base.filter((a) => a.regions.includes(region)) : base;
+  const page = results.slice(0, limit);
+  const sectorCount = (key) => ACHIEVEMENTS.filter((a) => a.sector === key && (pillar === 'all' || a.pillar === pillar)).length;
 
   const counts = useMemo(() => {
     const c = {};
@@ -45,7 +60,7 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
   }, [base]);
 
   const tabs = [
-    { key: 'all', label: tx('الكل', 'All'), sub: tx(`${ACHIEVEMENTS.length} إنجازًا`, `${ACHIEVEMENTS.length} milestones`) },
+    { key: 'all', label: tx('الكل', 'All'), sub: tx(`${ACHIEVEMENTS.length} مشروعًا`, `${ACHIEVEMENTS.length} projects`) },
     ...Object.entries(PILLARS).map(([key, p]) => ({ key, label: t(p), sub: t(p.sub) })),
   ];
 
@@ -63,8 +78,8 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
             </h2>
             <p className="mt-3 text-base leading-relaxed text-nile/65">
               {tx(
-                'صفِّ حسب محاور المسابقة الثلاثة، ابحث بالعربية أو الإنجليزية، أو اختر موقعًا من الخريطة.',
-                'Filter by the competition’s three pillars, search in Arabic or English, or pick a place on the map.'
+                'صفِّ حسب محاور المسابقة الثلاثة أو حسب القطاع، ابحث بالعربية أو الإنجليزية، أو اختر موقعًا من الخريطة. اضغط على أي مشروع للتفاصيل والمصدر الموثق.',
+                'Filter by the competition’s three pillars or by sector, search in Arabic or English, or pick a place on the map. Click any project for details and its verified source.'
               )}
             </p>
           </div>
@@ -116,6 +131,28 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
           </label>
         </div>
 
+        {/* Sectors */}
+        <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label={tx('القطاعات', 'Sectors')}>
+          {[['all', tx('كل القطاعات', 'All sectors'), null], ...Object.entries(SECTORS).map(([key, s]) => [key, t(s), sectorCount(key)])]
+            .filter(([key, , n]) => key === 'all' || n > 0 || key === sector)
+            .map(([key, label, n]) => {
+              const on = sector === key;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setSector(key)}
+                  aria-pressed={on}
+                  className={`shrink-0 rounded-sm border px-3 py-1.5 text-xs font-bold transition-colors duration-200 ${
+                    on ? 'border-gold-dark bg-gold-soft text-nile' : 'border-hairline bg-white text-nile/75 hover:border-gold'
+                  }`}
+                >
+                  {label}
+                  {n != null && <span className="ms-1.5 font-semibold tabular-nums text-nile/45">{n}</span>}
+                </button>
+              );
+            })}
+        </div>
+
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24">
@@ -134,12 +171,42 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
               )}
             </p>
             {results.length ? (
-              <div className="grid gap-5 sm:grid-cols-2">
-                {results.map((a) => (
-                  <AchievementCard key={a.id} item={a} onOpen={onOpen} highlighted={Boolean(region)} />
+              <ul className="divide-y divide-hairline border-y border-hairline bg-white">
+                {page.map((a) => (
+                  <li key={a.id}>
+                    <button
+                      onClick={() => onOpen(a)}
+                      aria-haspopup="dialog"
+                      className="flex w-full items-center gap-4 p-3 text-start transition-colors duration-200 hover:bg-alabaster sm:p-4"
+                    >
+                      <Media item={a} small className="block h-16 w-24 shrink-0 sm:h-20 sm:w-32" />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <PillarBadge pillar={a.pillar} />
+                          <span className="text-xs text-nile/55">{t(SECTORS[a.sector])}</span>
+                        </span>
+                        <span className="mt-1.5 block text-base font-extrabold leading-snug text-nile">{t(a.title)}</span>
+                        <span className="mt-0.5 block text-sm font-semibold text-gold-dark">{t(a.metric)}</span>
+                      </span>
+                      {isAr ? (
+                        <ChevronLeft className="h-5 w-5 shrink-0 text-nile/35" aria-hidden="true" />
+                      ) : (
+                        <ChevronRight className="h-5 w-5 shrink-0 text-nile/35" aria-hidden="true" />
+                      )}
+                    </button>
+                  </li>
                 ))}
-              </div>
-            ) : (
+              </ul>
+            ) : null}
+            {results.length > limit && (
+              <button
+                onClick={() => setLimit((n) => n + PAGE)}
+                className="mt-4 w-full rounded-sm border border-hairline bg-white px-5 py-3 text-sm font-bold text-nile transition-colors duration-200 hover:border-gold"
+              >
+                {tx(`اعرض المزيد (${results.length - limit} متبقية)`, `Show more (${results.length - limit} left)`)}
+              </button>
+            )}
+            {results.length ? null : (
               <div className="hairline-card flex flex-col items-center px-6 py-16 text-center">
                 <Search className="h-8 w-8 text-gold" aria-hidden="true" />
                 <p className="mt-4 text-lg font-bold text-nile">{tx('لا توجد نتائج مطابقة', 'No matching milestones')}</p>
@@ -150,6 +217,7 @@ export default function Explorer({ pillar, setPillar, query, setQuery, region, s
                   onClick={() => {
                     setQuery('');
                     setPillar('all');
+                    setSector('all');
                     setRegion(null);
                   }}
                   className="mt-5 rounded-sm bg-nile px-5 py-2.5 text-sm font-bold text-white"

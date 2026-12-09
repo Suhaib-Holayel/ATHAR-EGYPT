@@ -1,16 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, MapPin, ShieldCheck, X } from 'lucide-react';
+import { Check, ExternalLink, Link2, MapPin, ShieldCheck, X, ZoomIn } from 'lucide-react';
 import { MESSAGES } from '../data/messages.js';
 import Media, { PhotoCredit } from './Media.jsx';
 import PillarBadge from './PillarBadge.jsx';
 import { useLang } from '../i18n.js';
+import { useViewer } from '../viewer.js';
+import { SECTORS } from '../data/sectors.js';
 
 export default function DetailDrawer({ item, onClose }) {
   const { t, tx, isAr } = useLang();
+  const view = useViewer();
   const open = Boolean(item);
   // Keep the last item rendered while the panel slides out.
   const [shown, setShown] = useState(item);
   const closeRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+
+  const share = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${shown.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt(tx('انسخ الرابط', 'Copy this link'), url);
+    }
+  };
 
   useEffect(() => {
     if (item) setShown(item);
@@ -69,6 +84,15 @@ export default function DetailDrawer({ item, onClose }) {
               <div className="absolute bottom-4 start-5">
                 <PillarBadge pillar={shown.pillar} onDark />
               </div>
+              {shown.image && (
+                <button
+                  onClick={() => view(shown)}
+                  className="absolute bottom-4 end-4 inline-flex items-center gap-1.5 rounded-sm bg-vault/75 px-3 py-2 text-xs font-bold text-white transition-colors duration-200 hover:bg-gold hover:text-vault"
+                >
+                  <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                  {tx('كبّر الصورة', 'Enlarge photo')}
+                </button>
+              )}
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 pb-10 pt-6 sm:px-8">
@@ -76,6 +100,7 @@ export default function DetailDrawer({ item, onClose }) {
               <p className="flex items-center gap-1.5 text-sm font-semibold text-nile/55">
                 <MapPin className="h-4 w-4 text-gold" aria-hidden="true" />
                 {t(shown.location)}
+                {SECTORS[shown.sector] && <span className="text-nile/40">· {t(SECTORS[shown.sector])}</span>}
               </p>
               <h2 id="drawer-title" className="mt-2 font-display text-3xl leading-tight text-nile sm:text-4xl">
                 {t(shown.title)}
@@ -161,16 +186,27 @@ export default function DetailDrawer({ item, onClose }) {
                 <p className="mt-3 truncate rounded-lg bg-alabaster px-3 py-2 font-mono text-[11px] text-nile/50" dir="ltr">
                   {shown.source.url}
                 </p>
-                <a
-                  href={shown.source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-verified px-5 py-3.5 text-base font-bold text-white transition hover:bg-emerald-700"
-                >
-                  {tx('فتح المصدر الرسمي', 'Open Official Source')}
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
               </div>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 border-t border-hairline bg-white px-5 py-3 sm:px-8">
+              <a
+                href={shown.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-verified px-4 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-emerald-700"
+              >
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                {tx('فتح المصدر الرسمي', 'Open Official Source')}
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <button
+                onClick={share}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-hairline px-3.5 py-3 text-sm font-bold text-nile transition-colors duration-200 hover:border-gold"
+              >
+                {copied ? <Check className="h-4 w-4 text-verified" /> : <Link2 className="h-4 w-4 text-gold-dark" />}
+                {copied ? tx('تم نسخ الرابط', 'Link copied') : tx('مشاركة', 'Share')}
+              </button>
             </div>
           </>
         )}

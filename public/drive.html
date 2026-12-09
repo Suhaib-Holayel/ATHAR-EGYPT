@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>أَثَر | جولة ثلاثية الأبعاد في إنجازات مصر</title>
+    <meta
+      name="description"
+      content="قُد عربة صغيرة في عالم ثلاثي الأبعاد وزُر قاعات «أَثَر» الثلاث وجدار الرؤى. كل إنجاز مرتبط بمصدره الرسمي."
+    />
+    <meta name="theme-color" content="#F4E6D4" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- Brand tokens (shared with the main ATHAR site) ---------- */
+      :root {
+        --sand: #f4e6d4;
+        --coral: #ff7a59;
+        --teal: #18a999;
+        --mustard: #e9b13a;
+        --alabaster: #faf9f6;
+        --nile: #0b1f3a;
+        --gold: #c59b27;
+        --gold-dark: #8a6a14;
+        --verified-ink: #047857;
+        --hairline: #e5e7eb;
+        --font-sans: 'Cairo', system-ui, sans-serif;
+        --font-display: 'Amiri', 'Cairo', serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --dur: 200ms;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: var(--sand);
+        color: var(--nile);
+        font-family: var(--font-sans);
+        -webkit-tap-highlight-color: transparent;
+      }
+      #world {
+        position: fixed;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      /* ---------- HUD ---------- */
+      #hud {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+          max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+        pointer-events: none;
+      }
+      #hud a,
+      #hud button {
+        pointer-events: auto;
+      }
+      .bar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        padding: 10px 14px 12px;
+        border: 1px solid rgb(11 31 58 / 0.1);
+        border-radius: 3px;
+        background: rgb(250 249 246 / 0.9);
+      }
+      .brand h1 {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .brand h1 a {
+        color: var(--nile);
+        text-decoration: none;
+      }
+      .brand h1 span {
+        color: var(--gold);
+      }
+      .brand .sub {
+        margin-top: 2px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: rgb(11 31 58 / 0.86);
+      }
+      .brand .hint {
+        margin-top: 6px;
+        max-width: 46ch;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: rgb(11 31 58 / 0.7);
+      }
+      .jump {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        max-width: min(60vw, 700px);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border: 1px solid rgb(11 31 58 / 0.16);
+        border-radius: 3px;
+        background: rgb(250 249 246 / 0.94);
+        color: var(--nile);
+        font: 700 13px/1 var(--font-sans);
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+      }
+      .btn:hover {
+        border-color: var(--gold);
+        background: #fff;
+      }
+      .btn .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .btn.quiet {
+        background: transparent;
+      }
+      .btn:focus-visible,
+      .ctl:focus-visible,
+      .card a:focus-visible,
+      .card button:focus-visible,
+      .brand a:focus-visible {
+        outline: 2px solid var(--gold-dark);
+        outline-offset: 2px;
+      }
+
+      /* ---------- Touch controls (always physical left and right) ---------- */
+      .controls {
+        display: none;
+        align-items: flex-end;
+        justify-content: space-between;
+        direction: ltr;
+      }
+      .touch .controls {
+        display: flex;
+      }
+      @media (hover: none) and (pointer: coarse) {
+        .controls {
+          display: flex;
+        }
+      }
+      .cluster {
+        display: flex;
+        gap: 12px;
+      }
+      .cluster.pedals {
+        flex-direction: column;
+      }
+      .ctl {
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        border: 1px solid rgb(11 31 58 / 0.2);
+        border-radius: 50%;
+        background: rgb(250 249 246 / 0.92);
+        color: var(--nile);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: pointer;
+      }
+      .ctl.on {
+        background: var(--nile);
+        color: var(--alabaster);
+      }
+      .ctl svg {
+        width: 26px;
+        height: 26px;
+        pointer-events: none;
+      }
+      .hint-touch {
+        display: none;
+      }
+      .touch .hint-touch {
+        display: inline;
+      }
+      .touch .hint-keys {
+        display: none;
+      }
+
+      /* ---------- Content card ---------- */
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgb(11 31 58 / 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--dur) var(--ease), visibility 0s linear var(--dur);
+      }
+      #overlay.open {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        width: min(580px, 100%);
+        max-height: min(88vh, 720px);
+        border-top: 4px solid var(--c, var(--gold));
+        border-radius: 4px;
+        background: var(--alabaster);
+        box-shadow: 0 30px 60px -30px rgb(11 31 58 / 0.6);
+        transform: translateY(10px);
+        transition: transform 240ms var(--ease);
+      }
+      #overlay.open .card {
+        transform: none;
+      }
+      .card header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 24px 16px;
+      }
+      .card .eyebrow {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--gold-dark);
+      }
+      .card h2 {
+        margin-top: 2px;
+        font-family: var(--font-display);
+        font-size: 34px;
+        line-height: 1.2;
+      }
+      .card .lede {
+        margin-top: 8px;
+        font-size: 15px;
+        line-height: 1.75;
+        color: rgb(11 31 58 / 0.8);
+      }
+      .card .close {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--hairline);
+        border-radius: 3px;
+        background: #fff;
+        color: var(--nile);
+        cursor: pointer;
+      }
+      .card .close:hover {
+        border-color: var(--gold);
+      }
+      .card .body {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 24px;
+      }
+      .card .list {
+        list-style: none;
+        padding: 0;
+        border-top: 1px solid var(--hairline);
+      }
+      .card .list li {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .card .list li:last-child {
+        border-bottom: 0;
+      }
+      .card .t {
+        font-size: 15.5px;
+        font-weight: 800;
+        line-height: 1.5;
+      }
+      .card .m {
+        margin-top: 2px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: var(--gold-dark);
+      }
+      .card .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        margin-top: 7px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .card .links a {
+        color: var(--verified-ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .card .links a.plain {
+        color: var(--nile);
+      }
+      .card .points li {
+        font-size: 14.5px;
+        font-weight: 600;
+        line-height: 1.7;
+      }
+      .card footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding: 14px 24px 20px;
+        border-top: 1px solid var(--hairline);
+      }
+      .card .note {
+        font-size: 12px;
+        font-weight: 600;
+        color: rgb(11 31 58 / 0.66);
+      }
+      .card .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border: 1px solid var(--nile);
+        border-radius: 3px;
+        background: var(--nile);
+        color: var(--alabaster);
+        font: 700 14px/1.2 var(--font-sans);
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+      }
+      .card .cta:hover {
+        background: #132b4d;
+      }
+      .card .cta.line {
+        background: transparent;
+        color: var(--nile);
+      }
+      .card .cta.line:hover {
+        background: #fff;
+      }
+
+      /* ---------- Loading and failure screen ---------- */
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--sand);
+        text-align: center;
+        transition: opacity 400ms var(--ease), visibility 0s linear 400ms;
+      }
+      #boot.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #boot h2 {
+        font-family: var(--font-display);
+        font-size: 44px;
+      }
+      #boot p {
+        margin-top: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.8;
+      }
+      #boot .fail,
+      #boot.failed .wait {
+        display: none;
+      }
+      #boot.failed .fail {
+        display: block;
+      }
+      #boot a {
+        color: var(--nile);
+        font-weight: 800;
+      }
+
+      @media (max-width: 760px) {
+        .bar {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .brand {
+          padding: 7px 12px 9px;
+        }
+        .brand h1 {
+          font-size: 22px;
+        }
+        .brand .sub {
+          font-size: 12.5px;
+        }
+        .brand .hint {
+          margin-top: 3px;
+          font-size: 11.5px;
+        }
+        .jump {
+          justify-content: flex-start;
+          max-width: none;
+          gap: 6px;
+        }
+        .btn {
+          padding: 9px 10px;
+          font-size: 12px;
+        }
+        .card h2 {
+          font-size: 29px;
+        }
+        .card header {
+          padding: 18px 18px 14px;
+        }
+        .card .body {
+          padding: 0 18px;
+        }
+        .card footer {
+          padding: 12px 18px 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+
+    <!-- Three.js from a CDN as ES modules. No 3D models or other assets are loaded. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <canvas id="world" role="img" aria-label="عالم ثلاثي الأبعاد: عربة صغيرة تتجول بين قاعات أثر"></canvas>
+
+    <div id="hud">
+      <div class="bar">
+        <div class="brand">
+          <h1><a href="./">أَثَر <span aria-hidden="true">|</span> ATHAR</a></h1>
+          <p class="sub" id="tagline"></p>
+          <p class="hint"><span class="hint-keys" id="hint-keys"></span><span class="hint-touch" id="hint-touch"></span></p>
+        </div>
+        <nav class="jump" id="jump"></nav>
+      </div>
+
+      <div class="controls">
+        <div class="cluster">
+          <button class="ctl" type="button" data-k="left" id="ctl-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button class="ctl" type="button" data-k="right" id="ctl-right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <div class="cluster pedals">
+          <button class="ctl" type="button" data-k="up" id="ctl-up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7" /></svg>
+          </button>
+          <button class="ctl" type="button" data-k="down" id="ctl-down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overlay" aria-hidden="true">
+      <section class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+        <header>
+          <div>
+            <p class="eyebrow" id="card-eyebrow"></p>
+            <h2 id="card-title"></h2>
+            <p class="lede" id="card-lede"></p>
+          </div>
+          <button class="close" id="card-close" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <div class="body" id="card-body"></div>
+        <footer id="card-foot"></footer>
+      </section>
+    </div>
+
+    <div id="boot">
+      <div>
+        <h2>أَثَر</h2>
+        <p class="wait">جارٍ تجهيز العالم… · Preparing the world…</p>
+        <p class="fail">
+          تعذّر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز أو الاتصال.<br />
+          The 3D world could not start on this device or connection.<br />
+          <a href="./">افتح الموقع الكامل · Open the full site</a>
+        </p>
+      </div>
+    </div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+      /* =====================================================================
+         1. CONTENT
+         Milestones are copied from the main site's data (src/data/achievements.js).
+         Every link is the official State Information Service page for that item.
+         ===================================================================== */
+      const MILESTONES = [
+        {
+          "id": "gem",
+          "pillar": "identity",
+          "title": {
+            "ar": "المتحف المصري الكبير",
+            "en": "Grand Egyptian Museum"
+          },
+          "metric": {
+            "ar": "+100,000 قطعة أثرية على 490,000 م²",
+            "en": "100,000+ artifacts across 490,000 m²"
+          },
+          "url": "https://sis.gov.eg/en/media-center/news/grand-egyptian-museum-blends-ancient-heritage-with-modern-sustainability/"
+        },
+        {
+          "id": "arts",
+          "pillar": "identity",
+          "title": {
+            "ar": "مدينة الفنون والثقافة",
+            "en": "City of Arts & Culture"
+          },
+          "metric": {
+            "ar": "أكبر مركز ثقافي في الشرق الأوسط",
+            "en": "Largest cultural hub in the Middle East"
+          },
+          "url": "https://sis.gov.eg/en/egypt/culture/cultural-institutions/the-city-of-arts-and-culture-in-the-new-administrative-capital/"
+        },
+        {
+          "id": "suez-canal",
+          "pillar": "identity",
+          "title": {
+            "ar": "قناة السويس والقناة الجديدة",
+            "en": "The Suez Canal & the New Canal"
+          },
+          "metric": {
+            "ar": "26,434 سفينة وإيرادات قياسية 10.25 مليار دولار في 2023",
+            "en": "26,434 ships and a record $10.25 billion in 2023"
+          },
+          "url": "https://sis.gov.eg/en/economy-investment/economy/egyptian-economy-sectors/suez-canal/"
+        },
+        {
+          "id": "hayah-karima",
+          "pillar": "belonging",
+          "title": {
+            "ar": "مبادرة حياة كريمة",
+            "en": "Hayah Karima: Decent Life Initiative"
+          },
+          "metric": {
+            "ar": "تطوير شامل للبنية التحتية والخدمات في الريف",
+            "en": "Comprehensive rural infrastructure & service upgrade"
+          },
+          "url": "https://sis.gov.eg/en/presidency/internal-affairs/presidential-initiatives/decent-life-initiative/"
+        },
+        {
+          "id": "health-100m",
+          "pillar": "belonging",
+          "title": {
+            "ar": "مبادرة 100 مليون صحة",
+            "en": "100 Million Healthy Lives"
+          },
+          "metric": {
+            "ar": "+289 مليون خدمة طبية",
+            "en": "289 million+ medical services"
+          },
+          "url": "https://sis.gov.eg/en/media-center/news/health-minister-100-million-healthy-lives-initiatives-deliver-289-million-services/"
+        },
+        {
+          "id": "benban",
+          "pillar": "belonging",
+          "title": {
+            "ar": "مجمع بنبان للطاقة الشمسية",
+            "en": "Benban Solar Park"
+          },
+          "metric": {
+            "ar": "1,465 ميجاوات قيد التشغيل",
+            "en": "1,465 MW operational"
+          },
+          "url": "https://sis.gov.eg/en/media-center/news/electricity-minister-inspects-1-465-megawatt-benban-solar-park/"
+        },
+        {
+          "id": "monorail",
+          "pillar": "belonging",
+          "title": {
+            "ar": "مونوريل شرق النيل",
+            "en": "East Nile Monorail"
+          },
+          "metric": {
+            "ar": "56.5 كم نقل آلي بدون سائق، 22 محطة",
+            "en": "56.5 km driverless transit, 22 stations"
+          },
+          "url": "https://sis.gov.eg/en/presidency/internal-affairs/national-projects/east-nile-monorail/"
+        },
+        {
+          "id": "national-roads",
+          "pillar": "belonging",
+          "title": {
+            "ar": "المشروع القومي للطرق والكباري",
+            "en": "National Roads & Bridges Project"
+          },
+          "metric": {
+            "ar": "6,500 كم من الطرق الجديدة من أصل 7,000 مخططة",
+            "en": "6,500 km of new roads built, of 7,000 planned"
+          },
+          "url": "https://sis.gov.eg/en/egyptians-abroad-portal/mega-projects/"
+        },
+        {
+          "id": "egypt-saudi-grid",
+          "pillar": "future",
+          "title": {
+            "ar": "الربط الكهربائي المصري السعودي",
+            "en": "Egypt-Saudi Electricity Interconnection"
+          },
+          "metric": {
+            "ar": "1,500 ميجاوات في المرحلة الأولى ترتفع إلى 3,000",
+            "en": "1,500 MW Phase 1, rising to 3,000 MW"
+          },
+          "url": "https://sis.gov.eg/en/media-center/news/idsc-highlights-efforts-to-develop-electricity-and-renewable-energy-sector/"
+        },
+        {
+          "id": "sokhna-port",
+          "pillar": "future",
+          "title": {
+            "ar": "ميناء السخنة ومحطة البحر الأحمر للحاويات",
+            "en": "Sokhna Port & Red Sea Container Terminal"
+          },
+          "metric": {
+            "ar": "محطة حاويات مؤتمتة بالكامل وأرصفة بطول 18 كم وعمق 18 م",
+            "en": "Fully automated terminal · 18 km of berths, 18 m deep"
+          },
+          "url": "https://sis.gov.eg/en/media-center/news/egypt-launches-fully-automated-mega-port-terminal-to-link-red-sea-mediterranean-trade/"
+        },
+        {
+          "id": "ports-network",
+          "pillar": "future",
+          "title": {
+            "ar": "شبكة الموانئ والموانئ الجافة",
+            "en": "Seaports & Dry Ports Network"
+          },
+          "metric": {
+            "ar": "100 كم من الأرصفة وهدف 40 مليون حاوية سنويًا",
+            "en": "100 km of berths, targeting 40 million containers a year"
+          },
+          "url": "https://sis.gov.eg/en/media-center/files/how-will-egypt-become-a-global-hub-for-trade-and-logistics/"
+        },
+        {
+          "id": "high-speed-rail",
+          "pillar": "future",
+          "title": {
+            "ar": "شبكة القطار الكهربائي السريع",
+            "en": "Electric High-Speed Rail Network"
+          },
+          "metric": {
+            "ar": "أكثر من 2,000 كم على ثلاثة خطوط بسرعة 250 كم/س",
+            "en": "2,000+ km on three lines at 250 km/h"
+          },
+          "url": "https://sis.gov.eg/en/media-center/files/2025-yearender-from-roads-to-rails/"
+        },
+        {
+          "id": "gas-hub",
+          "pillar": "future",
+          "title": {
+            "ar": "مصر مركز إقليمي للطاقة والغاز",
+            "en": "Egypt as a Regional Energy & Gas Hub"
+          },
+          "metric": {
+            "ar": "102 كشفًا للبترول والغاز بين يوليو 2024 وأبريل 2026",
+            "en": "102 oil and gas discoveries, July 2024 to April 2026"
+          },
+          "url": "https://sis.gov.eg/en/media-center/events/egypt-s-participation-in-the-east-mediterranean-gas-forum-emgf-in-washington/"
+        },
+        {
+          "id": "dabaa",
+          "pillar": "future",
+          "title": {
+            "ar": "محطة الضبعة النووية",
+            "en": "El Dabaa Nuclear Power Plant"
+          },
+          "metric": {
+            "ar": "4 مفاعلات بقدرة إجمالية 4,800 ميجاوات",
+            "en": "Four reactors, 4,800 MW in total"
+          },
+          "url": "https://sis.gov.eg/en/presidency/internal-affairs/national-projects/el-dabaa-nuclear-energy-plant-project/"
+        },
+        {
+          "id": "nac-sczone",
+          "pillar": "future",
+          "title": {
+            "ar": "العاصمة الإدارية والمنطقة الاقتصادية لقناة السويس",
+            "en": "New Administrative Capital & SCZONE"
+          },
+          "metric": {
+            "ar": "مدينة ذكية على 688 كم² و+700 شركة صناعية",
+            "en": "688 km² smart city & 700+ industrial companies"
+          },
+          "url": "https://sis.gov.eg/en/egyptians-abroad-portal/mega-projects/"
+        }
+      ];
+
+      // World axes: +x is east, +z is south. The camera looks from the south-east,
+      // so "up the screen" is north-west. Each station has a glowing pad and a sign.
+      const ZONES = [
+        {
+          key: 'identity',
+          hall: 1,
+          numeral: 'I',
+          color: '#E9B13A',
+          pad: [-36, 0],
+          sign: [-46, 4.5],
+          title: { ar: 'هويتي', en: 'My Identity' },
+          short: { ar: 'هويتي', en: 'My Identity' },
+          sub: { ar: 'الهوية والتراث', en: 'Identity & Heritage' },
+          text: {
+            ar: 'حيث يلتقي إرث سبعة آلاف عام بعمارة الغد.',
+            en: 'Where seven thousand years of heritage meet the architecture of tomorrow.',
+          },
+        },
+        {
+          key: 'belonging',
+          hall: 2,
+          numeral: 'II',
+          color: '#18A999',
+          pad: [0, -36],
+          sign: [-8.5, -34.6],
+          title: { ar: 'انتمائي', en: 'My Belonging' },
+          short: { ar: 'انتمائي', en: 'My Belonging' },
+          sub: { ar: 'الانتماء والإنجاز الحديث', en: 'Belonging & Modern Milestones' },
+          text: {
+            ar: 'إنجازات تصل إلى بيت كل مواطن: القرية، والعيادة، والطريق، وشبكة الكهرباء.',
+            en: 'Achievements that reach every citizen’s door: the village, the clinic, the commute and the grid.',
+          },
+        },
+        {
+          key: 'future',
+          hall: 3,
+          numeral: 'III',
+          color: '#FF7A59',
+          pad: [36, 0],
+          sign: [37.4, -8.5],
+          title: { ar: 'حلمي للمستقبل', en: 'My Dream for the Future' },
+          short: { ar: 'حلمي', en: 'My Dream' },
+          sub: { ar: 'المستقبل ورؤية مصر 2030', en: 'Dream for the Future & Vision 2030' },
+          text: {
+            ar: 'مشروعات تصل مصر بالعالم وترسم ملامح رؤية 2030.',
+            en: 'Projects that connect Egypt to the world and draw the outline of Vision 2030.',
+          },
+        },
+        {
+          key: 'wall',
+          hall: 0,
+          numeral: 'IV',
+          color: '#3C6FB4',
+          pad: [0, 36],
+          sign: [6.7, 27.2],
+          title: { ar: 'جدار الرؤى', en: 'Vision Wall' },
+          short: { ar: 'جدار الرؤى', en: 'Vision Wall' },
+          sub: { ar: 'حلمي لمصر', en: 'My Dream for Egypt' },
+          text: {
+            ar: 'كل إنجاز في هذه الجولة بدأ حلمًا. اكتب حلمك لمصر ليظهر على جدار الرؤى في الموقع الكامل.',
+            en: 'Every milestone on this drive began as a dream. Write yours for Egypt and it appears on the Vision Wall in the full site.',
+          },
+        },
+      ];
+
+      const STR = {
+        pageTitle: {
+          ar: 'أَثَر | جولة ثلاثية الأبعاد في إنجازات مصر',
+          en: "ATHAR | A 3D drive through Egypt's milestones",
+        },
+        tagline: { ar: 'جولة بالسيارة في إنجازات مصر', en: "A drive through Egypt's milestones" },
+        hintKeys: {
+          ar: 'قُد بالأسهم أو WASD · المسافة للفرملة · ادخل دائرة مضيئة لفتح القاعة',
+          en: 'WASD / Arrows to drive · Space to brake · roll onto a glowing circle to open a hall',
+        },
+        hintTouch: {
+          ar: 'قُد بأزرار الشاشة · ادخل دائرة مضيئة لفتح القاعة',
+          en: 'Drive with the on-screen buttons · roll onto a glowing circle to open a hall',
+        },
+        jump: { ar: 'انتقال سريع إلى القاعات', en: 'Jump to a hall' },
+        site: { ar: 'الموقع الكامل', en: 'Full site' },
+        langBtn: { ar: 'EN', en: 'عربي' },
+        langLabel: { ar: 'Switch to English', en: 'التحويل إلى العربية' },
+        source: { ar: 'المصدر الرسمي', en: 'Official source' },
+        plaque: { ar: 'اللوحة الكاملة', en: 'Full plaque' },
+        resume: { ar: 'واصل القيادة', en: 'Keep driving' },
+        close: { ar: 'إغلاق', en: 'Close' },
+        finalHall: { ar: 'القاعة الأخيرة', en: 'The final hall' },
+        sisNote: { ar: 'الأرقام من الهيئة العامة للاستعلامات', en: 'Figures from the State Information Service' },
+        writeDream: { ar: 'اكتب حلمك على الجدار', en: 'Write your dream on the wall' },
+        canvas: {
+          ar: 'عالم ثلاثي الأبعاد: عربة صغيرة تتجول بين قاعات أثر',
+          en: 'A 3D world: a small car driving between the ATHAR halls',
+        },
+        ctl: {
+          left: { ar: 'انعطف يسارًا', en: 'Steer left' },
+          right: { ar: 'انعطف يمينًا', en: 'Steer right' },
+          up: { ar: 'تقدّم', en: 'Accelerate' },
+          down: { ar: 'فرملة ورجوع', en: 'Brake and reverse' },
+        },
+      };
+      const hallOf = (n) => ({ ar: `القاعة ${n} من 3`, en: `Hall ${n} of 3` });
+      // Arabic uses the plural for 3 to 10 and the singular above that.
+      const countAr = (n) => `${n} ${n >= 3 && n <= 10 ? 'إنجازات' : 'إنجازًا'}`;
+      const wallPoints = () => [
+        {
+          ar: `${countAr(MILESTONES.length)} في ثلاث قاعات: هويتي، انتمائي، حلمي للمستقبل.`,
+          en: `${MILESTONES.length} milestones in three halls: identity, belonging and the future.`,
+        },
+        {
+          ar: 'كل رقم مرتبط بصفحته الرسمية في الهيئة العامة للاستعلامات.',
+          en: 'Every figure links to its official State Information Service page.',
+        },
+        {
+          ar: 'مشاركة في مسابقة «أبدع لوطنك 2» للقنصلية العامة لمصر في جدة.',
+          en: 'An entry to «Ibdaa Li Watanak 2», Consulate General of Egypt in Jeddah.',
+        },
+      ];
+
+      let lang = 'ar';
+      try {
+        if (localStorage.getItem('athar-lang') === 'en') lang = 'en';
+      } catch {
+        /* storage can be blocked; Arabic stays the default */
+      }
+      const t = (v) => (v && typeof v === 'object' ? v[lang] : v);
+
+      /* =====================================================================
+         2. RENDERER, CAMERA, LIGHT
+         ===================================================================== */
+      const canvas = document.getElementById('world');
+      const boot = document.getElementById('boot');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      } catch (err) {
+        boot.classList.add('failed');
+        throw err;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const SAND = '#F4E6D4';
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(SAND);
+
+      // A narrow lens from high up gives the isometric feel while keeping real perspective.
+      const camera = new THREE.PerspectiveCamera(35, 1, 5, 420);
+      const CAM_OFFSET = new THREE.Vector3(30, 36, 30);
+      let camScale = 1;
+
+      scene.add(new THREE.HemisphereLight('#FFF6E8', '#E8C9A6', 1.5));
+      const sun = new THREE.DirectionalLight('#FFF2DC', 2.2);
+      sun.position.set(-31.6, 84.2, 63.2);
+      sun.castShadow = true;
+      sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096);
+      sun.shadow.camera.left = -66;
+      sun.shadow.camera.right = 66;
+      sun.shadow.camera.top = 66;
+      sun.shadow.camera.bottom = -66;
+      sun.shadow.camera.near = 30;
+      sun.shadow.camera.far = 200;
+      sun.shadow.bias = -0.0004;
+      sun.shadow.normalBias = 0.05;
+      scene.add(sun);
+
+      /* =====================================================================
+         3. MATERIALS AND SMALL BUILDERS
+         Everything is matte, like painted clay.
+         ===================================================================== */
+      const clay = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.92, metalness: 0, ...extra });
+      const M = {
+        sand: clay(SAND, { roughness: 1 }),
+        path: clay('#EAD6BC', { roughness: 1 }),
+        stone: clay('#E3D2BA'),
+        white: clay('#FFFBF4'),
+        whiteFlat: clay('#FFFBF4', { flatShading: true }),
+        coral: clay('#FF7A59'),
+        teal: clay('#18A999'),
+        mustard: clay('#E9B13A'),
+        navy: clay('#16294A'),
+        glass: clay('#22375C', { roughness: 0.55 }),
+        tyre: clay('#1B2333'),
+        sandstone: clay('#E6C68C', { flatShading: true }),
+        gold: clay('#C59B27', { roughness: 0.6, flatShading: true }),
+        trunk: clay('#B98556'),
+        leaf: clay('#4E9F6B', { flatShading: true }),
+        water: clay('#57B8C9', { roughness: 0.6 }),
+        dune: clay('#EBD9C0', { roughness: 1 }),
+        red: clay('#CE1126'),
+        black: clay('#1A1A1A'),
+        lamp: clay('#FFE9A8', { emissive: '#E9B13A', emissiveIntensity: 0.6 }),
+      };
+
+      const statics = []; // round obstacles the car and props cannot enter: { x, z, r }
+      const solid = (x, z, r) => statics.push({ x, z, r });
+
+      function put(mesh, parent, casts = true) {
+        mesh.castShadow = casts;
+        mesh.receiveShadow = true;
+        (parent || scene).add(mesh);
+        return mesh;
+      }
+      // Box with softly rounded edges.
+      function rbox(w, h, d, material, x, y, z, parent, radius = 0.12) {
+        const r = Math.min(radius, Math.min(w, h, d) * 0.45);
+        const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), material);
+        mesh.position.set(x, y, z);
+        return put(mesh, parent);
+      }
+      function cyl(rTop, rBottom, h, material, x, y, z, parent, segments = 20) {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, h, segments), material);
+        mesh.position.set(x, y, z);
+        return put(mesh, parent);
+      }
+      // A flat shape lying on the ground. yaw turns it around the vertical axis.
+      function flat(geometry, material, x, z, y, yaw = 0) {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.rotation.order = 'YXZ';
+        mesh.rotation.set(-Math.PI / 2, yaw, 0);
+        mesh.position.set(x, y, z);
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+        return mesh;
+      }
+      // Small repeatable random source, so the layout is the same on every visit.
+      let seed = 20262;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+      };
+
+      /* =====================================================================
+         4. TEXT DRAWN ONTO SIGNS AND THE GROUND
+         The browser shapes Arabic correctly on a canvas, which becomes a texture.
+         ===================================================================== */
+      const labels = [];
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      function label(w, h, draw) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        labels.push({ ctx: c.getContext('2d'), w, h, draw, tex });
+        return tex;
+      }
+      function redrawLabels() {
+        for (const l of labels) {
+          l.ctx.clearRect(0, 0, l.w, l.h);
+          l.ctx.save();
+          l.draw(l.ctx, l.w, l.h);
+          l.ctx.restore();
+          l.tex.needsUpdate = true;
+        }
+      }
+      const DISPLAY = "'Amiri', 'Cairo', serif";
+      const SANS = "'Cairo', system-ui, sans-serif";
+      // Sets the largest font size (up to `size`) at which the text fits `maxWidth`.
+      function fit(ctx, text, weight, family, size, maxWidth) {
+        let px = size;
+        do {
+          ctx.font = `${weight} ${px}px ${family}`;
+          px -= 4;
+        } while (ctx.measureText(text).width > maxWidth && px > 20);
+      }
+      function titleFont(ctx, text, size, maxWidth) {
+        if (lang === 'ar') fit(ctx, text, 700, DISPLAY, size, maxWidth);
+        else fit(ctx, text, 800, SANS, size * 0.72, maxWidth);
+      }
+
+      /* =====================================================================
+         5. GROUND, PATHS, CENTRAL PLAZA
+         ===================================================================== */
+      const WORLD_R = 56; // radius of the kerb ring
+      const BOUND = 54; // how far the car centre may travel
+      const PLAZA_R = 11.5;
+      const PAD_R = 3.6;
+
+      flat(new THREE.CircleGeometry(320, 72), M.sand, 0, 0, 0);
+      flat(new THREE.CircleGeometry(PLAZA_R, 64), M.path, 0, 0, 0.012);
+
+      for (const zone of ZONES) {
+        const [px, pz] = zone.pad;
+        const dist = Math.hypot(px, pz);
+        const from = PLAZA_R - 0.5;
+        const to = dist - 4;
+        const mid = (from + to) / 2;
+        // Road from the plaza to the station.
+        flat(new THREE.PlaneGeometry(4.6, to - from), M.path, (px / dist) * mid, (pz / dist) * mid, 0.01, Math.atan2(-px, -pz));
+        flat(new THREE.CircleGeometry(5.6, 48), M.path, px, pz, 0.014);
+
+        // Painted pointer on the road: arrow, hall number and name, readable from the camera.
+        const right = (px - pz) * Math.SQRT1_2;
+        const up = (-px - pz) * Math.SQRT1_2;
+        const angle = Math.atan2(up, right);
+        const tex = label(768, 320, (ctx, w) => {
+          ctx.save();
+          ctx.translate(w / 2, 74);
+          ctx.rotate(-angle);
+          ctx.fillStyle = zone.color;
+          ctx.beginPath();
+          ctx.moveTo(46, 0);
+          ctx.lineTo(2, -32);
+          ctx.lineTo(2, -12);
+          ctx.lineTo(-44, -12);
+          ctx.lineTo(-44, 12);
+          ctx.lineTo(2, 12);
+          ctx.lineTo(2, 32);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          ctx.direction = lang === 'ar' ? 'rtl' : 'ltr';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(11, 31, 58, 0.86)';
+          const text = t(zone.title);
+          titleFont(ctx, text, 132, w - 60);
+          ctx.fillText(text, w / 2, 250);
+        });
+        const decal = flat(
+          new THREE.PlaneGeometry(7.2, 3),
+          new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 1, depthWrite: false }),
+          (px / dist) * 15.5,
+          (pz / dist) * 15.5,
+          0.03,
+          Math.PI / 4
+        );
+        decal.renderOrder = 2;
+      }
+
+      // The brand, painted large on the plaza floor.
+      const brandTex = label(1024, 448, (ctx, w) => {
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillStyle = 'rgba(11, 31, 58, 0.9)';
+        ctx.font = `700 280px ${DISPLAY}`;
+        ctx.fillText('أَثَر', w / 2, 270);
+        ctx.direction = 'ltr';
+        ctx.fillStyle = 'rgba(138, 106, 20, 0.95)';
+        ctx.font = `800 58px ${SANS}`;
+        ctx.fillText('A T H A R', w / 2, 384);
+      });
+      flat(
+        new THREE.PlaneGeometry(14, 6.125),
+        new THREE.MeshStandardMaterial({ map: brandTex, transparent: true, roughness: 1, depthWrite: false }),
+        -4.6,
+        -4.6,
+        0.03,
+        Math.PI / 4
+      ).renderOrder = 2;
+
+      // Kerb ring that marks the edge of the drivable world.
+      const kerb = new THREE.Mesh(new THREE.TorusGeometry(WORLD_R, 0.3, 8, 160), M.white);
+      kerb.rotation.x = Math.PI / 2;
+      kerb.position.y = 0.12;
+      put(kerb);
+
+      /* =====================================================================
+         6. SCENERY: THE NILE, BOATS, PALMS, DUNES
+         ===================================================================== */
+      // The Nile curves around the eastern edge, just outside the kerb.
+      flat(new THREE.RingGeometry(60, 73, 72, 1, -1.15, 2.3), M.water, 0, 0, 0.02);
+
+      const boats = [];
+      function felucca(angle, dir) {
+        const g = new THREE.Group();
+        rbox(2.8, 0.42, 0.9, M.white, 0, 0.25, 0, g, 0.18);
+        rbox(2.9, 0.12, 0.96, M.coral, 0, 0.5, 0, g, 0.05);
+        cyl(0.05, 0.05, 3, M.trunk, 0.2, 2, 0, g, 6);
+        const sail = new THREE.Mesh(new THREE.ConeGeometry(1.15, 2.7, 3), M.whiteFlat);
+        sail.scale.z = 0.08;
+        sail.position.set(-0.45, 2.05, 0);
+        put(sail, g);
+        scene.add(g);
+        boats.push({ g, angle, dir, speed: 0.012 + rand() * 0.008, phase: rand() * 6 });
+      }
+      felucca(-0.5, 1);
+      felucca(0.55, -1);
+
+      const frondGeo = new THREE.ConeGeometry(0.34, 1.9, 4);
+      function palm(x, z, height = 3.6) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.z = (rand() - 0.5) * 0.16;
+        g.rotation.y = rand() * Math.PI * 2;
+        cyl(0.15, 0.24, height, M.trunk, 0, height / 2, 0, g, 8);
+        for (let i = 0; i < 7; i++) {
+          const pivot = new THREE.Group();
+          pivot.position.y = height;
+          pivot.rotation.y = (i / 7) * Math.PI * 2;
+          const tilt = i % 2 ? 1.25 : 1.62; // alternate raised and drooping fronds
+          const frond = new THREE.Mesh(frondGeo, M.leaf);
+          frond.scale.z = 0.4;
+          frond.rotation.z = -tilt;
+          frond.position.set(Math.sin(tilt) * 0.85, Math.cos(tilt) * 0.85, 0);
+          put(frond, pivot);
+          g.add(pivot);
+        }
+        scene.add(g);
+        solid(x, z, 0.4);
+      }
+      [
+        [-15, -17], [-22, -24], [15, -19], [23, -25], [17, 15], [24, 22], [-16, 17], [-23, 24],
+        [-27, -30], [29, 26], [-12, 44], [14, 45], [-47, 17], [-44, 26], [46, 16], [-20, -47],
+      ].forEach(([x, z]) => palm(x, z, 3.2 + rand() * 1.2));
+      // Palms along the river bank.
+      for (let a = -1.02; a <= 1.03; a += 0.255) palm(58 * Math.cos(a), -58 * Math.sin(a), 3.4 + rand() * 1.4);
+
+      // Soft dunes beyond the kerb, for a horizon.
+      [
+        [-76, -34, 13, 2.4, 8], [-70, 30, 10, 1.8, 7], [-30, -76, 12, 2.2, 8], [26, -74, 9, 1.6, 6],
+        [-40, 72, 12, 2, 8], [20, 76, 10, 1.7, 7], [-88, 0, 9, 1.5, 6],
+      ].forEach(([x, z, sx, sy, sz]) => {
+        const dune = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14), M.dune);
+        dune.scale.set(sx, sy, sz);
+        dune.rotation.y = rand() * 3;
+        dune.position.set(x, 0, z);
+        put(dune);
+      });
+
+      /* =====================================================================
+         7. THE FOUR STATIONS: LANDMARKS, SIGNS, GLOWING PADS
+         ===================================================================== */
+      function pyramid(x, z, r, h, capped) {
+        const body = new THREE.Mesh(new THREE.ConeGeometry(r, h, 4), M.sandstone);
+        body.position.set(x, h / 2, z);
+        body.rotation.y = Math.PI / 4;
+        put(body);
+        if (capped) {
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.17, h * 0.17, 4), M.gold);
+          cap.position.set(x, h - h * 0.085 + 0.03, z);
+          cap.rotation.y = Math.PI / 4;
+          put(cap);
+        }
+        solid(x, z, r * 0.74);
+      }
+
+      // Hall I: three pyramids in a diagonal line, and an obelisk.
+      function buildIdentity() {
+        pyramid(-46, -8, 5.6, 6.6, true);
+        pyramid(-37.5, -14.5, 4.2, 5);
+        pyramid(-31, -19.5, 3, 3.6);
+        rbox(1.3, 0.3, 1.3, M.stone, -41, 0.15, -5.5);
+        const shaft = cyl(0.26, 0.46, 5.2, M.whiteFlat, -41, 2.9, -5.5, null, 4);
+        shaft.rotation.y = Math.PI / 4;
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.37, 0.6, 4), M.gold);
+        tip.position.set(-41, 5.8, -5.5);
+        tip.rotation.y = Math.PI / 4;
+        put(tip);
+        solid(-41, -5.5, 0.8);
+      }
+
+      function house(x, z, w, h, d, domed) {
+        rbox(w, h, d, M.white, x, h / 2, z, null, 0.16);
+        rbox(w + 0.16, 0.22, d + 0.16, M.coral, x, h + 0.06, z, null, 0.08);
+        rbox(0.72, 1.25, 0.08, M.teal, x - w * 0.15, 0.63, z + d / 2 + 0.03, null, 0.03);
+        rbox(0.08, 0.6, 0.66, M.glass, x + w / 2 + 0.03, h * 0.62, z, null, 0.03);
+        if (domed) {
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(w * 0.34, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.coral);
+          dome.position.set(x, h + 0.15, z);
+          put(dome);
+        }
+        solid(x, z, Math.max(w, d) * 0.62);
+      }
+
+      // Hall II: a village, a clinic, solar panels and a street lamp.
+      function buildBelonging() {
+        house(-3.5, -45.5, 3, 2.1, 3, true);
+        house(2.5, -47.5, 2.6, 1.8, 2.8, false);
+        house(7.8, -44, 3.2, 2.4, 2.8, false);
+        // clinic with a teal cross on the front and on the roof
+        rbox(3.4, 2.5, 3, M.white, -19, 1.25, -35, null, 0.16);
+        rbox(1, 0.3, 0.08, M.teal, -19, 1.55, -33.47, null, 0.03);
+        rbox(0.3, 1, 0.08, M.teal, -19, 1.55, -33.47, null, 0.03);
+        rbox(1.4, 0.1, 0.44, M.teal, -19, 2.54, -35, null, 0.03);
+        rbox(0.44, 0.1, 1.4, M.teal, -19, 2.54, -35, null, 0.03);
+        solid(-19, -35, 2.2);
+        // solar panels tilted to the south
+        for (let i = 0; i < 3; i++) {
+          const x = 8.6 + i * 2.5;
+          cyl(0.08, 0.08, 1, M.navy, x, 0.5, -39, null, 8);
+          const frame = rbox(2.1, 0.08, 1.5, M.white, x, 1.05, -39, null, 0.03);
+          const panel = rbox(1.9, 0.08, 1.3, M.glass, x, 1.1, -38.98, null, 0.03);
+          frame.rotation.x = panel.rotation.x = 0.5;
+          solid(x, -39, 0.95);
+        }
+        // street lamp
+        cyl(0.09, 0.11, 3.3, M.navy, 4.5, 1.65, -40.6, null, 8);
+        rbox(0.9, 0.1, 0.1, M.navy, 4.9, 3.3, -40.6, null, 0.04);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.27, 16, 12), M.lamp);
+        bulb.position.set(5.3, 3.12, -40.6);
+        put(bulb);
+        solid(4.5, -40.6, 0.3);
+      }
+
+      function tower(x, z, w, h, material) {
+        rbox(w, h, w, material, x, h / 2, z, null, 0.18);
+        for (let y = 1.5; y < h - 0.7; y += 1.5) rbox(w + 0.05, 0.34, w + 0.05, M.glass, x, y, z, null, 0.05);
+        solid(x, z, w * 0.64);
+      }
+
+      // Hall III: a skyline, a port crane, a reactor dome and a fast train.
+      function buildFuture() {
+        // tall tapered tower with a gold crown
+        const iconic = cyl(0.95, 1.65, 8.6, M.whiteFlat, 30.5, 4.3, -11.5, null, 4);
+        iconic.rotation.y = Math.PI / 4;
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.98, 1.3, 4), M.gold);
+        crown.position.set(30.5, 9.25, -11.5);
+        crown.rotation.y = Math.PI / 4;
+        put(crown);
+        cyl(0.06, 0.06, 1.3, M.navy, 30.5, 10.5, -11.5, null, 6);
+        solid(30.5, -11.5, 1.4);
+        tower(34.5, -16, 2.8, 7.5, M.white);
+        tower(25, -10.5, 2.4, 5.5, M.stone);
+        tower(39.5, -17.5, 2.6, 6.2, M.white);
+
+        // ship-to-shore crane with a stack of containers
+        const cx = 44.5;
+        const cz = -5.5;
+        for (const [dx, dz] of [[-1.3, -1.1], [1.3, -1.1], [-1.3, 1.1], [1.3, 1.1]]) rbox(0.3, 5.2, 0.3, M.coral, cx + dx, 2.6, cz + dz, null, 0.06);
+        rbox(3.1, 0.34, 2.7, M.coral, cx, 5.2, cz, null, 0.08);
+        rbox(8.2, 0.4, 0.4, M.coral, cx + 1.6, 5.75, cz, null, 0.08);
+        rbox(0.5, 0.5, 0.5, M.navy, cx + 3.6, 5.3, cz, null, 0.08);
+        cyl(0.03, 0.03, 1.6, M.navy, cx + 3.6, 4.3, cz, null, 6);
+        rbox(1, 0.8, 1.9, M.mustard, cx + 3.6, 3.2, cz, null, 0.06);
+        solid(cx, cz, 2.3);
+        [
+          [0, 0.5, 0, M.teal], [0, 0.5, 1.15, M.mustard], [0, 1.5, 0.55, M.coral],
+          [2.6, 0.5, 0.2, M.navy], [2.6, 0.5, 1.35, M.white], [2.6, 1.5, 0.8, M.teal],
+        ].forEach(([dx, y, dz, material]) => rbox(2.4, 0.98, 1.05, material, 41 + dx, y, 0.6 + dz + 4.4, null, 0.06));
+        solid(41.2, 5.6, 1.6);
+        solid(43.4, 5.8, 1.6);
+
+        // reactor dome with a cooling tower and a puff of steam
+        cyl(2.2, 2.2, 1.6, M.white, 19, 0.8, -8, null, 32);
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), M.white);
+        dome.position.set(19, 1.6, -8);
+        put(dome);
+        rbox(0.5, 0.5, 0.5, M.coral, 19, 3.85, -8, null, 0.12);
+        cyl(1.1, 1.65, 3.8, M.stone, 14.6, 1.9, -9.2, null, 24);
+        solid(19, -8, 2.3);
+        solid(14.6, -9.2, 1.7);
+
+        // fast train on its track
+        rbox(15, 0.26, 1.3, M.stone, 26, 0.13, 8, null, 0.06);
+        rbox(5.6, 1.1, 1, M.white, 25.4, 0.95, 8, null, 0.3);
+        rbox(1.6, 0.8, 0.9, M.white, 28.6, 0.82, 8, null, 0.36);
+        rbox(5.2, 0.16, 1.03, M.coral, 25.4, 0.62, 8, null, 0.04);
+        rbox(4.4, 0.3, 1.03, M.glass, 25.2, 1.12, 8, null, 0.06);
+        for (let x = 19.5; x <= 32.6; x += 2.6) solid(x, 8, 1.05);
+      }
+
+      // The final hall: a wall of gold-framed dream cards, with one frame left empty for you.
+      function buildWall() {
+        rbox(12.8, 0.4, 1.2, M.stone, -11, 0.2, 30, null, 0.08);
+        rbox(12, 4.2, 0.7, M.white, -11, 2.5, 30, null, 0.14);
+        const cols = [-4.35, -1.45, 1.45, 4.35];
+        const rows = [3.5, 1.75];
+        rows.forEach((y, r) =>
+          cols.forEach((dx, c) => {
+            const empty = r === 1 && c === 3;
+            rbox(2.1, 1.25, 0.08, empty ? M.mustard : M.gold, -11 + dx, y, 30.37, null, 0.04);
+            rbox(1.86, 1.01, 0.08, M.white, -11 + dx, y, 30.4, null, 0.03);
+            if (empty) return;
+            rbox(1.3, 0.08, 0.04, M.navy, -11 + dx, y + 0.2, 30.45, null, 0.02);
+            rbox(0.9, 0.08, 0.04, M.navy, -11 + dx - 0.2, y - 0.05, 30.45, null, 0.02);
+            rbox(1.1, 0.08, 0.04, M.navy, -11 + dx - 0.1, y - 0.3, 30.45, null, 0.02);
+          })
+        );
+        for (let x = -16.2; x <= -5.7; x += 2.1) solid(x, 30, 1.05);
+
+        // a giant pencil leaning by the wall
+        const pencil = new THREE.Group();
+        cyl(0.32, 0.32, 4.2, M.mustard, 0, 2.8, 0, pencil, 6);
+        cyl(0.33, 0.33, 0.3, M.white, 0, 5.05, 0, pencil, 6);
+        cyl(0.32, 0.32, 0.45, M.coral, 0, 5.4, 0, pencil, 6);
+        const wood = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.7, 6), M.stone);
+        wood.rotation.x = Math.PI;
+        wood.position.y = 0.35;
+        put(wood, pencil);
+        const lead = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.26, 6), M.navy);
+        lead.rotation.x = Math.PI;
+        lead.position.y = 0.13;
+        put(lead, pencil);
+        pencil.position.set(-4, 0, 31.9);
+        pencil.rotation.set(-0.3, 0, 0.14);
+        scene.add(pencil);
+        solid(-4, 31.4, 0.7);
+      }
+
+      buildIdentity();
+      buildBelonging();
+      buildFuture();
+      buildWall();
+
+      // Sign board: hall number, name and theme, always facing the camera.
+      function buildSign(zone) {
+        const [x, z] = zone.sign;
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = Math.PI / 4;
+        const tex = label(1024, 384, (ctx, w, h) => {
+          ctx.fillStyle = '#FFFDF8';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = zone.color;
+          ctx.fillRect(0, 0, w, 28);
+          ctx.textAlign = 'center';
+          ctx.direction = 'ltr';
+          ctx.fillStyle = '#8A6A14';
+          ctx.font = `700 58px ${DISPLAY}`;
+          ctx.fillText(zone.numeral, w / 2, 100);
+          ctx.direction = lang === 'ar' ? 'rtl' : 'ltr';
+          ctx.fillStyle = '#0B1F3A';
+          const title = t(zone.title);
+          titleFont(ctx, title, 164, w - 110);
+          ctx.fillText(title, w / 2, 246);
+          ctx.fillStyle = 'rgba(11, 31, 58, 0.72)';
+          const sub = t(zone.sub);
+          fit(ctx, sub, 700, SANS, 54, w - 110);
+          ctx.fillText(sub, w / 2, 332);
+        });
+        rbox(8.5, 3.4, 0.34, M.navy, 0, 4.1, 0, g, 0.12);
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(8.1, 3.04), new THREE.MeshBasicMaterial({ map: tex }));
+        face.position.set(0, 4.1, 0.18);
+        g.add(face);
+        cyl(0.13, 0.15, 2.5, M.navy, -3.2, 1.25, 0, g, 10);
+        cyl(0.13, 0.15, 2.5, M.navy, 3.2, 1.25, 0, g, 10);
+        scene.add(g);
+        // The car can drive under the board, between the two posts.
+        solid(x - 3.2 * Math.SQRT1_2, z + 3.2 * Math.SQRT1_2, 0.4);
+        solid(x + 3.2 * Math.SQRT1_2, z - 3.2 * Math.SQRT1_2, 0.4);
+      }
+
+      // Glowing trigger pad with a floating beacon above it.
+      function buildPad(zone) {
+        const [x, z] = zone.pad;
+        const glow = (opacity) => new THREE.MeshBasicMaterial({ color: zone.color, transparent: true, opacity, depthWrite: false });
+        const fill = flat(new THREE.CircleGeometry(PAD_R - 0.4, 48), glow(0.3), x, z, 0.04);
+        const ring = flat(new THREE.RingGeometry(PAD_R - 0.45, PAD_R, 72), glow(0.95), x, z, 0.05);
+        const ripple = flat(new THREE.RingGeometry(PAD_R, PAD_R + 0.22, 72), glow(0.6), x, z, 0.045);
+        fill.renderOrder = ring.renderOrder = ripple.renderOrder = 3;
+        const beacon = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.62),
+          clay(zone.color, { emissive: zone.color, emissiveIntensity: 0.35, flatShading: true })
+        );
+        beacon.position.set(x, 3.4, z);
+        put(beacon);
+        Object.assign(zone, { fill, ring, ripple, beacon, armed: true, phase: rand() * 6 });
+      }
+      ZONES.forEach((zone) => {
+        buildSign(zone);
+        buildPad(zone);
+      });
+
+      /* =====================================================================
+         8. PUSHABLE PROPS
+         Each prop is a circle on the ground with a velocity. No physics engine.
+         ===================================================================== */
+      const props = [];
+      function prop(type, x, z, material) {
+        const ball = type === 'ball';
+        const size = ball ? 0.62 : 1.15;
+        const mesh = ball
+          ? new THREE.Mesh(new THREE.SphereGeometry(size, 24, 16), material)
+          : new THREE.Mesh(new RoundedBoxGeometry(size, size, size, 3, 0.14), material);
+        mesh.position.set(x, ball ? size : size / 2, z);
+        mesh.rotation.y = rand() * Math.PI;
+        put(mesh);
+        props.push({ mesh, ball, x, z, vx: 0, vz: 0, r: ball ? size : size * 0.62, spin: 0 });
+      }
+      [
+        ['box', 10.5, -15.5, M.coral], ['box', 12, -16, M.white], ['box', 11.2, -17.5, M.mustard],
+        ['box', -13.5, 9.5, M.teal], ['box', -15, 10.4, M.white], ['ball', -19, -6.5, M.coral],
+        ['ball', -21, -5, M.white], ['ball', 17, 9.5, M.mustard], ['box', 6, 21, M.coral],
+        ['box', 7.5, 22, M.teal], ['box', -7, -22, M.mustard], ['ball', -5.6, -23.4, M.white],
+        ['box', 23, -4.5, M.white], ['box', -25, 7, M.coral], ['ball', -6, 14, M.teal],
+      ].forEach(([type, x, z, material]) => prop(type, x, z, material));
+
+      /* =====================================================================
+         9. THE CAR: a compact desert 4x4, built facing +z
+         ===================================================================== */
+      const car = new THREE.Group();
+      const body = new THREE.Group(); // leans and bounces; the wheels stay on the ground
+      car.add(body);
+      rbox(1.84, 0.2, 3.44, M.navy, 0, 0.52, 0, body, 0.08); // skirt and bumpers
+      rbox(1.72, 0.52, 3.3, M.coral, 0, 0.8, 0, body, 0.22); // chassis
+      rbox(1.5, 0.62, 1.56, M.white, 0, 1.34, -0.3, body, 0.22); // cabin
+      rbox(1.28, 0.36, 0.06, M.glass, 0, 1.38, 0.49, body, 0.02); // windscreen
+      rbox(1.2, 0.32, 0.06, M.glass, 0, 1.38, -1.09, body, 0.02); // rear window
+      rbox(0.06, 0.34, 1.1, M.glass, 0.76, 1.38, -0.3, body, 0.02);
+      rbox(0.06, 0.34, 1.1, M.glass, -0.76, 1.38, -0.3, body, 0.02);
+      rbox(1.3, 0.08, 1.2, M.mustard, 0, 1.71, -0.3, body, 0.03); // roof rack
+      rbox(0.34, 0.03, 1.08, M.white, 0, 1.07, 1.06, body, 0.01); // bonnet stripe
+      for (const side of [-1, 1]) {
+        const light = cyl(0.16, 0.16, 0.08, M.lamp, side * 0.55, 0.84, 1.66, body, 16);
+        light.rotation.x = Math.PI / 2;
+        rbox(0.32, 0.14, 0.06, M.red, side * 0.55, 0.86, -1.66, body, 0.02);
+      }
+      const spare = cyl(0.42, 0.42, 0.26, M.tyre, 0, 0.98, -1.79, body, 20);
+      spare.rotation.x = Math.PI / 2;
+      // a small Egyptian flag on a pole at the back
+      cyl(0.03, 0.03, 1.5, M.navy, -0.72, 1.8, -1.5, body, 6);
+      const flag = new THREE.Group();
+      flag.position.set(-0.72, 2.34, -1.5);
+      [M.red, M.white, M.black].forEach((material, i) => rbox(0.03, 0.14, 0.62, material, 0, 0.14 - i * 0.14, -0.33, flag, 0.01));
+      body.add(flag);
+
+      const WHEEL_R = 0.48;
+      const wheelGeo = new THREE.CylinderGeometry(WHEEL_R, WHEEL_R, 0.38, 22).rotateZ(Math.PI / 2);
+      const hubGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.4, 14).rotateZ(Math.PI / 2);
+      const wheels = [];
+      for (const [x, z, front] of [[0.98, 1.08, true], [-0.98, 1.08, true], [0.98, -1.08, false], [-0.98, -1.08, false]]) {
+        const pivot = new THREE.Group(); // turns left and right
+        pivot.position.set(x, WHEEL_R, z);
+        const spin = new THREE.Group(); // rolls
+        put(new THREE.Mesh(wheelGeo, M.tyre), spin);
+        put(new THREE.Mesh(hubGeo, M.white), spin);
+        pivot.add(spin);
+        car.add(pivot);
+        wheels.push({ pivot, spin, front });
+      }
+      scene.add(car);
+
+      // Dust kicked up by the rear wheels.
+      const dust = [];
+      const dustGeo = new THREE.SphereGeometry(0.24, 8, 6);
+      for (let i = 0; i < 24; i++) {
+        const mesh = new THREE.Mesh(dustGeo, new THREE.MeshBasicMaterial({ color: '#E0C9A9', transparent: true, opacity: 0, depthWrite: false }));
+        mesh.visible = false;
+        scene.add(mesh);
+        dust.push({ mesh, life: 0 });
+      }
+      let dustNext = 0;
+      let dustClock = 0;
+      function puff(x, z) {
+        const d = dust[dustNext++ % dust.length];
+        d.life = 1;
+        d.mesh.visible = true;
+        d.mesh.position.set(x + (rand() - 0.5) * 0.3, 0.22, z + (rand() - 0.5) * 0.3);
+      }
+
+      /* =====================================================================
+         10. INPUT: keyboard and on-screen buttons
+         ===================================================================== */
+      const keys = { up: false, down: false, left: false, right: false, brake: false };
+      const touch = { up: false, down: false, left: false, right: false };
+      // e.code is the physical key, so this also works on an Arabic keyboard layout.
+      const KEYMAP = {
+        KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down',
+        KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'brake',
+      };
+      const clearInput = () => {
+        for (const k in keys) keys[k] = false;
+        for (const k in touch) touch[k] = false;
+        document.querySelectorAll('.ctl.on').forEach((b) => b.classList.remove('on'));
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Escape' && activeZone) {
+          e.preventDefault();
+          closeCard();
+          return;
+        }
+        if (activeZone) {
+          if (e.code === 'Tab') trapFocus(e);
+          return; // while a card is open the keys belong to the card
+        }
+        const k = KEYMAP[e.code];
+        if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
+        // Space or Enter on a focused button should press that button, not brake.
+        if (k === 'brake' && e.target instanceof Element && e.target.closest('button, a')) return;
+        e.preventDefault();
+        keys[k] = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        const k = KEYMAP[e.code];
+        if (k) keys[k] = false;
+      });
+      window.addEventListener('blur', clearInput);
+
+      for (const button of document.querySelectorAll('.ctl')) {
+        const k = button.dataset.k;
+        button.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          try {
+            button.setPointerCapture(e.pointerId);
+          } catch {
+            /* capture is optional */
+          }
+          touch[k] = true;
+          button.classList.add('on');
+        });
+        const release = () => {
+          touch[k] = false;
+          button.classList.remove('on');
+        };
+        button.addEventListener('pointerup', release);
+        button.addEventListener('pointercancel', release);
+        button.addEventListener('lostpointercapture', release);
+        button.addEventListener('contextmenu', (e) => e.preventDefault());
+      }
+      if (coarse) document.body.classList.add('touch');
+      window.addEventListener('touchstart', () => document.body.classList.add('touch'), { once: true, passive: true });
+
+      /* =====================================================================
+         11. HUD AND CONTENT CARD
+         ===================================================================== */
+      const overlay = document.getElementById('overlay');
+      const card = document.getElementById('card');
+      const cardBody = document.getElementById('card-body');
+      const cardFoot = document.getElementById('card-foot');
+      const cardClose = document.getElementById('card-close');
+      const jump = document.getElementById('jump');
+      let activeZone = null;
+
+      const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+
+      function renderHud() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = t(STR.pageTitle);
+        canvas.setAttribute('aria-label', t(STR.canvas));
+        document.getElementById('tagline').textContent = t(STR.tagline);
+        document.getElementById('hint-keys').textContent = t(STR.hintKeys);
+        document.getElementById('hint-touch').textContent = t(STR.hintTouch);
+        cardClose.setAttribute('aria-label', t(STR.close));
+        for (const k of ['left', 'right', 'up', 'down']) document.getElementById(`ctl-${k}`).setAttribute('aria-label', t(STR.ctl[k]));
+
+        jump.setAttribute('aria-label', t(STR.jump));
+        jump.replaceChildren();
+        for (const zone of ZONES) {
+          const b = el('button', 'btn');
+          b.type = 'button';
+          b.style.setProperty('--c', zone.color);
+          b.append(el('span', 'dot'), el('span', '', t(zone.short)));
+          b.addEventListener('click', () => {
+            b.blur();
+            jumpTo(zone);
+          });
+          jump.append(b);
+        }
+        const langBtn = el('button', 'btn quiet', t(STR.langBtn));
+        langBtn.type = 'button';
+        langBtn.setAttribute('aria-label', t(STR.langLabel));
+        langBtn.addEventListener('click', () => {
+          langBtn.blur();
+          setLang(lang === 'ar' ? 'en' : 'ar');
+        });
+        const site = el('a', 'btn quiet', t(STR.site));
+        site.href = './';
+        jump.append(langBtn, site);
+      }
+
+      function renderCard(zone) {
+        card.style.setProperty('--c', zone.color);
+        document.getElementById('card-eyebrow').textContent = `${zone.hall ? t(hallOf(zone.hall)) : t(STR.finalHall)} · ${t(zone.sub)}`;
+        document.getElementById('card-title').textContent = t(zone.title);
+        document.getElementById('card-lede').textContent = t(zone.text);
+        cardBody.replaceChildren();
+        cardFoot.replaceChildren();
+
+        if (zone.hall) {
+          // One row per milestone: name, headline number, official source, full plaque.
+          const list = el('ul', 'list');
+          for (const m of MILESTONES.filter((item) => item.pillar === zone.key)) {
+            const row = el('li');
+            const links = el('p', 'links');
+            const source = el('a', '', `${t(STR.source)} ↗`);
+            source.href = m.url;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            const plaque = el('a', 'plain', t(STR.plaque));
+            plaque.href = `./#${m.id}`;
+            links.append(source, plaque);
+            row.append(el('p', 't', t(m.title)), el('p', 'm', t(m.metric)), links);
+            list.append(row);
+          }
+          cardBody.append(list);
+          cardFoot.append(el('p', 'note', t(STR.sisNote)));
+        } else {
+          const list = el('ul', 'list points');
+          for (const point of wallPoints()) list.append(el('li', '', t(point)));
+          cardBody.append(list);
+          const cta = el('a', 'cta', t(STR.writeDream));
+          cta.href = './#wall';
+          cardFoot.append(cta);
+        }
+        const resume = el('button', 'cta line', t(STR.resume));
+        resume.type = 'button';
+        resume.addEventListener('click', closeCard);
+        cardFoot.append(resume);
+      }
+
+      function openCard(zone) {
+        activeZone = zone;
+        zone.armed = false; // will not reopen until the car has left the pad
+        clearInput();
+        renderCard(zone);
+        cardBody.scrollTop = 0;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        cardClose.focus({ preventScroll: true });
+      }
+      function closeCard() {
+        if (!activeZone) return;
+        activeZone = null;
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      }
+      function trapFocus(e) {
+        const items = [...card.querySelectorAll('a[href], button')];
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!card.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      cardClose.addEventListener('click', closeCard);
+      overlay.addEventListener('pointerdown', (e) => {
+        if (e.target === overlay) closeCard();
+      });
+
+      // Quick jump: put the car on the pad and open its card, no driving needed.
+      function jumpTo(zone) {
+        state.x = zone.pad[0];
+        state.z = zone.pad[1];
+        state.v = 0;
+        state.steer = 0;
+        for (const other of ZONES) other.armed = other !== zone;
+        openCard(zone);
+      }
+
+      function setLang(next) {
+        lang = next;
+        try {
+          localStorage.setItem('athar-lang', lang);
+        } catch {
+          /* ignore blocked storage */
+        }
+        renderHud();
+        redrawLabels();
+        if (activeZone) renderCard(activeZone);
+      }
+
+      /* =====================================================================
+         12. DRIVING MODEL AND COLLISIONS
+         ===================================================================== */
+      const state = { x: 2.2, z: 2.2, heading: -Math.PI * 0.75, v: 0, steer: 0 };
+      const MAX_FWD = 17;
+      const MAX_REV = 7;
+      const ACCEL = 20;
+      const REV_ACCEL = 12;
+      const BRAKE = 34;
+      const HANDBRAKE = 30;
+      const ROLLING = 1.6;
+      const DRAG = 0.7;
+      const TURN = 2.25;
+      const CAR_R = 1.0; // the car is two circles, one over each axle
+      const CAR_HALF = 0.85;
+
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const approach = (v, target, step) => (v < target ? Math.min(v + step, target) : Math.max(v - step, target));
+
+      function drive(dt) {
+        const driving = !activeZone;
+        const throttle = driving ? (keys.up || touch.up ? 1 : 0) - (keys.down || touch.down ? 1 : 0) : 0;
+        const steerInput = driving ? (keys.left || touch.left ? 1 : 0) - (keys.right || touch.right ? 1 : 0) : 0;
+        const braking = !driving || keys.brake;
+
+        if (throttle > 0) state.v += (state.v < 0 ? BRAKE : ACCEL) * dt;
+        else if (throttle < 0) state.v -= (state.v > 0 ? BRAKE : REV_ACCEL) * dt;
+        else state.v = approach(state.v, 0, ROLLING * dt);
+        if (braking) state.v = approach(state.v, 0, HANDBRAKE * dt);
+        state.v *= Math.exp(-DRAG * dt);
+        state.v = clamp(state.v, -MAX_REV, MAX_FWD);
+
+        // Steering eases in, needs motion to take effect, and flips naturally in reverse.
+        state.steer += (steerInput - state.steer) * (1 - Math.exp(-9 * dt));
+        const grip = clamp(state.v / 6, -1, 1);
+        const calmAtSpeed = 1 - 0.25 * (Math.abs(state.v) / MAX_FWD);
+        state.heading += state.steer * TURN * grip * calmAtSpeed * dt;
+
+        state.x += Math.sin(state.heading) * state.v * dt;
+        state.z += Math.cos(state.heading) * state.v * dt;
+        return { throttle };
+      }
+
+      function collideCar() {
+        const fx = Math.sin(state.heading);
+        const fz = Math.cos(state.heading);
+        // Lose speed in proportion to how squarely the car meets the surface.
+        const scrub = (nx, nz, amount) => {
+          const along = (fx * nx + fz * nz) * Math.sign(state.v);
+          if (along < 0) state.v *= 1 - Math.min(1, -along) * amount;
+        };
+        for (const offset of [CAR_HALF, -CAR_HALF]) {
+          for (const s of statics) {
+            const dx = state.x + fx * offset - s.x;
+            const dz = state.z + fz * offset - s.z;
+            const min = CAR_R + s.r;
+            const d2 = dx * dx + dz * dz;
+            if (d2 >= min * min || d2 < 1e-8) continue;
+            const d = Math.sqrt(d2);
+            state.x += (dx / d) * (min - d);
+            state.z += (dz / d) * (min - d);
+            scrub(dx / d, dz / d, 0.85);
+          }
+        }
+        // World edge: slide along the kerb.
+        const r = Math.hypot(state.x, state.z);
+        if (r > BOUND) {
+          state.x *= BOUND / r;
+          state.z *= BOUND / r;
+          scrub(-state.x / BOUND, -state.z / BOUND, 0.6);
+        }
+      }
+
+      function updateProps(dt) {
+        const fx = Math.sin(state.heading);
+        const fz = Math.cos(state.heading);
+        const friction = Math.exp(-2.2 * dt);
+        for (const p of props) {
+          // pushed by the car
+          for (const offset of [CAR_HALF, -CAR_HALF]) {
+            const dx = p.x - (state.x + fx * offset);
+            const dz = p.z - (state.z + fz * offset);
+            const min = CAR_R + p.r;
+            const d2 = dx * dx + dz * dz;
+            if (d2 >= min * min || d2 < 1e-8) continue;
+            const d = Math.sqrt(d2);
+            const nx = dx / d;
+            const nz = dz / d;
+            p.x += nx * (min - d);
+            p.z += nz * (min - d);
+            const closing = (fx * state.v - p.vx) * nx + (fz * state.v - p.vz) * nz;
+            if (closing > 0) {
+              p.vx += nx * closing * 1.15;
+              p.vz += nz * closing * 1.15;
+              p.spin += (rand() - 0.5) * closing * 0.7;
+              state.v *= 0.94;
+            }
+          }
+          p.x += p.vx * dt;
+          p.z += p.vz * dt;
+          p.vx *= friction;
+          p.vz *= friction;
+
+          // bounce off landmarks
+          for (const s of statics) {
+            const dx = p.x - s.x;
+            const dz = p.z - s.z;
+            const min = p.r + s.r;
+            const d2 = dx * dx + dz * dz;
+            if (d2 >= min * min || d2 < 1e-8) continue;
+            const d = Math.sqrt(d2);
+            const nx = dx / d;
+            const nz = dz / d;
+            p.x += nx * (min - d);
+            p.z += nz * (min - d);
+            const vn = p.vx * nx + p.vz * nz;
+            if (vn < 0) {
+              p.vx -= 1.4 * vn * nx;
+              p.vz -= 1.4 * vn * nz;
+            }
+          }
+          // stay inside the kerb
+          const r = Math.hypot(p.x, p.z);
+          const limit = WORLD_R - 0.5 - p.r;
+          if (r > limit) {
+            const nx = p.x / r;
+            const nz = p.z / r;
+            p.x = nx * limit;
+            p.z = nz * limit;
+            const vn = p.vx * nx + p.vz * nz;
+            if (vn > 0) {
+              p.vx -= 1.4 * vn * nx;
+              p.vz -= 1.4 * vn * nz;
+            }
+          }
+        }
+        // props nudge each other
+        for (let i = 0; i < props.length; i++) {
+          for (let j = i + 1; j < props.length; j++) {
+            const a = props[i];
+            const b = props[j];
+            const dx = b.x - a.x;
+            const dz = b.z - a.z;
+            const min = a.r + b.r;
+            const d2 = dx * dx + dz * dz;
+            if (d2 >= min * min || d2 < 1e-8) continue;
+            const d = Math.sqrt(d2);
+            const nx = dx / d;
+            const nz = dz / d;
+            const half = (min - d) / 2;
+            a.x -= nx * half;
+            a.z -= nz * half;
+            b.x += nx * half;
+            b.z += nz * half;
+            const closing = (a.vx - b.vx) * nx + (a.vz - b.vz) * nz;
+            if (closing > 0) {
+              a.vx -= nx * closing * 0.9;
+              a.vz -= nz * closing * 0.9;
+              b.vx += nx * closing * 0.9;
+              b.vz += nz * closing * 0.9;
+            }
+          }
+        }
+        // show the result
+        for (const p of props) {
+          p.mesh.position.x = p.x;
+          p.mesh.position.z = p.z;
+          const speed = Math.hypot(p.vx, p.vz);
+          if (p.ball) {
+            if (speed > 0.01) {
+              rollAxis.set(p.vz / speed, 0, -p.vx / speed);
+              p.mesh.rotateOnWorldAxis(rollAxis, (speed * dt) / p.r);
+            }
+          } else {
+            p.mesh.rotation.y += p.spin * dt;
+            p.spin *= Math.exp(-3 * dt);
+          }
+        }
+      }
+      const rollAxis = new THREE.Vector3();
+
+      /* =====================================================================
+         13. FRAME LOOP
+         ===================================================================== */
+      const clock = new THREE.Clock();
+      const camTarget = new THREE.Vector3(state.x, 0, state.z);
+      const wanted = new THREE.Vector3();
+      let time = 0;
+      let lastV = 0;
+      let pitch = 0;
+      let roll = 0;
+      let started = false;
+
+      function resize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        // Pull back on tall, narrow screens so the surroundings stay visible.
+        camScale = camera.aspect < 0.8 ? 1.42 : camera.aspect < 1.25 ? 1.15 : 1;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function frame() {
+        const dt = Math.min(clock.getDelta(), 0.05);
+        time += dt;
+
+        const { throttle } = drive(dt);
+        collideCar();
+        updateProps(dt);
+
+        const fx = Math.sin(state.heading);
+        const fz = Math.cos(state.heading);
+        const pace = Math.abs(state.v) / MAX_FWD;
+
+        // car pose: lean out of turns, dip under braking, lift under power
+        car.position.set(state.x, 0, state.z);
+        car.rotation.y = state.heading;
+        const accel = (state.v - lastV) / Math.max(dt, 1e-4);
+        lastV = state.v;
+        const ease = 1 - Math.exp(-8 * dt);
+        pitch += (clamp(-accel * 0.004, -0.07, 0.09) - pitch) * ease;
+        roll += (state.steer * pace * 0.09 - roll) * ease;
+        if (!calm) {
+          body.rotation.x = pitch;
+          body.rotation.z = roll;
+          body.position.y = Math.sin(time * 22) * 0.012 * Math.min(1, Math.abs(state.v) / 6);
+          flag.rotation.y = Math.sin(time * 7) * (0.08 + pace * 0.22);
+        }
+        for (const w of wheels) {
+          w.spin.rotation.x += (state.v * dt) / WHEEL_R;
+          if (w.front) w.pivot.rotation.y = state.steer * 0.5;
+        }
+
+        // dust from the rear wheels when working hard
+        if (!calm) {
+          dustClock -= dt;
+          if (dustClock <= 0 && Math.abs(state.v) > 3 && (throttle !== 0 || Math.abs(state.steer) > 0.6)) {
+            dustClock = 0.06;
+            const side = dustNext % 2 ? 0.98 : -0.98;
+            puff(state.x - fx * 1.1 + fz * side, state.z - fz * 1.1 - fx * side);
+          }
+          for (const d of dust) {
+            if (d.life <= 0) continue;
+            d.life -= dt / 0.7;
+            d.mesh.position.y += dt * 0.6;
+            d.mesh.scale.setScalar(1 + (1 - d.life) * 2.4);
+            d.mesh.material.opacity = Math.max(0, d.life) * 0.5;
+            if (d.life <= 0) d.mesh.visible = false;
+          }
+        }
+
+        // stations: pulse the pad, spin the beacon, open the card when the car rolls on
+        for (const zone of ZONES) {
+          const dist = Math.hypot(state.x - zone.pad[0], state.z - zone.pad[1]);
+          if (!activeZone && zone.armed && dist < PAD_R - 0.3) openCard(zone);
+          else if (!zone.armed && zone !== activeZone && dist > PAD_R + 1.6) zone.armed = true;
+          if (!calm) {
+            const wave = (time * 0.55 + zone.phase) % 1;
+            zone.ripple.scale.setScalar(1 + wave * 0.55);
+            zone.ripple.material.opacity = (1 - wave) * 0.6;
+            zone.fill.material.opacity = 0.26 + Math.sin(time * 2.4 + zone.phase) * 0.08;
+            zone.beacon.rotation.y = time * 1.2 + zone.phase;
+            zone.beacon.position.y = 3.4 + Math.sin(time * 1.8 + zone.phase) * 0.22;
+          }
+        }
+
+        // boats drift back and forth on the Nile
+        for (const b of boats) {
+          b.angle += b.dir * b.speed * dt;
+          if (Math.abs(b.angle) > 0.95) b.dir = -Math.sign(b.angle);
+          b.g.position.set(66 * Math.cos(b.angle), Math.sin(time * 1.4 + b.phase) * 0.05, -66 * Math.sin(b.angle));
+          b.g.rotation.y = b.angle + (b.dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+        }
+
+        // camera glides after the car and looks a little ahead of it
+        wanted.set(state.x + fx * state.v * 0.22, 0, state.z + fz * state.v * 0.22);
+        camTarget.lerp(wanted, 1 - Math.exp(-5 * dt));
+        camera.position.copy(camTarget).addScaledVector(CAM_OFFSET, camScale);
+        camera.lookAt(camTarget);
+
+        renderer.render(scene, camera);
+        if (!started) {
+          started = true;
+          window.__atharReady = true;
+          boot.classList.add('done');
+        }
+      }
+
+      /* =====================================================================
+         14. START
+         ===================================================================== */
+      renderHud();
+      redrawLabels();
+      renderer.setAnimationLoop(frame);
+
+      // Redraw the painted text once the Arabic and Latin fonts have arrived.
+      if (document.fonts?.load) {
+        Promise.all([
+          document.fonts.load("700 80px 'Amiri'", 'أثر'),
+          document.fonts.load("700 80px 'Amiri'", 'IV'),
+          document.fonts.load("700 40px 'Cairo'", 'أثر'),
+          document.fonts.load("800 40px 'Cairo'", 'ATHAR'),
+        ])
+          .then(redrawLabels)
+          .catch(() => {});
+      }
+    </script>
+
+    <!-- If the 3D engine cannot load (offline, blocked CDN, no WebGL), say so instead of waiting forever. -->
+    <script>
+      setTimeout(function () {
+        if (!window.__atharReady) document.getElementById('boot').classList.add('failed');
+      }, 12000);
+    </script>
+  </body>
+</html>

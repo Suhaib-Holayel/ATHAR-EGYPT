@@ -2,13 +2,13 @@ import SectorGraphic from './SectorGraphic.jsx';
 import { useLang } from '../i18n.js';
 
 // Real photo when the milestone has one (local file under /public/images), otherwise drawn SVG art.
-export default function Media({ item, className = '', eager = false }) {
+export default function Media({ item, className = '', eager = false, small = false }) {
   const { t } = useLang();
   if (!item.image) return <SectorGraphic type={item.graphic} className={className} />;
   return (
     <div className={`relative overflow-hidden bg-nile ${className}`}>
       <img
-        src={item.image.src}
+        src={(small && item.image.thumb) || item.image.src}
         alt={t(item.image.alt)}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
@@ -23,7 +23,12 @@ export default function Media({ item, className = '', eager = false }) {
 
 export function PhotoCredit({ image, className = '' }) {
   const { tx } = useLang();
-  if (!image) return null;
+  if (!image)
+    return (
+      <span className={`text-[10px] font-semibold text-nile/45 ${className}`}>
+        {tx('رسم توضيحي: لا توجد بعد صورة حرة موثقة لهذا المشروع', 'Illustration: no verified free photo of this project yet')}
+      </span>
+    );
   return (
     <a
       href={image.credit.url}

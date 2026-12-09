@@ -6,7 +6,9 @@
 //             Singapore ≈ 735 km²). Keep every comparison traceable to an official figure.
 // `sustain`, why the project matters for a sustainable Egypt.
 
-export const MESSAGES = {
+import { MORE_MESSAGES } from './more.js';
+
+const CORE_MESSAGES = {
   gem: {
     scale: {
       ar: 'موقعه يعادل نحو 68 ملعب كرة قدم، ولو وقفت دقيقة واحدة أمام كل قطعة لاحتجت أكثر من 69 يومًا متواصلة لترى المجموعة كلها.',
@@ -158,3 +160,5 @@ export const MESSAGES = {
     },
   },
 };
+
+export const MESSAGES = { ...CORE_MESSAGES, ...MORE_MESSAGES };

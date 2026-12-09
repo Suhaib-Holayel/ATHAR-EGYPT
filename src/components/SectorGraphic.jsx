@@ -233,6 +233,60 @@ const scenes = {
       ))}
     </>
   ),
+  farm: (
+    <>
+      <circle cx="92" cy="72" r="44" fill={F} stroke={W} strokeWidth="1.2" />
+      <circle cx="92" cy="72" r="30" fill="none" stroke={W} strokeWidth="0.8" opacity="0.6" />
+      <circle cx="92" cy="72" r="15" fill="none" stroke={W} strokeWidth="0.8" opacity="0.6" />
+      <line x1="92" y1="72" x2="130" y2="50" stroke={G} strokeWidth="2" />
+      <circle cx="92" cy="72" r="3.5" fill={G} />
+      {[0, 1, 2, 3].map((r) => (
+        <path key={r} d={`M170 ${58 + r * 16} Q215 ${50 + r * 16} 300 ${58 + r * 16}`} fill="none" stroke={r % 2 ? W : G} strokeWidth="1.4" opacity={r % 2 ? 0.6 : 1} />
+      ))}
+      {[190, 222, 254, 286].map((x) => (
+        <path key={x} d={`M${x} 46 v-14 M${x} 38 q-6 -4 -6 -10 M${x} 38 q6 -4 6 -10`} fill="none" stroke={G} strokeWidth="1.4" />
+      ))}
+    </>
+  ),
+  water: (
+    <>
+      <circle cx="84" cy="74" r="34" fill={F} stroke={W} strokeWidth="1.2" />
+      <circle cx="84" cy="74" r="20" fill="none" stroke={G} strokeWidth="1.4" />
+      <line x1="50" y1="74" x2="118" y2="74" stroke={W} strokeWidth="1" />
+      <circle cx="176" cy="74" r="26" fill={F} stroke={W} strokeWidth="1.2" />
+      <circle cx="176" cy="74" r="14" fill="none" stroke={G} strokeWidth="1.4" />
+      <path d="M118 74 H150 M202 74 H232" stroke={G} strokeWidth="2.4" />
+      <path d="M232 62 q10 -8 20 0 t20 0 t20 0" fill="none" stroke={W} strokeWidth="1.4" />
+      <path d="M232 76 q10 -8 20 0 t20 0 t20 0" fill="none" stroke={G} strokeWidth="1.6" />
+      <path d="M232 90 q10 -8 20 0 t20 0 t20 0" fill="none" stroke={W} strokeWidth="1.4" opacity="0.6" />
+    </>
+  ),
+  factory: (
+    <>
+      <path d="M40 112 V70 L72 86 V70 L104 86 V70 L136 86 V112 Z" fill={F} stroke={W} strokeWidth="1.2" />
+      <rect x="150" y="38" width="14" height="74" fill={F} stroke={G} strokeWidth="1.6" />
+      <rect x="176" y="52" width="14" height="60" fill={F} stroke={G} strokeWidth="1.6" />
+      <path d="M157 30 q8 -8 16 -2 M183 44 q8 -8 16 -2" fill="none" stroke={W} strokeWidth="1.2" opacity="0.7" />
+      <rect x="206" y="78" width="80" height="34" fill={F} stroke={W} strokeWidth="1.2" />
+      {[216, 236, 256].map((x) => (
+        <rect key={x} x={x} y="88" width="12" height="12" fill="none" stroke={G} strokeWidth="1.2" />
+      ))}
+      <line x1="30" y1="112" x2="296" y2="112" stroke={G} strokeWidth="1.6" />
+    </>
+  ),
+  campus: (
+    <>
+      <path d="M70 62 L160 34 L250 62 Z" fill={F} stroke={G} strokeWidth="1.8" />
+      <rect x="78" y="62" width="164" height="8" fill={F} stroke={W} strokeWidth="1" />
+      {[92, 122, 152, 182, 212].map((x) => (
+        <rect key={x} x={x} y="70" width="10" height="36" fill="none" stroke={W} strokeWidth="1.2" />
+      ))}
+      <rect x="70" y="106" width="180" height="6" fill={F} stroke={G} strokeWidth="1.4" />
+      <path d="M262 112 V84 h30 V112" fill={F} stroke={W} strokeWidth="1.2" />
+      <path d="M28 112 V84 h30 V112" fill={F} stroke={W} strokeWidth="1.2" />
+      <circle cx="160" cy="50" r="4" fill={G} />
+    </>
+  ),
 };
 
 export default function SectorGraphic({ type, className = '' }) {

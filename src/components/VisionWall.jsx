@@ -34,9 +34,11 @@ async function copyText(text) {
 }
 
 function VisionCard({ v, onDelete, fresh }) {
-  const { tx } = useLang();
+  const { t, tx } = useLang();
   const [copied, setCopied] = useState(false);
-  const text = `«${v.dream}»\n, ${v.name}، ${v.city}\n#أثر_مصر #أبدع_لوطنك`;
+  // Sample cards carry both languages; visitors' cards are shown as written.
+  v = { ...v, name: t(v.name), city: t(v.city), dream: t(v.dream) };
+  const text = `«${v.dream}»\n${[v.name, v.city].filter(Boolean).join(tx('، ', ', '))}\n#أثر_مصر #أبدع_لوطنك`;
 
   const copy = async () => {
     if (await copyText(text)) {
