@@ -1,0 +1,314 @@
+// أَثَر | ATHAR — verified dataset.
+// Every `source.url` below is an official State Information Service (SIS) page supplied
+// with the project brief. Do not add a milestone without a primary official source.
+
+export const PILLARS = {
+  identity: {
+    ar: 'هويتي',
+    en: 'My Identity',
+    sub: { ar: 'الهوية والتراث', en: 'Identity & Heritage' },
+    chapter: 'I',
+  },
+  belonging: {
+    ar: 'انتمائي',
+    en: 'My Belonging',
+    sub: { ar: 'الانتماء والإنجاز الحديث', en: 'Belonging & Modern Milestones' },
+    chapter: 'II',
+  },
+  future: {
+    ar: 'حلمي للمستقبل',
+    en: 'My Dream for the Future',
+    sub: { ar: 'المستقبل ورؤية مصر 2030', en: 'Dream for the Future & Vision 2030' },
+    chapter: 'III',
+  },
+};
+
+// Map regions — lon/lat are projected onto the stylised SVG map in EgyptMap.jsx.
+export const REGIONS = {
+  giza: { ar: 'الجيزة', en: 'Giza', lon: 31.13, lat: 29.98 },
+  capital: { ar: 'العاصمة الإدارية الجديدة', en: 'New Administrative Capital', lon: 31.75, lat: 30.02 },
+  suez: { ar: 'قناة السويس', en: 'Suez Canal', lon: 32.3, lat: 30.6 },
+  aswan: { ar: 'أسوان', en: 'Aswan', lon: 32.9, lat: 24.09 },
+  redsea: { ar: 'البحر الأحمر — تبوك', en: 'Red Sea — Tabuk Interconnection', lon: 36.57, lat: 28.38 },
+};
+
+const SIS = {
+  ar: 'الهيئة العامة للاستعلامات',
+  en: 'State Information Service (SIS)',
+};
+
+export const ACHIEVEMENTS = [
+  {
+    id: 'gem',
+    pillar: 'identity',
+    regions: ['giza'],
+    graphic: 'museum',
+    title: { ar: 'المتحف المصري الكبير', en: 'Grand Egyptian Museum' },
+    location: { ar: 'الجيزة — هضبة الأهرامات', en: 'Giza — Pyramids Plateau' },
+    metric: { ar: '+100,000 قطعة أثرية على 490,000 م²', en: '100,000+ artifacts across 490,000 m²' },
+    summary: {
+      ar: 'أكبر متحف في العالم مخصص لحضارة واحدة، يطل على الأهرامات ويجمع كنوز مصر القديمة تحت سقف واحد.',
+      en: 'The world’s largest museum devoted to a single civilisation, facing the Pyramids and uniting ancient Egypt’s treasures under one roof.',
+    },
+    overview: {
+      ar: 'يقف المتحف المصري الكبير على بُعد خطوات من أهرامات الجيزة، جسرًا بين سبعة آلاف عام من الحضارة وأحدث معايير العرض المتحفي. يضم أكثر من مئة ألف قطعة أثرية، من بينها المجموعة الكاملة لكنوز الملك توت عنخ آمون معروضة معًا لأول مرة، ويستقبل زواره تمثال رمسيس الثاني في البهو العظيم. صُمم المبنى وفق مبادئ الاستدامة الحديثة في كفاءة الطاقة والمياه، ليقدّم نموذجًا يمزج التراث العريق بمسؤولية المستقبل.',
+      en: 'Steps from the Giza Pyramids, the Grand Egyptian Museum bridges seven thousand years of civilisation with the latest standards of museum design. It holds more than 100,000 artifacts — including Tutankhamun’s complete collection, displayed together for the first time — while the colossal statue of Ramesses II greets visitors in the Grand Atrium. The building follows modern sustainability principles in energy and water efficiency, blending ancient heritage with responsibility for the future.',
+    },
+    stats: [
+      { value: '100,000+', label: { ar: 'قطعة أثرية', en: 'Artifacts' } },
+      { value: '490,000 m²', label: { ar: 'مساحة الموقع', en: 'Site area' } },
+      { value: '5,000+', label: { ar: 'قطعة من كنوز توت عنخ آمون', en: 'Tutankhamun treasures' } },
+    ],
+    impact: {
+      ar: 'يوفر آلاف فرص العمل في السياحة والترميم والخدمات، ويضم مركزًا للترميم يدرّب أجيالًا من المرممين المصريين، ويفتح أمام الطلاب والأسر نافذة حيّة على تاريخهم.',
+      en: 'It creates thousands of jobs in tourism, conservation and services, hosts a conservation centre training new generations of Egyptian restorers, and gives students and families a living window onto their own history.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/media-center/news/grand-egyptian-museum-blends-ancient-heritage-with-modern-sustainability/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'arts',
+    pillar: 'identity',
+    regions: ['capital'],
+    graphic: 'arts',
+    title: { ar: 'مدينة الفنون والثقافة', en: 'City of Arts & Culture' },
+    location: { ar: 'العاصمة الإدارية الجديدة', en: 'New Administrative Capital' },
+    metric: { ar: 'أكبر مركز ثقافي في الشرق الأوسط', en: 'Largest cultural hub in the Middle East' },
+    summary: {
+      ar: 'صرح ثقافي متكامل في قلب العاصمة الجديدة يجمع دار الأوبرا والمسارح والمكتبة والمتاحف وقاعات الفنون.',
+      en: 'An integrated cultural landmark at the heart of the new capital, bringing together an opera house, theatres, a library, museums and art halls.',
+    },
+    overview: {
+      ar: 'تمثل مدينة الفنون والثقافة القلب الثقافي للعاصمة الإدارية الجديدة، إذ تضم دار أوبرا كبرى ومسارح متعددة ومكتبة مركزية ومتاحف وقاعات للعرض والموسيقى والفنون التشكيلية. صُممت لتكون منصة للمبدعين المصريين والعرب، ومساحة يلتقي فيها الإرث الفني المصري العريق بلغة العمارة المعاصرة، لتؤكد أن الثقافة ركيزة أساسية في بناء الجمهورية الجديدة.',
+      en: 'The City of Arts & Culture is the cultural heart of the New Administrative Capital, housing a grand opera house, multiple theatres, a central library, museums and halls for music and the visual arts. It is designed as a stage for Egyptian and Arab creators — a place where Egypt’s deep artistic heritage meets contemporary architecture, affirming culture as a pillar of the new republic.',
+    },
+    stats: [
+      { value: { ar: 'الأكبر', en: '#1' }, label: { ar: 'مركز ثقافي في الشرق الأوسط', en: 'Cultural hub in the Middle East' } },
+      { value: { ar: 'أوبرا', en: 'Opera' }, label: { ar: 'دار أوبرا ومسارح متعددة', en: 'Opera house & multiple theatres' } },
+      { value: { ar: 'متكاملة', en: 'All-in-one' }, label: { ar: 'مكتبة ومتاحف وقاعات فنون', en: 'Library, museums & art halls' } },
+    ],
+    impact: {
+      ar: 'تتيح للشباب مسارح ومعارض وورش عمل بمعايير عالمية، وتمنح الفنانين المصريين منصة كبرى لعرض إبداعهم داخل وطنهم.',
+      en: 'It gives young people world-class theatres, exhibitions and workshops, and offers Egyptian artists a major platform to present their work at home.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/egypt/culture/cultural-institutions/the-city-of-arts-and-culture-in-the-new-administrative-capital/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'hayah-karima',
+    pillar: 'belonging',
+    regions: [],
+    graphic: 'village',
+    title: { ar: 'مبادرة حياة كريمة', en: 'Hayah Karima — Decent Life Initiative' },
+    location: { ar: 'ريف مصر — على مستوى الجمهورية', en: 'Rural Egypt — nationwide' },
+    metric: { ar: 'تطوير شامل للبنية التحتية والخدمات في الريف', en: 'Comprehensive rural infrastructure & service upgrade' },
+    summary: {
+      ar: 'مبادرة رئاسية لتطوير قرى الريف المصري بالكامل: مياه وصرف صحي وكهرباء ومدارس ووحدات صحية وطرق.',
+      en: 'A presidential initiative to transform Egypt’s villages end-to-end: water, sanitation, power, schools, health units and roads.',
+    },
+    overview: {
+      ar: 'أُطلقت مبادرة «حياة كريمة» عام 2019 لتحسين جودة الحياة في القرى الأكثر احتياجًا، ثم تحولت إلى أكبر مشروع تنموي في تاريخ الريف المصري. تعمل المبادرة على تطوير البنية التحتية من مياه الشرب والصرف الصحي والكهرباء والغاز والطرق، وبناء المدارس والوحدات الصحية ومراكز الشباب، إلى جانب برامج للتمكين الاقتصادي وفرص العمل، بما يقلّص الفجوة بين الريف والحضر.',
+      en: 'Launched in 2019 to improve quality of life in Egypt’s most underserved villages, Hayah Karima grew into the largest development programme in the history of rural Egypt. It upgrades infrastructure — drinking water, sanitation, electricity, gas and roads — builds schools, health units and youth centres, and adds economic-empowerment and employment programmes to close the gap between rural and urban Egypt.',
+    },
+    stats: [
+      { value: '2019', label: { ar: 'عام الإطلاق', en: 'Launched' } },
+      { value: { ar: '~4,500', en: '~4,500' }, label: { ar: 'قرية مستهدفة', en: 'Villages targeted' } },
+      { value: { ar: '58 مليون', en: '58M' }, label: { ar: 'مواطن مستفيد', en: 'Citizens benefiting' } },
+    ],
+    impact: {
+      ar: 'تعني المبادرة أن طفلًا في قرية صغيرة يجد مدرسة قريبة ومياهًا نظيفة ووحدة صحية في قريته — كرامة يومية ملموسة لملايين الأسر.',
+      en: 'It means a child in a small village finds a nearby school, clean water and a health unit at home — tangible, everyday dignity for millions of families.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/presidency/internal-affairs/presidential-initiatives/decent-life-initiative/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'health-100m',
+    pillar: 'belonging',
+    regions: [],
+    graphic: 'health',
+    title: { ar: 'مبادرة 100 مليون صحة', en: '100 Million Healthy Lives' },
+    location: { ar: 'على مستوى الجمهورية', en: 'Nationwide' },
+    metric: { ar: '+289 مليون خدمة طبية', en: '289 million+ medical services' },
+    summary: {
+      ar: 'مبادرات رئاسية للكشف المبكر والعلاج المجاني، بدأت بالقضاء على فيروس سي وامتدت لصحة المرأة والطفل والأمراض المزمنة.',
+      en: 'Presidential initiatives for free early screening and treatment — starting with Hepatitis C and extending to women’s, children’s and chronic-disease care.',
+    },
+    overview: {
+      ar: 'انطلقت مبادرة «100 مليون صحة» عام 2018 بأكبر حملة مسح طبي في العالم للكشف عن فيروس سي والأمراض غير السارية، وقدّمت العلاج بالمجان. ثم توسعت لتشمل مبادرات صحة المرأة، والكشف المبكر عن ضعف السمع لدى المواليد، وصحة طلاب المدارس، ومتابعة الأمراض المزمنة. وبحسب وزير الصحة، تجاوز إجمالي ما قدمته هذه المبادرات 289 مليون خدمة طبية.',
+      en: 'Launched in 2018, 100 Million Healthy Lives began as the world’s largest screening campaign for Hepatitis C and non-communicable diseases, with free treatment. It expanded into women’s health, newborn hearing screening, school-student health and chronic-disease follow-up. According to the Minister of Health, these initiatives have delivered more than 289 million medical services.',
+    },
+    stats: [
+      { value: { ar: '289 مليون+', en: '289M+' }, label: { ar: 'خدمة طبية مقدمة', en: 'Medical services delivered' } },
+      { value: '2018', label: { ar: 'عام الإطلاق', en: 'Launched' } },
+      { value: { ar: 'مجانًا', en: 'Free' }, label: { ar: 'كشف وعلاج للمواطنين', en: 'Screening & treatment' } },
+    ],
+    impact: {
+      ar: 'أنقذت المبادرة أرواحًا كثيرة بالكشف المبكر، ورفعت عن الأسر عبء تكاليف العلاج، وجعلت الرعاية الصحية حقًا يصل إلى كل محافظة.',
+      en: 'Early detection has saved countless lives, treatment costs have been lifted from families, and healthcare has become a right that reaches every governorate.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/media-center/news/health-minister-100-million-healthy-lives-initiatives-deliver-289-million-services/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'benban',
+    pillar: 'belonging',
+    regions: ['aswan'],
+    graphic: 'solar',
+    title: { ar: 'مجمع بنبان للطاقة الشمسية', en: 'Benban Solar Park' },
+    location: { ar: 'أسوان', en: 'Aswan' },
+    metric: { ar: '1,465 ميجاوات قيد التشغيل', en: '1,465 MW operational' },
+    summary: {
+      ar: 'من أكبر مجمعات الطاقة الشمسية في العالم، يحوّل شمس أسوان إلى كهرباء نظيفة للشبكة القومية.',
+      en: 'One of the world’s largest solar parks, turning Aswan’s sunshine into clean electricity for the national grid.',
+    },
+    overview: {
+      ar: 'يقع مجمع بنبان في صحراء أسوان، ويضم عشرات المحطات الشمسية التي تعمل بقدرة 1,465 ميجاوات، مع خطط للتوسع إلى 2,100 ميجاوات. تفقّده وزير الكهرباء ضمن جهود الدولة لزيادة مساهمة الطاقة المتجددة في مزيج الكهرباء، ويُعد المجمع نموذجًا ناجحًا للشراكة بين الدولة والقطاع الخاص والمؤسسات التمويلية الدولية في مجال الطاقة النظيفة.',
+      en: 'Set in the Aswan desert, Benban brings together dozens of solar plants with 1,465 MW in operation and plans to expand to 2,100 MW. Inspected by the Minister of Electricity as part of the state’s push to raise renewables’ share of the power mix, the park is a model of partnership between the state, the private sector and international financiers in clean energy.',
+    },
+    stats: [
+      { value: { ar: '1,465 م.و', en: '1,465 MW' }, label: { ar: 'قدرة قيد التشغيل', en: 'Operational capacity' } },
+      { value: { ar: '2,100 م.و', en: '2,100 MW' }, label: { ar: 'القدرة المستهدفة بالتوسع', en: 'Expansion target' } },
+      { value: { ar: '~37 كم²', en: '~37 km²' }, label: { ar: 'مساحة المجمع', en: 'Park area' } },
+    ],
+    impact: {
+      ar: 'يمد مئات الآلاف من المنازل بكهرباء نظيفة، ويخفض الانبعاثات، ويوفر وظائف فنية لشباب الصعيد في صناعة المستقبل.',
+      en: 'It powers hundreds of thousands of homes with clean electricity, cuts emissions, and creates technical jobs for young people in Upper Egypt in the industry of the future.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/media-center/news/electricity-minister-inspects-1-465-megawatt-benban-solar-park/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'monorail',
+    pillar: 'belonging',
+    regions: ['capital'],
+    graphic: 'monorail',
+    title: { ar: 'مونوريل شرق النيل', en: 'East Nile Monorail' },
+    location: { ar: 'القاهرة — العاصمة الإدارية', en: 'Cairo — New Capital' },
+    metric: { ar: '56.5 كم نقل آلي بدون سائق — 22 محطة', en: '56.5 km driverless transit — 22 stations' },
+    summary: {
+      ar: 'قطار معلّق آلي بالكامل يربط شرق القاهرة بالعاصمة الإدارية الجديدة بسرعة وأمان ودون انبعاثات مباشرة.',
+      en: 'A fully automated elevated monorail linking East Cairo with the New Administrative Capital — fast, safe and emission-free at the point of use.',
+    },
+    overview: {
+      ar: 'يمتد مونوريل شرق النيل لمسافة 56.5 كيلومترًا عبر 22 محطة، ليربط مدينة نصر وشرق القاهرة بالعاصمة الإدارية الجديدة. يعمل القطار آليًا بالكامل دون سائق، ويسير على مسار معلّق لا يزاحم حركة الشوارع، ضمن منظومة متكاملة للنقل الجماعي الحديث تشمل المترو والقطار الكهربائي الخفيف.',
+      en: 'The East Nile Monorail runs 56.5 km across 22 stations, connecting Nasr City and East Cairo with the New Administrative Capital. Fully automated and driverless, it travels on an elevated guideway that never competes with street traffic, as part of an integrated modern mass-transit network alongside the metro and the light rail.',
+    },
+    stats: [
+      { value: { ar: '56.5 كم', en: '56.5 km' }, label: { ar: 'طول المسار', en: 'Route length' } },
+      { value: '22', label: { ar: 'محطة', en: 'Stations' } },
+      { value: { ar: 'آلي 100%', en: '100%' }, label: { ar: 'تشغيل بدون سائق', en: 'Driverless operation' } },
+    ],
+    impact: {
+      ar: 'يختصر زمن الرحلة اليومية للموظفين والطلاب، ويخفف الزحام وتلوث الهواء، ويقرّب فرص العمل في العاصمة الجديدة من سكان القاهرة.',
+      en: 'It shortens daily commutes for workers and students, eases congestion and air pollution, and brings jobs in the new capital within reach of Cairo’s residents.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/presidency/internal-affairs/national-projects/east-nile-monorail/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'egypt-saudi-grid',
+    pillar: 'future',
+    regions: ['redsea'],
+    graphic: 'grid',
+    title: { ar: 'الربط الكهربائي المصري السعودي', en: 'Egypt–Saudi Electricity Interconnection' },
+    location: { ar: 'عبر البحر الأحمر — بدر ↔ تبوك', en: 'Across the Red Sea — Badr ↔ Tabuk' },
+    metric: { ar: '1,500 ميجاوات في المرحلة الأولى ترتفع إلى 3,000', en: '1,500 MW Phase 1, rising to 3,000 MW' },
+    summary: {
+      ar: 'أول ربط كهربائي بتقنية التيار المستمر عالي الجهد في المنطقة، يصل شبكتي مصر والسعودية عبر البحر الأحمر.',
+      en: 'The region’s first high-voltage direct-current (HVDC) link, joining the Egyptian and Saudi grids across the Red Sea.',
+    },
+    overview: {
+      ar: 'يربط المشروع الشبكة المصرية من محطة بدر شرق القاهرة بالشبكة السعودية في تبوك والمدينة المنورة، بخطوط هوائية وكابل بحري تحت مياه خليج العقبة. يبدأ بقدرة 1,500 ميجاوات في المرحلة الأولى وصولًا إلى 3,000 ميجاوات، ويستفيد من اختلاف أوقات ذروة الاستهلاك بين البلدين، ليكون نواة لسوق عربية مشتركة للكهرباء وجسرًا للطاقة بين آسيا وأفريقيا.',
+      en: 'The project links Egypt’s grid at Badr, east of Cairo, with the Saudi grid at Tabuk and Madinah, via overhead lines and a submarine cable beneath the Gulf of Aqaba. It starts at 1,500 MW in Phase 1 and rises to 3,000 MW, exploiting the two countries’ different peak-demand hours — a nucleus for a common Arab electricity market and an energy bridge between Asia and Africa.',
+    },
+    stats: [
+      { value: { ar: '1,500 م.و', en: '1,500 MW' }, label: { ar: 'المرحلة الأولى', en: 'Phase 1' } },
+      { value: { ar: '3,000 م.و', en: '3,000 MW' }, label: { ar: 'القدرة الكاملة', en: 'Full capacity' } },
+      { value: 'HVDC', label: { ar: 'تيار مستمر عالي الجهد', en: 'High-voltage direct current' } },
+    ],
+    impact: {
+      ar: 'يرسّخ شراكة البلدين الشقيقين، ويعزز استقرار الكهرباء للأسر في مصر والمملكة، ويمهد لتصدير الطاقة النظيفة — وهو مشروع يعني الكثير للمصريين في جدة.',
+      en: 'It deepens the partnership between two sister nations, strengthens power reliability for households in Egypt and the Kingdom, and paves the way for clean-energy exports — a project that means a great deal to Egyptians living in Jeddah.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/media-center/news/idsc-highlights-efforts-to-develop-electricity-and-renewable-energy-sector/',
+      publisher: SIS,
+    },
+  },
+  {
+    id: 'nac-sczone',
+    pillar: 'future',
+    regions: ['capital', 'suez'],
+    graphic: 'city',
+    title: {
+      ar: 'العاصمة الإدارية والمنطقة الاقتصادية لقناة السويس',
+      en: 'New Administrative Capital & SCZONE',
+    },
+    location: { ar: 'شرق القاهرة وقناة السويس', en: 'East Cairo & Suez Canal' },
+    metric: { ar: 'مدينة ذكية على 688 كم² و+700 شركة صناعية', en: '688 km² smart city & 700+ industrial companies' },
+    summary: {
+      ar: 'محركان للمستقبل: عاصمة ذكية جديدة للحكم والأعمال، ومنطقة اقتصادية عالمية على أهم ممر ملاحي في العالم.',
+      en: 'Two engines of the future: a new smart capital for government and business, and a global economic zone on the world’s most important shipping lane.',
+    },
+    overview: {
+      ar: 'تمتد العاصمة الإدارية الجديدة على نحو 688 كيلومترًا مربعًا، وتضم الحي الحكومي وحي المال والأعمال والبرج الأيقوني، وتُدار بمنظومة مدينة ذكية متكاملة. وعلى ضفاف قناة السويس، تجذب المنطقة الاقتصادية لقناة السويس أكثر من 700 شركة صناعية عبر مناطقها الصناعية وموانيها، لتحوّل موقع مصر الفريد إلى مركز عالمي للصناعة والخدمات اللوجستية ضمن رؤية مصر 2030.',
+      en: 'The New Administrative Capital spans about 688 km², home to the Government District, the Central Business District and the Iconic Tower, run on an integrated smart-city platform. On the banks of the Suez Canal, the Suez Canal Economic Zone (SCZONE) has attracted 700+ industrial companies across its industrial zones and ports — turning Egypt’s unique location into a global hub for manufacturing and logistics under Egypt Vision 2030.',
+    },
+    stats: [
+      { value: { ar: '688 كم²', en: '688 km²' }, label: { ar: 'مساحة العاصمة الذكية', en: 'Smart-capital area' } },
+      { value: '700+', label: { ar: 'شركة صناعية في المنطقة الاقتصادية', en: 'Industrial companies in SCZONE' } },
+      { value: '2030', label: { ar: 'ضمن رؤية مصر', en: 'Egypt Vision horizon' } },
+    ],
+    impact: {
+      ar: 'تخلق فرص عمل حديثة لجيل الشباب، وتجذب الاستثمار والتصنيع المحلي، وتقدم خدمات حكومية رقمية أسرع لكل مواطن — بما فيهم المصريون بالخارج.',
+      en: 'They create modern jobs for a young generation, attract investment and local manufacturing, and deliver faster digital government services to every citizen — Egyptians abroad included.',
+    },
+    source: {
+      url: 'https://sis.gov.eg/en/egyptians-abroad-portal/mega-projects/',
+      publisher: SIS,
+    },
+  },
+];
+
+export const SAMPLE_VISIONS = [
+  {
+    id: 'sample-1',
+    sample: true,
+    name: 'سارة أحمد',
+    city: 'جدة، المملكة العربية السعودية',
+    dream:
+      'أحلم بمصر تكون فيها كل قرية متصلة بالإنترنت السريع، وكل طالب في الصعيد يتعلم البرمجة كما نتعلمها هنا في جدة — حتى يصنع شبابنا التطبيقات بدل أن يستهلكوها.',
+    date: '2026-11-20',
+  },
+  {
+    id: 'sample-2',
+    sample: true,
+    name: 'يوسف محمود',
+    city: 'جدة، المملكة العربية السعودية',
+    dream:
+      'حلمي أن أعود مهندسًا في الطاقة المتجددة، وأن أشارك في توسعة بنبان والربط الكهربائي بين مصر والسعودية؛ جسرٌ يضيء البلدين اللذين كبرت بينهما.',
+    date: '2026-11-24',
+  },
+  {
+    id: 'sample-3',
+    sample: true,
+    name: 'مريم خالد',
+    city: 'جدة، المملكة العربية السعودية',
+    dream:
+      'أريد أن يعرف كل طفل مصري في الغربة قصة أجداده من المتحف المصري الكبير — هويتنا ليست ماضيًا نحفظه فقط، بل مستقبل نبنيه.',
+    date: '2026-12-01',
+  },
+];

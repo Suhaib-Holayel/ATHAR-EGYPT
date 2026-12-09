@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-alabaster text-nile font-sans antialiased;
+  }
+  ::selection {
+    background: #c59b27;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #c59b27;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-gold-dark;
+  }
+  html[dir='rtl'] .eyebrow {
+    letter-spacing: 0;
+    @apply text-sm;
+  }
+  .hairline-card {
+    @apply bg-white border border-hairline rounded-2xl shadow-card;
+  }
+}
+
+/* Map pin pulse — transform-box makes SVG scale around the pin itself */
+.pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinPulse 2.4s ease-out infinite;
+}
+@keyframes pinPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.flow-dash {
+  stroke-dasharray: 4 5;
+  animation: flow 1.6s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pin-pulse,
+  .flow-dash,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
