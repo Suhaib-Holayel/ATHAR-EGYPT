@@ -32,6 +32,7 @@ const PAGES = {
   passport: lazy(() => import('./pages/Passport.jsx')),
   photos: lazy(() => import('./pages/Photos.jsx')),
   sources: lazy(() => import('./pages/Sources.jsx')),
+  facts: lazy(() => import('./pages/FactDesk.jsx')),
   admin: lazy(() => import('./pages/Admin.jsx')),
   letters: lazy(() => import('./pages/Letters.jsx')),
 };

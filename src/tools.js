@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Mail, Stamp } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Mail, Newspaper, Stamp } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -50,5 +50,12 @@ export const TOOLS = [
     ar: 'سجل المصادر',
     en: 'Source register',
     sub: { ar: 'قائمة بكل مصدر رسمي يستند إليه المعرض، قابلة للنسخ والطباعة.', en: 'A list of every official source behind the gallery, ready to copy or print.' },
+  },
+  {
+    key: 'facts',
+    icon: Newspaper,
+    ar: 'مكتب التحقّق',
+    en: 'The Fact Desk',
+    sub: { ar: 'عبارات عن مشروعات مصر، بعضها مُحرّف عمدًا: اختمها بحكمك ثم افتح المصدر.', en: "Claims about Egypt's projects, some altered on purpose: stamp your verdict, then open the source." },
   },
 ];
