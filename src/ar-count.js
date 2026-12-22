@@ -8,6 +8,7 @@ const WORDS = [
   { sg: 'مليون', acc: 'مليونًا', pl: 'ملايين', alt: ['مليونا', 'مليوناً'] },
   { sg: 'مليار', acc: 'مليارًا', pl: 'مليارات', alt: ['مليارا', 'ملياراً'] },
   { sg: 'ألف', acc: 'ألفًا', pl: 'آلاف', alt: ['ألفا', 'ألفاً'] },
+  { sg: 'تريليون', acc: 'تريليونًا', pl: 'تريليونات', alt: ['تريليونا', 'تريليوناً'] },
   { sg: 'سنة', acc: 'سنة', pl: 'سنوات', alt: [] },
   { sg: 'عام', acc: 'عامًا', pl: 'أعوام', alt: ['عاما', 'عاماً'] },
   { sg: 'شهر', acc: 'شهرًا', pl: 'أشهر', alt: ['شهرا', 'شهراً'] },
@@ -54,14 +55,22 @@ function wordAt(rest) {
   return best;
 }
 
-// `text` has the number `raw` at index `at`. If a known counted word follows it (after an optional
-// "+" and spaces), that word is changed to the form the number needs. Anything else is left alone.
-export function fitNoun(text, at, raw) {
-  const end = at + raw.length;
+// The known counted word after the number that ends at `end` (after an optional "+" and spaces):
+// where it starts, how long it is as written, and its singular. Null when there is none.
+export function wordAfter(text, end) {
   const gap = /^\+?\s*/.exec(text.slice(end))[0];
   const start = end + gap.length;
   const found = wordAt(text.slice(start));
-  if (!found) return text;
+  return found ? { start, length: found.spelling.length, sg: found.word.sg, form: found.form, word: found.word } : null;
+}
+
+// `text` has the number `raw` at index `at`. If a known counted word follows it (after an optional
+// "+" and spaces), that word is changed to the form the number needs. Anything else is left alone.
+export function fitNoun(text, at, raw) {
+  const w = wordAfter(text, at + raw.length);
+  if (!w) return text;
+  const { start } = w;
+  const found = { word: w.word, form: w.form, spelling: { length: w.length } };
   const need = formFor(raw);
   if (found.form === need) return text;
   // The singular after 11 to 99 ("58 مليون") is how the official sources and the press write it with

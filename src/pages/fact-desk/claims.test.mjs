@@ -1,22 +1,56 @@
 // Check for the Fact Desk claim generator. Run: node src/pages/fact-desk/claims.test.mjs
 import assert from 'node:assert/strict';
 import { ACHIEVEMENTS } from '../../data/achievements.js';
-import { alter, buildRound, makeClaim, sourcesOf } from './claims.js';
-import { fitNoun } from '../../ar-count.js';
+import { alter, buildRound, makeClaim, restate, scaleAfter, sourcesOf } from './claims.js';
+import { fitNoun, wordAfter } from '../../ar-count.js';
 
 const pair = (v) => (v && typeof v === 'object' ? v : { ar: String(v), en: String(v) });
-const words = (s) => s.replace(/\d[\d,]*(?:\.\d+)?/g, '#');
-const nums = (s) => (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => Number(n.replace(/,/g, '')));
-
-// The real Arabic figure with the shown number put in, and its counted word fitted to that number.
+// Reads a figure as a reader would: each number with its scale word ("9 ملايين" is 9,000,000), and the
+// wording around the numbers, with each number as "#" and an Arabic counted word in its singular, so
+// "3 سنوات" and "30 سنة" have the same wording. `offScale` counts numbers like "9,000 ألف" or "0.5 million".
 const NUM = /\d[\d,]*(?:\.\d+)?/g;
-function agreed(real, shown) {
-  const a = [...real.matchAll(NUM)];
-  const b = [...shown.matchAll(NUM)];
-  const k = a.findIndex((m, i) => m[0] !== b[i]?.[0]);
-  if (k < 0) return real;
-  const at = a[k].index;
-  return fitNoun(real.slice(0, at) + b[k][0] + real.slice(at + a[k][0].length), at, b[k][0]);
+function read(text, lang) {
+  let shape = '';
+  let last = 0;
+  let offScale = 0;
+  const values = [];
+  for (const m of text.matchAll(NUM)) {
+    let end = m.index + m[0].length;
+    let value = Number(m[0].replace(/,/g, ''));
+    const s = scaleAfter(text, end, lang);
+    if (s) {
+      if (value >= 1000 || value < 1) offScale += 1;
+      value *= 1000 ** (s.step + 1);
+      end = s.start + s.length;
+    }
+    shape += `${text.slice(last, m.index)}#`;
+    const w = lang === 'ar' ? wordAfter(text, end) : null;
+    if (w) {
+      shape += text.slice(end, w.start) + w.sg;
+      end = w.start + w.length;
+    }
+    last = end;
+    values.push(value);
+  }
+  return { shape: shape + text.slice(last), values, offScale };
+}
+
+// An altered number moves to the next scale word, and the Arabic counted word follows it.
+const at = (s) => s.search(/\d/);
+const raw = (s) => s.match(NUM)[0];
+for (const [lang, before, after] of [
+  ['ar', '9,000 ألف طن', '9 ملايين طن'],
+  ['ar', '4,500 ألفا', '4.5 مليون'],
+  ['ar', '3,000 مليون دولار', '3 مليارات دولار'],
+  ['ar', '8,000 مليار جنيه', '8 تريليونات جنيه'],
+  ['ar', '0.53 مليون فدان', '530 ألف فدان'],
+  ['ar', '27,000 ألف', '27 مليون'],
+  ['en', '$3,000 million', '$3 billion'],
+  ['en', 'EGP 8,000 billion', 'EGP 8 trillion'],
+  ['en', '0.53 million feddans', '530,000 feddans'],
+  ['en', '9,000,000 t', '9,000,000 t'],
+]) {
+  assert.equal(restate(before, at(before), raw(before), lang), after);
 }
 
 const pool = ACHIEVEMENTS.filter((item) => sourcesOf(item).length);
@@ -47,14 +81,20 @@ function checkAltered(id, realPair, shownPair) {
     const real = realPair[lang];
     const shown = shownPair[lang];
     assert.notEqual(shown, real, `${id} ${lang}: altered claim equals the real figure`);
-    // Arabic may also change the counted word after the number, to agree with it ("3 سنوات" to "30 سنة").
-    const expected = lang === 'ar' ? agreed(real, shown) : real;
-    assert.equal(words(shown), words(expected), `${id} ${lang}: wording changed, not only a number`);
-    const changed = nums(shown).filter((n, i) => n !== nums(real)[i]);
+    const [r, s] = [read(real, lang), read(shown, lang)];
+    // Only the number changes, with its scale word and, in Arabic, the counted word's form.
+    assert.equal(s.shape, r.shape, `${id} ${lang}: wording changed, not only a number (${real} -> ${shown})`);
+    const changed = s.values.filter((n, i) => n !== r.values[i]);
     assert.equal(changed.length, 1, `${id} ${lang}: exactly one number must change (${real} -> ${shown})`);
+    assert.ok(s.offScale <= r.offScale, `${id} ${lang}: "${shown}" needs the next scale word`);
+    // A counted Arabic word agrees with its new number.
+    if (lang === 'ar') {
+      const m = [...shown.matchAll(NUM)].find((x, i) => x[0] !== [...real.matchAll(NUM)][i]?.[0]);
+      if (m) assert.equal(fitNoun(shown, m.index, m[0]), shown, `${id}: "${shown}" does not agree`);
+    }
   }
   // Arabic and English must state the same altered quantity.
-  const [ra, re, sa, se] = [nums(realPair.ar), nums(realPair.en), nums(shownPair.ar), nums(shownPair.en)];
+  const [ra, re, sa, se] = [read(realPair.ar, 'ar').values, read(realPair.en, 'en').values, read(shownPair.ar, 'ar').values, read(shownPair.en, 'en').values];
   const i = sa.findIndex((n, k) => n !== ra[k]);
   const j = se.findIndex((n, k) => n !== re[k]);
   assert.ok(Math.abs(sa[i] / ra[i] - se[j] / re[j]) < 1e-3 || Math.abs(sa[i] - ra[i] - (se[j] - re[j])) < 1e-9, `${id}: languages disagree (${shownPair.ar} / ${shownPair.en})`);

@@ -3,7 +3,7 @@
 // that figure on purpose (a year moved, or a quantity multiplied or halved); the desk says so on its
 // label and the reveal shows the real figure next to it.
 
-import { fitNoun } from '../../ar-count.js';
+import { fitNoun, wordAfter } from '../../ar-count.js';
 
 const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
 const SCALES = [1, 1e3, 1e6, 1e9];
@@ -35,6 +35,47 @@ function format(value, raw) {
     maximumFractionDigits: integer ? 0 : Math.max(places, 1),
     useGrouping: raw.includes(',') || value >= 1000,
   }).format(integer ? Math.round(value) : value);
+}
+
+// Scale words, smallest first. An altered number moves up or down this ladder so a slip never reads
+// "9,000 ألف" or "0.53 million": it reads "9 ملايين" and "530,000".
+const LADDER = { ar: ['ألف', 'مليون', 'مليار', 'تريليون'], en: ['thousand', 'million', 'billion', 'trillion'] };
+
+// The scale word right after the number that ends at `end`: { start, length, step } or null.
+export function scaleAfter(text, end, lang) {
+  if (lang === 'ar') {
+    const w = wordAfter(text, end);
+    const step = w ? LADDER.ar.indexOf(w.sg) : -1;
+    return step < 0 ? null : { start: w.start, length: w.length, step };
+  }
+  const m = /^\+?\s*(thousand|million|billion|trillion)\b/.exec(text.slice(end));
+  return m ? { start: end + m[0].length - m[1].length, length: m[1].length, step: LADDER.en.indexOf(m[1]) } : null;
+}
+
+const tidy = (value) =>
+  new Intl.NumberFormat('en-US', { maximumFractionDigits: 3, useGrouping: value >= 1000 }).format(Number(value.toFixed(3)));
+
+// Rewrites the number `raw` at `at` (and its scale word) so the scale fits, then, in Arabic, fits the
+// counted word to the number.
+export function restate(text, at, raw, lang) {
+  let out = text;
+  let num = raw;
+  const s = scaleAfter(text, at + raw.length, lang);
+  if (s) {
+    let value = Number(raw.replace(/,/g, ''));
+    let step = s.step;
+    while (value >= 1000 && step < LADDER[lang].length - 1) { value /= 1000; step += 1; }
+    while (value < 1 && step >= 0) { value *= 1000; step -= 1; }
+    // English writes thousands out in full: "530,000 feddans", not "530 thousand feddans".
+    if (lang === 'en' && step === 0) { value *= 1000; step = -1; }
+    if (step !== s.step) {
+      num = tidy(value);
+      const gap = text.slice(at + raw.length, s.start);
+      const word = step < 0 ? '' : gap + LADDER[lang][step];
+      out = text.slice(0, at) + num + (step < 0 ? gap.replace(/\s+$/, '') : '') + word + text.slice(s.start + s.length);
+    }
+  }
+  return lang === 'ar' ? fitNoun(out, at, num) : out;
 }
 
 // Which number in a figure the game may change, in both languages at once. Returns null when the
@@ -76,8 +117,9 @@ export function alter(real, rng = Math.random) {
     const en = format(p.en.value * factor, p.en.raw);
     const same = Math.abs(Number(ar.replace(/,/g, '')) * scale - Number(en.replace(/,/g, ''))) < 1e-6 * Math.abs(p.en.value) * 10;
     if (same && ar !== p.ar.raw && en !== p.en.raw) {
-      // The counted Arabic word follows the new number: "3 سنوات" times 10 is "30 سنة".
-      return { ar: fitNoun(swap(real.ar, p.ar, ar), p.ar.at, ar), en: swap(real.en, p.en, en) };
+      // The scale and the counted Arabic word follow the new number: "3 سنوات" times 10 is "30 سنة",
+      // and "900 ألف" times 10 is "9 ملايين".
+      return { ar: restate(swap(real.ar, p.ar, ar), p.ar.at, ar, 'ar'), en: restate(swap(real.en, p.en, en), p.en.at, en, 'en') };
     }
   }
   return null;
