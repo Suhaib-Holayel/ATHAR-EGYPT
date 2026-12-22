@@ -39,7 +39,7 @@ export default function Footer() {
             <ul className="mt-2">
               {[
                 ['gallery', tx('القاعات الثلاث', 'The three halls')],
-                ['together', tx('مصر والسعودية', 'Egypt and Saudi Arabia')],
+                ['top', tx('ضفّتان: من جدة إلى البيت', 'Two Shores: from Jeddah to home')],
                 ['explore', tx('الخريطة والفهرس', 'Map and index')],
                 ['thinktank', tx('مختبر أفكار الشباب', 'Youth Think Tank')],
                 ['pulse', tx('التصويت والتعهدات', 'Poll and pledges')],

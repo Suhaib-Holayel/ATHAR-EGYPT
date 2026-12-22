@@ -41,7 +41,7 @@ export default function Palette({ open, onClose }) {
         run: () => app.openPage(tool.key),
       })),
       section('gallery', 'معرض أثر', 'The Athar Gallery'),
-      section('together', 'مصر والسعودية: نبني معًا', 'Egypt and Saudi Arabia, building together'),
+      section('top', 'ضفّتان: من جدة إلى البيت', 'Two Shores: from Jeddah to home'),
       section('explore', 'الخريطة والفهرس', 'Map and index'),
       section('thinktank', 'مختبر أفكار الشباب', 'Youth Think Tank'),
       section('pulse', 'نبض أثر: التصويت والتعهدات', 'Athar Pulse: poll and pledges'),

@@ -1,7 +1,14 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Stamp } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Mail, Stamp } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
+  {
+    key: 'letters',
+    icon: Mail,
+    ar: 'رسائل إلى البيت',
+    en: 'Letters Home',
+    sub: { ar: 'بطاقة من جدة إلى أهلك في مصر، طابعها مشروع من مشروعات بلدك.', en: 'A postcard from Jeddah to your family in Egypt, with a national project as its stamp.' },
+  },
   {
     key: 'quiz',
     icon: HelpCircle,

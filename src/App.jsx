@@ -7,11 +7,10 @@ import { K, NONE, getStored, setStored, useStored } from './store.js';
 import { layersOpen } from './hooks.js';
 import { useMarks } from './db.jsx';
 import Navbar from './components/Navbar.jsx';
-import Hero from './components/Hero.jsx';
+import TwoShores from './components/TwoShores.jsx';
 import Corridor from './components/Corridor.jsx';
 import Explorer from './components/Explorer.jsx';
 import ToolsSection from './components/ToolsSection.jsx';
-import Partnership from './components/Partnership.jsx';
 import ThinkTank from './components/ThinkTank.jsx';
 import Pulse from './components/Pulse.jsx';
 import VisionWall from './components/VisionWall.jsx';
@@ -34,8 +33,9 @@ const PAGES = {
   photos: lazy(() => import('./pages/Photos.jsx')),
   sources: lazy(() => import('./pages/Sources.jsx')),
   admin: lazy(() => import('./pages/Admin.jsx')),
+  letters: lazy(() => import('./pages/Letters.jsx')),
 };
-const SECTIONS = ['wall', 'explore', 'gallery', 'thinktank', 'tools', 'pulse', 'together'];
+const SECTIONS = ['wall', 'explore', 'gallery', 'thinktank', 'tools', 'pulse', 'top'];
 const BY_ID = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
 const FEATURED = ACHIEVEMENTS.filter((a) => a.featured);
 const PHOTOS = ACHIEVEMENTS.filter((a) => a.image);
@@ -341,9 +341,8 @@ export default function App() {
             </a>
             <Navbar onPillar={goPillar} hall={hall} />
             <main id="main">
-              <Hero onExplore={() => corridor.current?.goToStart()} />
+              <TwoShores onExplore={() => corridor.current?.goToStart()} />
               <Corridor ref={corridor} onOpen={openItem} onHall={setHall} />
-              <Partnership />
               <Explorer
                 pillar={pillar}
                 setPillar={setPillar}

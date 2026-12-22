@@ -261,3 +261,54 @@ html[data-calm='1'] .reveal {
 .bg-accent svg {
   color: #fff;
 }
+
+/* ---- Two Shores ---- */
+.ts-in {
+  animation: tsIn 0.5s var(--ease-out) both;
+}
+@keyframes tsIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.ts-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tsBreathe 2.6s ease-in-out infinite;
+}
+@keyframes tsBreathe {
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+.ts-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tsPop 0.6s var(--ease-out) both;
+}
+@keyframes tsPop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.ts-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tsSpin 3s linear infinite;
+}
+@keyframes tsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ts-dot {
+  animation: tsDot 0.7s var(--ease-out) both;
+}
+@keyframes tsDot {
+  from {
+    opacity: 0;
+  }
+}
