@@ -33,6 +33,7 @@ const PAGES = {
   photos: lazy(() => import('./pages/Photos.jsx')),
   sources: lazy(() => import('./pages/Sources.jsx')),
   facts: lazy(() => import('./pages/FactDesk.jsx')),
+  day: lazy(() => import('./pages/OneDay.jsx')),
   admin: lazy(() => import('./pages/Admin.jsx')),
   letters: lazy(() => import('./pages/Letters.jsx')),
 };

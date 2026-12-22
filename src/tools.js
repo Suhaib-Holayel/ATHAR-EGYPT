@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Mail, Newspaper, Stamp } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -57,5 +57,12 @@ export const TOOLS = [
     ar: 'مكتب التحقّق',
     en: 'The Fact Desk',
     sub: { ar: 'عبارات عن مشروعات مصر، بعضها مُحرّف عمدًا: اختمها بحكمك ثم افتح المصدر.', en: "Claims about Egypt's projects, some altered on purpose: stamp your verdict, then open the source." },
+  },
+  {
+    key: 'day',
+    icon: SunMoon,
+    ar: 'يوم، مرّتين',
+    en: 'One Day, Twice',
+    sub: { ar: 'يوم عائلة مصرية مرّتين: كما كان وكما صار. اسحب الخط لترى ما تغيّر.', en: 'One Egyptian family’s day, told twice: as it was and as it is. Drag the line to see what changed.' },
   },
 ];
