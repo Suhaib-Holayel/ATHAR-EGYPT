@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, Droplet, Gauge, GitCompareArrows, HelpCircle, Landmark, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, Droplet, Gauge, GitCompareArrows, HelpCircle, Landmark, Mail, Newspaper, Stamp, SunMoon, TrainFront } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -91,5 +91,13 @@ export const TOOLS = [
     en: 'Peak Hour',
     sub: { ar: 'أدِر الربط الكهربائي بين مصر والسعودية ليوم كامل، وأبقِ الأضواء مضاءة في البلدين.', en: 'Run the Egypt-Saudi power link for one day, and keep the lights on in both countries.' },
     exp: { bg: '#101010', ink: '#E8E5DC', accent: '#39D98A' },
+  },
+  {
+    key: 'train',
+    icon: TrainFront,
+    ar: 'مقعد بجوار النافذة',
+    en: 'Window Seat',
+    sub: { ar: 'رحلة متخيّلة من المتوسط إلى البحر الأحمر، تمرّ فيها مشروعات مصر خلف زجاج النافذة.', en: 'An imagined ride from the Mediterranean to the Red Sea, with Egypt’s projects passing outside the glass.' },
+    exp: { bg: '#1A1410', ink: '#F6EFE6', accent: '#E07A3F' },
   },
 ];
