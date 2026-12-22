@@ -38,6 +38,7 @@ const PAGES = {
   admin: lazy(() => import('./pages/Admin.jsx')),
   letters: lazy(() => import('./pages/Letters.jsx')),
   obelisk: lazy(() => import('./pages/LastRegister.jsx')),
+  train: lazy(() => import('./pages/WindowSeat.jsx')),
 };
 const SECTIONS = ['wall', 'explore', 'gallery', 'thinktank', 'tools', 'pulse', 'top'];
 const BY_ID = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
