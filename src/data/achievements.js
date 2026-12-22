@@ -545,10 +545,13 @@ const CORE_SECTOR = {
 };
 
 // The gallery walk shows the featured milestones; the index lists every project.
+// Projects Egypt and Saudi Arabia carry out together, each described as such on its SIS page.
+export const JOINT_IDS = ['egypt-saudi-grid', 'king-salman-university', 'acwa-wind', 'azhar-saudi', 'egypt-saudi-partnership'];
+
 export const ACHIEVEMENTS = [
   ...CORE.map((a) => ({ ...a, image: a.image ?? MORE_IMAGES[a.id], sector: CORE_SECTOR[a.id], featured: true })),
   ...MORE.map((a) => ({ ...a, source: { ...a.source, publisher: SIS } })),
-];
+].map((a) => ({ ...a, joint: JOINT_IDS.includes(a.id) }));
 
 export const SAMPLE_VISIONS = [
   {

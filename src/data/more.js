@@ -1643,6 +1643,2413 @@ export const MORE = [
     }
   },
   {
+    "id": "sphinx-airport",
+    "pillar": "belonging",
+    "sector": "transport",
+    "featured": false,
+    "regions": [
+      "giza"
+    ],
+    "graphic": "logistics",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sphinx_International_Airport_01.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Sphinx_International_Airport_01.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "مطار سفنكس الدولي",
+        "en": "Sphinx International Airport"
+      },
+      "credit": {
+        "author": "Nabbegat",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sphinx_International_Airport_01.jpg"
+      }
+    },
+    "title": {
+      "ar": "مطار سفنكس الدولي",
+      "en": "Sphinx International Airport"
+    },
+    "location": {
+      "ar": "غرب القاهرة الكبرى",
+      "en": "West of Greater Cairo"
+    },
+    "metric": {
+      "ar": "طاقة سنوية 1.2 مليون راكب",
+      "en": "Annual capacity of 1.2 million passengers"
+    },
+    "summary": {
+      "ar": "مطار في غرب القاهرة جرى توسيعه لتبلغ طاقته 1.2 مليون راكب سنويًا.",
+      "en": "An airport west of Cairo, expanded to a capacity of 1.2 million passengers a year."
+    },
+    "overview": {
+      "ar": "بعد مشروع توسعة رفع طاقته السنوية إلى 1.2 مليون راكب، استقبل مطار سفنكس الدولي أولى رحلاته القادمة من شرم الشيخ في 1 نوفمبر 2022. حملت رحلة شركة إير كايرو 70 سائحًا. وكان مقررًا أن تشغّل الشركة 12 رحلة داخلية شهريًا بين سفنكس ومطارات شرم الشيخ والأقصر وأسوان.",
+      "en": "After an expansion project that raised its annual capacity to 1.2 million passengers, Sphinx International Airport received its first flight from Sharm El Sheikh on 1 November 2022. The Air Cairo flight carried 70 tourists. The airline was scheduled to run 12 domestic flights a month between Sphinx and the airports of Sharm El Sheikh, Luxor and Aswan."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "1.2 مليون",
+          "en": "1.2 million"
+        },
+        "label": {
+          "ar": "راكب سنويًا (الطاقة)",
+          "en": "Passengers a year (capacity)"
+        }
+      },
+      {
+        "value": "12",
+        "label": {
+          "ar": "رحلة داخلية شهريًا كانت مقررة",
+          "en": "Domestic flights a month scheduled"
+        }
+      },
+      {
+        "value": "70",
+        "label": {
+          "ar": "سائحًا على أول رحلة",
+          "en": "Tourists on the first flight"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "رحلات مباشرة تربط غرب القاهرة بشرم الشيخ والأقصر وأسوان.",
+      "en": "Direct flights link the west of Cairo with Sharm El Sheikh, Luxor and Aswan."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/renovated-sphinx-international-airport-receives-1st-flight-from-sharm-el-sheikh/"
+    }
+  },
+  {
+    "id": "sinai-railway",
+    "pillar": "future",
+    "sector": "transport",
+    "featured": false,
+    "regions": [
+      "suez",
+      "north-sinai"
+    ],
+    "graphic": "rail",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/El_Ferdan_Railway_Bridge.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/El_Ferdan_Railway_Bridge.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "كوبري الفردان للسكة الحديد فوق قناة السويس، حيث يبدأ خط سيناء",
+        "en": "The El Ferdan railway bridge over the Suez Canal, where the Sinai line begins"
+      },
+      "credit": {
+        "author": "H Nawara",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:El_Ferdan_Railway_Bridge.jpg"
+      }
+    },
+    "title": {
+      "ar": "مشروع سكة حديد تنمية سيناء",
+      "en": "Sinai Development Railway"
+    },
+    "location": {
+      "ar": "من الفردان إلى طابا مرورا ببورسعيد الشرقية وبئر العبد والعريش",
+      "en": "From Ferdan to Taba via East Port Said, Bir Al-Abd and Al-Arish"
+    },
+    "metric": {
+      "ar": "خط بطول نحو 500 كم",
+      "en": "A railway of about 500 km"
+    },
+    "summary": {
+      "ar": "خط سكة حديد يربط غرب قناة السويس بشمال سيناء وجنوبها حتى طابا.",
+      "en": "A railway linking the west of the Suez Canal with north and south Sinai as far as Taba."
+    },
+    "overview": {
+      "ar": "يربط المشروع الفردان وشرق بورسعيد وبئر العبد والعريش وطابا بطول نحو 500 كم. تركز الأعمال على قطاع طوله 83 كم بين بئر العبد والعريش، يشمل سبع محطات تخدم القرى والتجمعات السكنية. وتشمل الخطة وصلة بطول 12 كم إلى ميناء العريش لنقل البضائع من الميناء وإليه مباشرة بالقطار.",
+      "en": "The project links Ferdan, East Port Said, Bir Al-Abd, Al-Arish and Taba over about 500 km. Work focuses on an 83 km section between Bir Al-Abd and Al-Arish, with seven stations serving villages and residential communities. The plan includes a 12 km link to Al-Arish Port so that cargo can travel to and from the port directly by rail."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "500 كم",
+          "en": "500 km"
+        },
+        "label": {
+          "ar": "الطول الكلي",
+          "en": "Total length"
+        }
+      },
+      {
+        "value": {
+          "ar": "83 كم",
+          "en": "83 km"
+        },
+        "label": {
+          "ar": "قطاع بئر العبد والعريش",
+          "en": "Bir Al-Abd to Al-Arish section"
+        }
+      },
+      {
+        "value": "7",
+        "label": {
+          "ar": "محطات على هذا القطاع",
+          "en": "Stations on that section"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحصل أهل شمال سيناء على قطار منتظم، ويسهل نقل الركاب والبضائع إلى ميناء العريش.",
+      "en": "People in North Sinai get a regular train, and passengers and goods can reach Al-Arish Port more easily."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/transport-minister-calls-for-accelerating-sinai-railway-project/"
+    }
+  },
+  {
+    "id": "galala-road",
+    "pillar": "future",
+    "sector": "transport",
+    "featured": false,
+    "regions": [
+      "sokhna",
+      "zafarana"
+    ],
+    "graphic": "roads",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_perspective_of_the_galala_Plateau_Road_in_egypt.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The_perspective_of_the_galala_Plateau_Road_in_egypt.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "طريق هضبة الجلالة عند الغروب",
+        "en": "The Galala Plateau road at sunset"
+      },
+      "credit": {
+        "author": "Haytham109",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:The_perspective_of_the_galala_Plateau_Road_in_egypt.jpg"
+      }
+    },
+    "title": {
+      "ar": "طريق الجلالة",
+      "en": "Galala Road"
+    },
+    "location": {
+      "ar": "بين العين السخنة والزعفرانة، ساحل البحر الأحمر",
+      "en": "Between Ain Sokhna and Zaafarana, Red Sea coast"
+    },
+    "metric": {
+      "ar": "طريق جبلي بطول 82 كم",
+      "en": "An 82 km mountain road"
+    },
+    "summary": {
+      "ar": "طريق جبلي يربط العين السخنة بالزعفرانة عبر هضبة الجلالة.",
+      "en": "A mountain road linking Ain Sokhna and Zaafarana across the Galala Plateau."
+    },
+    "overview": {
+      "ar": "طريق الجلالة طريق جبلي سريع طوله 82 كم يربط العين السخنة بالزعفرانة عبر هضبة الجلالة. وتذكره الهيئة العامة للاستعلامات ضمن أبرز الطرق الجديدة في مصر.",
+      "en": "The Galala Road is a mountain highway of 82 km that links Ain Sokhna and Zaafarana across the Galala Plateau. The State Information Service lists it among Egypt’s major new roads."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "82 كم",
+          "en": "82 km"
+        },
+        "label": {
+          "ar": "طول الطريق",
+          "en": "Road length"
+        }
+      },
+      {
+        "value": {
+          "ar": "العين السخنة",
+          "en": "Ain Sokhna"
+        },
+        "label": {
+          "ar": "طرف الطريق الأول",
+          "en": "One end"
+        }
+      },
+      {
+        "value": {
+          "ar": "الزعفرانة",
+          "en": "Zaafarana"
+        },
+        "label": {
+          "ar": "الطرف الآخر",
+          "en": "Other end"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يمنح المسافرين طريقًا سريعًا عبر الهضبة بين العين السخنة والزعفرانة.",
+      "en": "It gives travellers a highway across the plateau between Ain Sokhna and Zaafarana."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egyptians-abroad-portal/mega-projects/"
+    }
+  },
+  {
+    "id": "iconic-tower",
+    "pillar": "future",
+    "sector": "cities",
+    "featured": true,
+    "regions": [
+      "capital"
+    ],
+    "graphic": "city",
+    "title": {
+      "ar": "الحي المالي والأعمال والبرج الأيقوني",
+      "en": "Central Business District and the Iconic Tower"
+    },
+    "location": {
+      "ar": "العاصمة الإدارية الجديدة، شرق القاهرة",
+      "en": "New Administrative Capital, east of Cairo"
+    },
+    "metric": {
+      "ar": "برج بارتفاع 385 مترا",
+      "en": "A 385 metre tower"
+    },
+    "summary": {
+      "ar": "البرج الأيقوني في حي الأعمال المركزي هو أطول برج في أفريقيا.",
+      "en": "The Iconic Tower in the Central Business District is the tallest tower in Africa."
+    },
+    "overview": {
+      "ar": "يضم حي الأعمال المركزي في العاصمة الإدارية الجديدة البنك المركزي المصري والبورصة المصرية والبرج الأيقوني. ويبلغ ارتفاع البرج 385 مترا ليكون أطول برج في أفريقيا. ويعد البرج علامة بارزة للحي. ويهدف الحي إلى جمع الأعمال والمال في مكان واحد.",
+      "en": "The Central Business District in the New Administrative Capital is home to the Central Bank of Egypt, the Egyptian Exchange and the Iconic Tower. The tower is 385 metres tall, the tallest in Africa. It is a landmark of the district. The district puts finance and business in one place."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "385 م",
+          "en": "385 m"
+        },
+        "label": {
+          "ar": "ارتفاع البرج",
+          "en": "Tower height"
+        }
+      },
+      {
+        "value": {
+          "ar": "الأول",
+          "en": "1st"
+        },
+        "label": {
+          "ar": "في أفريقيا من حيث الارتفاع",
+          "en": "Tallest in Africa"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "ar": "مؤسستان ماليتان كبريان في الحي",
+          "en": "Major financial bodies in the district"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تتجمع الشركات والمؤسسات المالية في حي حديث، ما يوفر وظائف مكتبية ويخفف الضغط عن وسط القاهرة.",
+      "en": "Companies and financial bodies gather in a modern district, which can bring office jobs and ease pressure on downtown Cairo."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egyptians-abroad-portal/mega-projects/"
+    }
+  },
+  {
+    "id": "islamic-cultural-center",
+    "pillar": "identity",
+    "sector": "culture",
+    "featured": false,
+    "regions": [
+      "capital"
+    ],
+    "graphic": "campus",
+    "title": {
+      "ar": "المركز الإسلامي الثقافي (مسجد مصر)",
+      "en": "Islamic Cultural Center (Egypt's Mosque)"
+    },
+    "location": {
+      "ar": "العاصمة الإدارية الجديدة",
+      "en": "New Administrative Capital"
+    },
+    "metric": {
+      "ar": "مساحة 476 ألف متر مربع و137 ألف مصل",
+      "en": "476,000 square metres, 137 thousand worshippers"
+    },
+    "summary": {
+      "ar": "مسجد ومركز ثقافي كبير في العاصمة الإدارية الجديدة، يصنف ثالث أكبر مسجد في العالم.",
+      "en": "A large mosque and cultural centre in the New Administrative Capital, ranked the third biggest mosque in the world."
+    },
+    "overview": {
+      "ar": "تبلغ مساحة المسجد 476 ألف متر مربع وله ثلاثة مداخل رئيسية. يضم مصلى مساحته 9,600 متر مربع وقبة رئيسية قطرها الداخلي 29.5 مترا. ويرتفع كل من مئذنتيه 148 مترا. ويستوعب 137 ألف مصل.",
+      "en": "The mosque covers 476,000 square metres and has 3 main entrances. It has a prayer hall of 9,600 square metres and a main dome with an internal diameter of 29.5 metres. Each of its 2 minarets is 148 metres tall. It can hold 137 thousand worshippers."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "476 ألف م²",
+          "en": "476,000 m²"
+        },
+        "label": {
+          "ar": "مساحة المسجد",
+          "en": "Mosque area"
+        }
+      },
+      {
+        "value": {
+          "ar": "137 ألفا",
+          "en": "137,000"
+        },
+        "label": {
+          "ar": "عدد المصلين",
+          "en": "Worshippers"
+        }
+      },
+      {
+        "value": {
+          "ar": "148 م",
+          "en": "148 m"
+        },
+        "label": {
+          "ar": "ارتفاع كل مئذنة",
+          "en": "Height of each minaret"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يوفر المكان للعبادة والتعلم والثقافة لسكان العاصمة الجديدة وزوارها.",
+      "en": "It offers a place for worship, learning and culture for the new capital's residents and visitors."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/islamic-cultural-center-egypts-islamic-architectural-masterpiece/"
+    }
+  },
+  {
+    "id": "nativity-cathedral",
+    "pillar": "identity",
+    "sector": "culture",
+    "featured": false,
+    "regions": [
+      "capital"
+    ],
+    "graphic": "campus",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cathedral_of_the_Nativity_of_Christ%2C_Cairo.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cathedral_of_the_Nativity_of_Christ%2C_Cairo.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "كاتدرائية ميلاد المسيح في العاصمة الإدارية الجديدة، يناير 2019",
+        "en": "The Cathedral of the Nativity of Christ in the New Administrative Capital, January 2019"
+      },
+      "credit": {
+        "author": "U.S. Department of State",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Nativity_of_Christ,_Cairo.jpg"
+      }
+    },
+    "title": {
+      "ar": "كاتدرائية ميلاد المسيح",
+      "en": "Cathedral of the Nativity of Christ"
+    },
+    "location": {
+      "ar": "العاصمة الإدارية الجديدة",
+      "en": "New Administrative Capital"
+    },
+    "metric": {
+      "ar": "مساحة 63 ألف متر مربع وأكثر من 8 آلاف شخص",
+      "en": "63,000 square metres, more than 8,000 people"
+    },
+    "summary": {
+      "ar": "أكبر كاتدرائية في الشرق الأوسط، افتُتحت في يناير 2019.",
+      "en": "The largest cathedral in the Middle East, opened in January 2019."
+    },
+    "overview": {
+      "ar": "تقع الكاتدرائية على مساحة 63 ألف متر مربع. وتتسع لأكثر من 8 آلاف شخص. افتُتحت في السادس من يناير 2019. وتعد رمزا للتعايش والوئام الديني في مصر.",
+      "en": "The cathedral stands on 63,000 square metres. It can hold more than 8,000 people. It was opened on the sixth of January 2019. It is seen as a symbol of coexistence and religious harmony in Egypt."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "63 ألف م²",
+          "en": "63,000 m²"
+        },
+        "label": {
+          "ar": "المساحة",
+          "en": "Area"
+        }
+      },
+      {
+        "value": {
+          "ar": "8,000+",
+          "en": "8,000+"
+        },
+        "label": {
+          "ar": "عدد من تتسع لهم",
+          "en": "People it can hold"
+        }
+      },
+      {
+        "value": "2019",
+        "label": {
+          "ar": "سنة الافتتاح",
+          "en": "Year opened"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحصل المسيحيون في العاصمة الجديدة على دار عبادة كبيرة، وتظهر الدولة تنوع المجتمع المصري.",
+      "en": "Christians in the new capital get a large place of worship, and the project shows Egypt's diversity."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egypt/tourism/religious-tourism/churches-monasteries/"
+    }
+  },
+  {
+    "id": "maspero-triangle",
+    "pillar": "belonging",
+    "sector": "cities",
+    "featured": false,
+    "regions": [
+      "cairo"
+    ],
+    "graphic": "city",
+    "title": {
+      "ar": "تطوير مثلث ماسبيرو على نيل القاهرة",
+      "en": "Maspero Triangle on Cairo's Nile Front"
+    },
+    "location": {
+      "ar": "بولاق أبو العلا، وسط القاهرة، على النيل",
+      "en": "Boulaq Abu El-Ela, central Cairo, on the Nile"
+    },
+    "metric": {
+      "ar": "774 وحدة في أبراج النيل و936 وحدة سكن بديل",
+      "en": "774 units in the Nile Towers and 936 alternative housing units"
+    },
+    "summary": {
+      "ar": "إعادة بناء منطقة عشوائية على النيل في قلب القاهرة بأبراج سكنية وتجارية.",
+      "en": "Rebuilding a former slum area on the Nile in the heart of Cairo with residential and commercial towers."
+    },
+    "overview": {
+      "ar": "يضم المشروع ثلاثة أبراج سكنية من 30 طابقا تضم 774 وحدة. وبرجان للسكن البديل خُصصت فيهما 936 وحدة لأصحاب الحق من السكان. وبرج ثالث من 23 طابقا يضم 134 وحدة. وهناك برج إداري إضافي وأدوار تجارية وجراجات.",
+      "en": "The project has three 30 story residential towers with 774 units. Two alternative housing towers have 936 units already allocated to eligible residents. A third tower of 23 floors has 134 units. There is also an administrative tower, plus commercial floors and parking."
+    },
+    "stats": [
+      {
+        "value": "774",
+        "label": {
+          "ar": "وحدة في أبراج النيل",
+          "en": "Units in the Nile Towers"
+        }
+      },
+      {
+        "value": "936",
+        "label": {
+          "ar": "وحدة سكن بديل مخصصة",
+          "en": "Alternative housing units allocated"
+        }
+      },
+      {
+        "value": {
+          "ar": "30 طابقا",
+          "en": "30 floors"
+        },
+        "label": {
+          "ar": "ارتفاع كل برج سكني",
+          "en": "Height of each residential tower"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحصل سكان المنطقة القديمة على سكن بديل، وتتحول واجهة النيل إلى منطقة حديثة.",
+      "en": "Residents of the old area get alternative homes, and the Nile front becomes a modern district."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/housing-minister-reviews-progress-on-maspero-triangle/"
+    }
+  },
+  {
+    "id": "mahalla-textile",
+    "pillar": "future",
+    "sector": "industry",
+    "featured": false,
+    "regions": [
+      "mahalla"
+    ],
+    "graphic": "factory",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahalla_weaving_company_-Egypt_1950s.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahalla_weaving_company_-Egypt_1950s.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "شركة غزل المحلة في خمسينيات القرن العشرين (صورة تاريخية)",
+        "en": "The Mahalla weaving company in the 1950s (historical photo)"
+      },
+      "credit": {
+        "author": "Unknown author",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Mahalla_weaving_company_-Egypt_1950s.jpg"
+      }
+    },
+    "title": {
+      "ar": "تطوير صناعة الغزل والنسيج: مجمع غزل المحلة",
+      "en": "Developing Spinning and Weaving: The Mahalla Complex"
+    },
+    "location": {
+      "ar": "المحلة الكبرى، الغربية",
+      "en": "El Mahalla El Kubra, Gharbia"
+    },
+    "metric": {
+      "ar": "استثمارات 27 مليار جنيه",
+      "en": "Investment of EGP 27 billion"
+    },
+    "summary": {
+      "ar": "تحديث مجمع غزل المحلة للغزل والنسيج، الذي تأسس عام 1927.",
+      "en": "Modernising the Mahalla spinning and weaving complex, founded in 1927."
+    },
+    "overview": {
+      "ar": "تأسس مجمع المحلة عام 1927 ويقام على مساحة 2.5 مليون متر مربع. تبلغ استثمارات تطويره 27 مليار جنيه. ينتج أكثر من 10 آلاف طن غزل سنويا. ويوفر نحو 14 ألف فرصة عمل مباشرة وغير مباشرة.",
+      "en": "The Mahalla complex was founded in 1927 and covers 2.5 million square metres. Its redevelopment represents a total investment of EGP 27 billion. It produces more than 10,000 tons of yarn a year. It provides roughly 14,000 direct and indirect jobs."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "27 مليار جنيه",
+          "en": "EGP 27 billion"
+        },
+        "label": {
+          "ar": "إجمالي الاستثمار",
+          "en": "Total investment"
+        }
+      },
+      {
+        "value": {
+          "ar": "2.5 مليون م²",
+          "en": "2.5 million m²"
+        },
+        "label": {
+          "ar": "مساحة المجمع",
+          "en": "Complex area"
+        }
+      },
+      {
+        "value": {
+          "ar": "14 ألفا",
+          "en": "14,000"
+        },
+        "label": {
+          "ar": "فرصة عمل تقريبا",
+          "en": "Jobs, roughly"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحافظ المشروع على وظائف عمال المحلة ويزيد إنتاج الغزل والنسيج محليا.",
+      "en": "The project keeps jobs for Mahalla workers and raises local production of yarn and cloth."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/industry-minister-mahalla-textile-complex-remains-pillar-of-egypts-industry/"
+    }
+  },
+  {
+    "id": "sme-industrial-complexes",
+    "pillar": "future",
+    "sector": "industry",
+    "featured": false,
+    "regions": [],
+    "graphic": "factory",
+    "title": {
+      "ar": "المجمعات الصناعية للصناعات الصغيرة والمتوسطة (مصنعك جاهز بالتراخيص)",
+      "en": "Industrial Complexes for Small and Medium Industries (Your Factory Ready with Licenses)"
+    },
+    "location": {
+      "ar": "عدة محافظات في مصر",
+      "en": "Several governorates across Egypt"
+    },
+    "metric": {
+      "ar": "16 مجمعا صناعيا و4,812 وحدة",
+      "en": "16 industrial complexes and 4,812 units"
+    },
+    "summary": {
+      "ar": "مصانع صغيرة جاهزة ومرخصة تُقدم لأصحاب المشروعات الصغيرة بتمويل مدعوم.",
+      "en": "Ready built, licensed small factories offered to small business owners with subsidised finance."
+    },
+    "overview": {
+      "ar": "أُطلقت المبادرة في ديسمبر 2016 من وزارة التجارة والصناعة. تضم 16 مجمعا صناعيا في أنحاء البلاد بسعة 4,812 وحدة صناعية على مراحل. من أمثلة المراحل 296 وحدة في السادات و118 وحدة في جنوب الرسوة. ويكون التمويل بفائدة مدعومة 5% سنويا.",
+      "en": "The programme was launched in December 2016 by the Ministry of Trade and Industry. It has 16 industrial complexes nationwide with capacity for 4,812 industrial units, built in phases. Examples include 296 units at Sadat City and 118 at South El-Raswa. Finance carries a subsidised annual rate of 5%."
+    },
+    "stats": [
+      {
+        "value": "16",
+        "label": {
+          "ar": "مجمعا صناعيا",
+          "en": "Industrial complexes"
+        }
+      },
+      {
+        "value": "4,812",
+        "label": {
+          "ar": "وحدة صناعية مخططة",
+          "en": "Planned industrial units"
+        }
+      },
+      {
+        "value": "5%",
+        "label": {
+          "ar": "فائدة سنوية مدعومة",
+          "en": "Subsidised annual rate"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يستطيع صاحب مشروع صغير أن يبدأ في مصنع جاهز ومرخص بدل أن يعمل في ورشة غير رسمية.",
+      "en": "A small business owner can start in a ready, licensed factory instead of an informal workshop."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/initiatives/your-factory-ready-with-licenses/"
+    }
+  },
+  {
+    "id": "east-port-said",
+    "pillar": "future",
+    "sector": "transport",
+    "featured": false,
+    "regions": [
+      "port-said"
+    ],
+    "graphic": "port",
+    "title": {
+      "ar": "ميناء شرق بورسعيد",
+      "en": "East Port Said Port"
+    },
+    "location": {
+      "ar": "شرق بورسعيد، مدخل قناة السويس الشمالي",
+      "en": "East Port Said, northern entrance of the Suez Canal"
+    },
+    "metric": {
+      "ar": "الثالث عالميا في مؤشر أداء موانئ الحاويات",
+      "en": "Third in the world in the Container Port Performance Index"
+    },
+    "summary": {
+      "ar": "ميناء على البحر المتوسط ضمن المنطقة الاقتصادية لقناة السويس، يحتل المركز الثالث عالميا في أداء موانئ الحاويات.",
+      "en": "A Mediterranean port inside the Suez Canal Economic Zone, ranked third in the world for container port performance."
+    },
+    "overview": {
+      "ar": "يعد ميناء شرق بورسعيد من بين أكفأ عشرة موانئ في العالم بحسب تقارير حديثة للبنك الدولي. ويحتل المركز الثالث عالميا في مؤشر أداء موانئ الحاويات. وتضم المنطقة الاقتصادية لقناة السويس ستة موانئ وأربع مناطق صناعية كبرى، منها المنطقة الصناعية بشرق بورسعيد للصناعات الخفيفة والنسيج.",
+      "en": "East Port Said is among the world's top ten most efficient ports, according to recent World Bank reports. It ranks third globally in the Container Port Performance Index. The Suez Canal Economic Zone has six ports and four major industrial zones, including the East Port Said Industrial Zone for light industries and textiles."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "الثالث",
+          "en": "3rd"
+        },
+        "label": {
+          "ar": "عالميا في مؤشر أداء موانئ الحاويات",
+          "en": "In the world, Container Port Performance Index"
+        }
+      },
+      {
+        "value": {
+          "ar": "أفضل 10",
+          "en": "Top 10"
+        },
+        "label": {
+          "ar": "من حيث الكفاءة بحسب البنك الدولي",
+          "en": "Most efficient ports, World Bank reports"
+        }
+      },
+      {
+        "value": "4",
+        "label": {
+          "ar": "مناطق صناعية كبرى في منطقة القناة",
+          "en": "Major industrial zones in the canal zone"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "سفن أسرع في التفريغ وبضائع تصل أسرع إلى المصانع والأسواق، ومصانع قريبة من الميناء توفر وظائف.",
+      "en": "Ships unload faster, goods reach factories and markets sooner, and factories near the port create jobs."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egyptians-abroad-portal/mega-projects/"
+    }
+  },
+  {
+    "id": "julius-nyerere-dam",
+    "pillar": "future",
+    "sector": "water",
+    "featured": true,
+    "regions": [],
+    "graphic": "water",
+    "title": {
+      "ar": "سد ومحطة جوليوس نيريري الكهرومائية في تنزانيا",
+      "en": "Julius Nyerere Dam and Hydropower Station, Tanzania"
+    },
+    "location": {
+      "ar": "نهر روفيجي، تنزانيا (ينفذه تحالف مصري)",
+      "en": "Rufiji River, Tanzania (built by an Egyptian consortium)"
+    },
+    "metric": {
+      "ar": "محطة كهرومائية بقدرة 2,115 ميجاوات",
+      "en": "A hydropower plant of 2,115 MW"
+    },
+    "summary": {
+      "ar": "سد ومحطة كهرباء في تنزانيا نفذهما تحالف من شركات مصرية.",
+      "en": "A dam and power station in Tanzania built by a consortium of Egyptian companies."
+    },
+    "overview": {
+      "ar": "سد جوليوس نيريري مشروع كبير لتوليد الكهرباء من المياه في تنزانيا، ونفذه تحالف مصري. تحتوي المحطة على تسع توربينات، قدرة كل منها 235 ميجاوات. ارتفاع السد نحو 131 مترا، وتبلغ مدة التنفيذ التعاقدية 42 شهرا. تقول هيئة الاستعلامات إن المشروع عمل فيه نحو 1,961 عاملا، أغلبهم تنزانيون.",
+      "en": "The Julius Nyerere Dam is a large project in Tanzania that makes electricity from river water, and an Egyptian consortium built it. The plant has nine turbines of 235 MW each. The dam is about 131 metres high, and the contract allowed 42 months for the work. SIS says about 1,961 workers were employed, most of them Tanzanian."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "2,115 م.و",
+          "en": "2,115 MW"
+        },
+        "label": {
+          "ar": "القدرة المركبة",
+          "en": "Installed capacity"
+        }
+      },
+      {
+        "value": "9",
+        "label": {
+          "ar": "توربينات فرانسيس",
+          "en": "Francis turbines"
+        }
+      },
+      {
+        "value": {
+          "ar": "131 م",
+          "en": "131 m"
+        },
+        "label": {
+          "ar": "ارتفاع السد",
+          "en": "Dam height"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يوفر المشروع كهرباء نظيفة لتنزانيا، ويظهر خبرة الشركات المصرية في تنفيذ المشروعات الكبرى خارج مصر.",
+      "en": "The project gives Tanzania clean electricity and shows the skills of Egyptian companies on big projects abroad."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/events/inauguration-of-the-julius-nyerere-dam-and-hydroelectric-power-station-project-implemented-by-an-egyptian-consortium/"
+    }
+  },
+  {
+    "id": "assiut-hydrocracking",
+    "pillar": "future",
+    "sector": "energy",
+    "featured": false,
+    "regions": [
+      "assiut"
+    ],
+    "graphic": "factory",
+    "title": {
+      "ar": "مجمع أسيوط للتكسير الهيدروجيني",
+      "en": "Assiut Hydrocracking Complex"
+    },
+    "location": {
+      "ar": "شركة أسيوط لتكرير البترول، أسيوط",
+      "en": "Assiut Oil Refining Company, Assiut"
+    },
+    "metric": {
+      "ar": "تحويل 2.5 مليون طن مازوت سنويا",
+      "en": "Converts 2.5 million tons of mazut a year"
+    },
+    "summary": {
+      "ar": "مجمع في أسيوط يحول المازوت إلى ديزل ونافتا وغاز مسال.",
+      "en": "A complex in Assiut that turns heavy fuel oil (mazut) into diesel, naphtha and LPG."
+    },
+    "overview": {
+      "ar": "يقام المجمع في معمل تكرير أسيوط ليحول المازوت، وهو وقود ثقيل قليل القيمة، إلى منتجات أنفع. ومن المتوقع أن ينتج نحو 2.8 مليون طن ديزل بمعيار يورو 5 سنويا، إضافة إلى 400 ألف طن نافتا و100 ألف طن غاز بترول مسال. وقعت عقود التمويل في فبراير 2022 بقيمة 1.5 مليار دولار مع ستة بنوك دولية.",
+      "en": "The complex is built at the Assiut refinery to turn mazut, a heavy low-value fuel, into more useful products. It is expected to make about 2.8 million tons of Euro V diesel a year, plus 400,000 tons of naphtha and 100,000 tons of LPG. Financing contracts worth $1.5 billion were signed in February 2022 with six international banks."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "2.5 مليون طن",
+          "en": "2.5 m tons"
+        },
+        "label": {
+          "ar": "مازوت يحول سنويا",
+          "en": "Mazut converted a year"
+        }
+      },
+      {
+        "value": {
+          "ar": "2.8 مليون طن",
+          "en": "2.8 m tons"
+        },
+        "label": {
+          "ar": "ديزل يورو 5 سنويا",
+          "en": "Euro V diesel a year"
+        }
+      },
+      {
+        "value": "40%",
+        "label": {
+          "ar": "خفض متوقع في تكلفة استيراد الديزل",
+          "en": "Expected cut in diesel import cost"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "ينتج الديزل محليا بدلا من استيراد جزء منه، فتقل فاتورة الاستيراد من العملة الأجنبية.",
+      "en": "Egypt makes more of its own diesel instead of importing it, which lowers the foreign-currency import bill."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/anopc-switches-on-first-station-at-assiut-plant/"
+    }
+  },
+  {
+    "id": "east-oweinat",
+    "pillar": "belonging",
+    "sector": "agri",
+    "featured": false,
+    "regions": [
+      "east-oweinat"
+    ],
+    "graphic": "farm",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cultivating_Egypt%E2%80%99s_Desert.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cultivating_Egypt%E2%80%99s_Desert.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "صورة من القمر الصناعي لحقول الري المحوري في شرق العوينات",
+        "en": "Satellite view of the centre-pivot fields at East Oweinat"
+      },
+      "credit": {
+        "author": "NASA Goddard Photo and Video",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Cultivating_Egypt%E2%80%99s_Desert.jpg"
+      }
+    },
+    "title": {
+      "ar": "مشروع شرق العوينات الزراعي",
+      "en": "East Oweinat Agricultural Project"
+    },
+    "location": {
+      "ar": "شرق العوينات، الوادي الجديد",
+      "en": "East Oweinat, New Valley"
+    },
+    "metric": {
+      "ar": "190 ألف فدان مزروعة على مرحلتين",
+      "en": "190,000 feddans cultivated in two stages"
+    },
+    "summary": {
+      "ar": "مشروع لاستصلاح الصحراء في جنوب غرب مصر لزراعة القمح ومحاصيل أخرى.",
+      "en": "A desert reclamation project in south-west Egypt for wheat and other crops."
+    },
+    "overview": {
+      "ar": "يقع شرق العوينات في محافظة الوادي الجديد، على بعد 365 كم جنوب الواحات الداخلة. في المرحلة الأولى بين عامي 1999 و2012 استصلح 80 ألف فدان، ثم أضافت المرحلة الثانية مساحات أخرى حتى بلغت المزروعة 190 ألف فدان وقت افتتاح موسم حصاد القمح في مايو 2023. وزرع المشروع كذلك 1.5 مليون نخلة.",
+      "en": "East Oweinat is in the New Valley governorate, 365 km south of Dakhla Oasis. In the first stage, from 1999 to 2012, 80,000 feddans were reclaimed, and a second stage added more until 190,000 feddans were cultivated when the wheat harvest season opened in May 2023. The area also has 1.5 million palm trees."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "190 ألف",
+          "en": "190,000"
+        },
+        "label": {
+          "ar": "فدان مزروع",
+          "en": "Feddans cultivated"
+        }
+      },
+      {
+        "value": {
+          "ar": "80 ألف",
+          "en": "80,000"
+        },
+        "label": {
+          "ar": "فدان في المرحلة الأولى",
+          "en": "Feddans in stage one"
+        }
+      },
+      {
+        "value": {
+          "ar": "1.5 مليون",
+          "en": "1.5 million"
+        },
+        "label": {
+          "ar": "نخلة مزروعة",
+          "en": "Palm trees planted"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يزيد المشروع إنتاج القمح والمحاصيل داخل مصر، فيقل الاعتماد على الاستيراد وتنشأ فرص عمل في الصحراء.",
+      "en": "The project adds home-grown wheat and other crops, so Egypt relies less on imports, and it creates work in the desert."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/events/president-el-sisi-inaugurates-wheat-harvest-season-in-east-owainat/"
+    }
+  },
+  {
+    "id": "abydos-solar",
+    "pillar": "future",
+    "sector": "energy",
+    "featured": false,
+    "regions": [
+      "aswan"
+    ],
+    "graphic": "solar",
+    "title": {
+      "ar": "محطة أبيدوس 1 للطاقة الشمسية",
+      "en": "Abydos 1 Solar PV Park"
+    },
+    "location": {
+      "ar": "كوم أمبو، محافظة أسوان",
+      "en": "Kom Ombo, Aswan Governorate"
+    },
+    "metric": {
+      "ar": "محطة شمسية بقدرة 500 ميجاوات",
+      "en": "A solar plant of 500 MW"
+    },
+    "summary": {
+      "ar": "محطة شمسية في كوم أمبو بأسوان افتتحت في ديسمبر 2024.",
+      "en": "A solar plant at Kom Ombo in Aswan, inaugurated in December 2024."
+    },
+    "overview": {
+      "ar": "افتتح رئيس الوزراء مصطفى مدبولي المحطة في 14 ديسمبر 2024. قدرتها 500 ميجاوات، وبلغ الاستثمار 500 مليون دولار، وتضم نظام تخزين بالبطاريات بسعة 300 ميجاوات ساعة. بدأ البناء في مارس 2023 واعتمد في الأساس على الخبرة المصرية.",
+      "en": "Prime Minister Moustafa Madbouli inaugurated the plant on 14 December 2024. It has a capacity of 500 MW, cost $500 million, and includes a battery storage system of 300 MW-hour. Construction began in March 2023 and mainly relied on Egyptian expertise."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "500 م.و",
+          "en": "500 MW"
+        },
+        "label": {
+          "ar": "القدرة",
+          "en": "Capacity"
+        }
+      },
+      {
+        "value": {
+          "ar": "256 ألف",
+          "en": "256,000"
+        },
+        "label": {
+          "ar": "أسرة تصلها الكهرباء",
+          "en": "Households supplied"
+        }
+      },
+      {
+        "value": {
+          "ar": "300 م.و.س",
+          "en": "300 MWh"
+        },
+        "label": {
+          "ar": "تخزين بالبطاريات",
+          "en": "Battery storage"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تنتج كهرباء من الشمس في جنوب مصر وتخزن جزءا منها لتستخدم بعد الغروب.",
+      "en": "It makes electricity from sunshine in southern Egypt and can store some for use after sunset."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/presidency/internal-affairs/national-projects/abydos-1-solar-pv-park/"
+    }
+  },
+  {
+    "id": "canal-sugar",
+    "pillar": "belonging",
+    "sector": "agri",
+    "featured": false,
+    "regions": [
+      "minya"
+    ],
+    "graphic": "factory",
+    "title": {
+      "ar": "مصنع القناة للسكر في المنيا",
+      "en": "Canal Sugar Factory, Minya"
+    },
+    "location": {
+      "ar": "ملوي، محافظة المنيا",
+      "en": "Mallawi, Minya Governorate"
+    },
+    "metric": {
+      "ar": "طاقة إنتاج حتى 900 ألف طن سكر سنويا",
+      "en": "Capacity of up to 900,000 tons of sugar a year"
+    },
+    "summary": {
+      "ar": "مصنع لسكر البنجر بشراكة إماراتية مصرية في المنيا.",
+      "en": "A sugar beet factory built through a UAE-Egyptian partnership in Minya."
+    },
+    "overview": {
+      "ar": "تفقد رئيس الوزراء في 31 يناير 2026 التشغيل التجريبي للمصنع استعدادا لموسم البنجر 2026. للمصنع خط إنتاج واحد بطاقة حتى 900 ألف طن سكر سنويا تغطي 20% من الاستهلاك المحلي. استصلحت الشركة نحو 181 ألف فدان في صحراء غرب المنيا، وزرع منها نحو 14,400 فدان بنجرا في موسم 2025 و2026.",
+      "en": "On 31 January 2026 the Prime Minister inspected the trial run of the factory, ahead of the 2026 sugar beet season. It has one production line with a capacity of up to 900,000 tons of sugar a year, covering 20% of local consumption. The company reclaimed about 181,000 feddans in the West Minya desert, and about 14,400 feddans of it were planted with beet in the 2025/2026 season."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "900 ألف طن",
+          "en": "900,000 t"
+        },
+        "label": {
+          "ar": "طاقة السكر السنوية",
+          "en": "Yearly sugar capacity"
+        }
+      },
+      {
+        "value": "20%",
+        "label": {
+          "ar": "من الاستهلاك المحلي",
+          "en": "Of local consumption"
+        }
+      },
+      {
+        "value": {
+          "ar": "181 ألف فدان",
+          "en": "181,000 feddans"
+        },
+        "label": {
+          "ar": "مستصلحة في غرب المنيا",
+          "en": "Reclaimed in West Minya"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تنتج مصر جزءا أكبر من سكرها بدلا من استيراده، ويوفر أكثر من 1,000 وظيفة مباشرة وأكثر من 7,000 غير مباشرة.",
+      "en": "Egypt makes more of its own sugar instead of importing it, and the factory employs more than 1,000 direct and over 7,000 indirect workers."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/pm-inspects-canal-sugar-factory-trial-run-2026-beet-season-preparations/"
+    }
+  },
+  {
+    "id": "natural-gas-homes",
+    "pillar": "belonging",
+    "sector": "energy",
+    "featured": false,
+    "regions": [],
+    "graphic": "gas",
+    "title": {
+      "ar": "توصيل الغاز الطبيعي للمنازل وتحويل السيارات للغاز",
+      "en": "Natural Gas for Homes and Gas-Powered Vehicles"
+    },
+    "location": {
+      "ar": "على مستوى الجمهورية",
+      "en": "Nationwide"
+    },
+    "metric": {
+      "ar": "نحو 7 ملايين وحدة سكنية وصلها الغاز في 8 سنوات",
+      "en": "About 7 million homes connected in 8 years"
+    },
+    "summary": {
+      "ar": "برنامج لتوصيل الغاز الطبيعي للمنازل وتشغيل السيارات به بدلا من الوقود التقليدي.",
+      "en": "A programme to bring natural gas to homes and to run cars on it."
+    },
+    "overview": {
+      "ar": "قال وزير البترول في 4 مايو 2022 إن نحو 7 ملايين وحدة سكنية وصلت بشبكة الغاز الطبيعي خلال السنوات الثماني السابقة. وذكر أن نحو 60 مليون مواطن يستخدمون الغاز الطبيعي في منازلهم. وارتفع عدد السيارات العاملة بالغاز إلى أكثر من 450 ألف سيارة، وعدد محطات الغاز إلى أكثر من 850 محطة.",
+      "en": "On 4 May 2022 the Petroleum Minister said about seven million housing units had been connected to the natural gas grid over the previous eight years. He said about 60 million citizens use natural gas at home. The number of gas-powered cars passed 450,000, and gas stations passed 850."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "7 ملايين",
+          "en": "7 million"
+        },
+        "label": {
+          "ar": "وحدة سكنية موصلة",
+          "en": "Homes connected"
+        }
+      },
+      {
+        "value": {
+          "ar": "450 ألف+",
+          "en": "450,000+"
+        },
+        "label": {
+          "ar": "سيارة تعمل بالغاز",
+          "en": "Gas-powered cars"
+        }
+      },
+      {
+        "value": "850+",
+        "label": {
+          "ar": "محطة غاز",
+          "en": "Gas stations"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يصل الوقود إلى البيت عبر الشبكة دون حمل الأسطوانات، ويجد السائقون بديلًا للبنزين.",
+      "en": "Fuel reaches the home through the grid instead of in cylinders, and drivers have an alternative to petrol."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/natural-gas-extended-to-more-than-7mn-housing-units-during-last-8-years-petroleum-ministry/"
+    }
+  },
+  {
+    "id": "national-veal-project",
+    "pillar": "belonging",
+    "sector": "agri",
+    "featured": false,
+    "regions": [],
+    "graphic": "farm",
+    "title": {
+      "ar": "المشروع القومي لإحياء البتلو",
+      "en": "National Project for Reviving Veal (Calf Fattening)"
+    },
+    "location": {
+      "ar": "على مستوى الجمهورية",
+      "en": "Nationwide"
+    },
+    "metric": {
+      "ar": "تمويل 6.5 مليار جنيه حتى 2021",
+      "en": "EGP 6.5 billion allocated by 2021"
+    },
+    "summary": {
+      "ar": "مشروع يساعد صغار المربين على تسمين العجول لزيادة اللحوم الحمراء المنتجة محليا.",
+      "en": "A project that helps small breeders fatten calves to raise home-produced red meat."
+    },
+    "overview": {
+      "ar": "أطلق المشروع عام 2016 للحفاظ على العجول الذكور حتى تبلغ وزن الذبح، وهو 400 كيلو كحد أدنى. يهدف إلى رفع الإنتاج من 100 كيلو إلى 400 كيلو للوحدة الإنتاجية. وصل المبلغ المخصص للمشروع إلى 6.5 مليار جنيه في 2021، واستفاد منه 39 ألف شخص بنهاية العام نفسه.",
+      "en": "The project was launched in 2016 to keep male calves until they reach slaughter weight, at least 400 kg. It aims to raise output from 100 kg to 400 kg per production unit. The money allocated reached EGP 6.5 billion in 2021, and 39,000 people had benefited by the end of that year."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "6.5 مليار جنيه",
+          "en": "EGP 6.5 bn"
+        },
+        "label": {
+          "ar": "المخصص حتى 2021",
+          "en": "Allocated by 2021"
+        }
+      },
+      {
+        "value": {
+          "ar": "39 ألف",
+          "en": "39,000"
+        },
+        "label": {
+          "ar": "مستفيد بنهاية 2021",
+          "en": "Beneficiaries by end 2021"
+        }
+      },
+      {
+        "value": "62%",
+        "label": {
+          "ar": "اكتفاء ذاتي من اللحوم الحمراء 2021",
+          "en": "Red meat self-sufficiency, 2021"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحصل صغار المربين والشباب على دخل، وتقل حاجة مصر لاستيراد اللحوم.",
+      "en": "Small breeders and young graduates earn income, and Egypt needs to import less meat."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D8%A9/%D8%B4%D8%A6%D9%88%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D9%82%D9%88%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD%D8%A7%D8%AA-%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%D8%A9/%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A-%D9%84%D8%A5%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A7%D9%84%D8%A8%D8%AA%D9%84%D9%88/"
+    }
+  },
+  {
+    "id": "regional-power-links",
+    "pillar": "future",
+    "sector": "energy",
+    "featured": false,
+    "regions": [],
+    "graphic": "grid",
+    "title": {
+      "ar": "الربط الكهربائي مع الأردن وليبيا والسودان واليونان",
+      "en": "Power Links with Jordan, Libya, Sudan and Greece"
+    },
+    "location": {
+      "ar": "حدود مصر الشرقية والغربية والجنوبية، والبحر المتوسط",
+      "en": "Egypt's eastern, western and southern borders, and the Mediterranean"
+    },
+    "metric": {
+      "ar": "خط الأردن 550 ميجاوات وليبيا 150 والسودان 300",
+      "en": "Jordan 550 MW, Libya 150 MW, Sudan 300 MW"
+    },
+    "summary": {
+      "ar": "خطط لربط شبكة الكهرباء المصرية بدول مجاورة وبأوروبا.",
+      "en": "Plans to connect Egypt's power grid with neighbouring countries and with Europe."
+    },
+    "overview": {
+      "ar": "تتضمن خطة قطاع الكهرباء خطا مع الأردن بقدرة 550 ميجاوات، وخطا مع ليبيا بقدرة 150 ميجاوات، ورفع قدرة الربط مع السودان من 80 إلى 300 ميجاوات. وتشمل الخطة كابلا إلى قبرص ثم اليونان بقدرة 1,000 ميجاوات في المرحلة الأولى. الربط يسمح لمصر بتبادل الكهرباء مع جيرانها.",
+      "en": "The electricity sector plan includes a line with Jordan of 550 MW, a line with Libya of 150 MW, and raising the link with Sudan from 80 to 300 MW. It also covers a cable to Cyprus and then Greece with 1,000 MW in the first phase. Links let Egypt trade electricity with its neighbours."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "550 م.و",
+          "en": "550 MW"
+        },
+        "label": {
+          "ar": "خط الأردن",
+          "en": "Jordan link"
+        }
+      },
+      {
+        "value": {
+          "ar": "150 م.و",
+          "en": "150 MW"
+        },
+        "label": {
+          "ar": "خط ليبيا",
+          "en": "Libya link"
+        }
+      },
+      {
+        "value": {
+          "ar": "80 إلى 300 م.و",
+          "en": "80 to 300 MW"
+        },
+        "label": {
+          "ar": "خط السودان",
+          "en": "Sudan link"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "ربط الشبكات يساعد على تعويض النقص وقت الذروة وبيع الفائض لدول أخرى.",
+      "en": "Linked grids help cover shortages at peak times and sell extra power to other countries."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/economy-investment/economy/egyptian-economy-sectors/energy/"
+    }
+  },
+  {
+    "id": "sinai-agriculture",
+    "pillar": "belonging",
+    "sector": "agri",
+    "featured": false,
+    "regions": [
+      "north-sinai"
+    ],
+    "graphic": "farm",
+    "title": {
+      "ar": "التنمية الزراعية في سيناء",
+      "en": "Agricultural Development in Sinai"
+    },
+    "location": {
+      "ar": "شمال سيناء وجنوب سيناء",
+      "en": "North and South Sinai"
+    },
+    "metric": {
+      "ar": "239 ألف فدان مزروعة من 1.1 مليون فدان",
+      "en": "239,000 of 1.1 million feddans cultivated"
+    },
+    "summary": {
+      "ar": "استصلاح أراض في سيناء بمياه معالجة وري حديث.",
+      "en": "Land reclamation in Sinai using treated water and modern irrigation."
+    },
+    "overview": {
+      "ar": "تقول هيئة الاستعلامات إن المساحة الإجمالية لمشروع تنمية سيناء الزراعي 1.1 مليون فدان، زرع منها 239 ألف فدان حتى نهاية مارس 2022. اكتمل 95.7 ألف فدان من الأراضي الجديدة ضمن المرحلة الأولى لنظام الري الحديث. وأنشئ 18 تجمعا زراعيا لخدمة المستفيدين.",
+      "en": "SIS says the total area of the Sinai agricultural development is 1.1 million feddans, of which 239,000 were cultivated until the end of March 2022. About 95,700 feddans of new land were completed under the first phase of the modern irrigation system. Eighteen agricultural clusters were set up for the beneficiaries."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "1.1 مليون",
+          "en": "1.1 million"
+        },
+        "label": {
+          "ar": "فدان المساحة الكلية",
+          "en": "Feddans in total"
+        }
+      },
+      {
+        "value": {
+          "ar": "239 ألف",
+          "en": "239,000"
+        },
+        "label": {
+          "ar": "فدان مزروع حتى مارس 2022",
+          "en": "Feddans cultivated by March 2022"
+        }
+      },
+      {
+        "value": "18",
+        "label": {
+          "ar": "تجمعا زراعيا",
+          "en": "Agricultural clusters"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تتحول أراض صحراوية إلى أراض زراعية، وتنشأ تجمعات تخدم السكان وتوفر وظائف في سيناء.",
+      "en": "Desert becomes farmland, and the clusters give people in Sinai services and work."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/mega-projects-on-every-inch-of-sinai/"
+    }
+  },
+  {
+    "id": "el-mahsama-plant",
+    "pillar": "belonging",
+    "sector": "water",
+    "featured": false,
+    "regions": [
+      "suez"
+    ],
+    "graphic": "water",
+    "title": {
+      "ar": "محطة معالجة مياه المحسمة",
+      "en": "El-Mahsama Treatment Plant"
+    },
+    "location": {
+      "ar": "المحسمة، شمال شرق قناة السويس، سيناء",
+      "en": "El-Mahsama, east of the Suez Canal, Sinai"
+    },
+    "metric": {
+      "ar": "مليون متر مكعب يوميا لاستصلاح نحو 60 ألف فدان",
+      "en": "One million m3 a day to reclaim about 60,000 feddans"
+    },
+    "summary": {
+      "ar": "محطة معالجة مياه في سيناء لإعادة استخدامها في الزراعة.",
+      "en": "A treatment plant in Sinai that reclaims water for farming."
+    },
+    "overview": {
+      "ar": "تذكر هيئة الاستعلامات أن طاقة محطة المحسمة مليون متر مكعب يوميا، وهي تهدف إلى استصلاح نحو 60 ألف فدان. وتأتي المحطة ضمن برنامج المياه في سيناء، الذي يشمل أيضا 45 مشروعا لمياه الشرب بطاقة 478 ألف متر مكعب يوميا.",
+      "en": "SIS says the capacity of the Al-Mahsama plant is one million cubic metres a day, to reclaim about 60,000 feddans. It is part of the Sinai water programme, which also includes 45 drinking water projects with a capacity of 478 thousand cubic metres a day."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "مليون م3",
+          "en": "1 million m3"
+        },
+        "label": {
+          "ar": "طاقة المحطة يوميا",
+          "en": "Plant capacity a day"
+        }
+      },
+      {
+        "value": {
+          "ar": "60 ألف فدان",
+          "en": "60,000 feddans"
+        },
+        "label": {
+          "ar": "مساحة الاستصلاح",
+          "en": "Land to reclaim"
+        }
+      },
+      {
+        "value": "45",
+        "label": {
+          "ar": "مشروع مياه شرب في سيناء",
+          "en": "Drinking water projects in Sinai"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تتحول مياه معالجة إلى مياه للزراعة، فتتسع الأراضي المزروعة دون سحب مياه نيل إضافية.",
+      "en": "Treated water becomes farm water, so more land can be farmed without taking extra Nile water."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/mega-projects-on-every-inch-of-sinai/"
+    }
+  },
+  {
+    "id": "takaful-karama",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": false,
+    "regions": [],
+    "graphic": "city",
+    "title": {
+      "ar": "برنامج تكافل وكرامة للدعم النقدي",
+      "en": "Takaful and Karama Cash Support Programme"
+    },
+    "location": {
+      "ar": "جميع محافظات مصر",
+      "en": "Nationwide"
+    },
+    "metric": {
+      "ar": "4.7 مليون أسرة تتلقى دعماً نقدياً شهرياً",
+      "en": "4.7 million families receive monthly cash support"
+    },
+    "summary": {
+      "ar": "برنامج حكومي يصرف مساعدات نقدية للأسر الأولى بالرعاية في كل أنحاء مصر.",
+      "en": "A government programme that pays cash support to vulnerable families across Egypt."
+    },
+    "overview": {
+      "ar": "تكافل وكرامة برنامج للدعم النقدي تشرف عليه وزارة التضامن الاجتماعي. في أكتوبر 2026 صرفت الدولة أكثر من 4 مليارات جنيه لـ 4.7 مليون أسرة. يستطيع المستفيدون سحب المبلغ من ماكينات الصراف الآلي أو استخدامه في المدفوعات الإلكترونية. وميزانية البرنامج السنوية 54 مليار جنيه.",
+      "en": "Takaful and Karama is a cash support programme run by the Ministry of Social Solidarity. In October 2026 the state paid out more than EGP 4 billion to 4.7 million families. Families can withdraw the money from bank ATMs or use it for electronic payments. The programme has an annual budget of EGP 54 billion."
+    },
+    "stats": [
+      {
+        "value": "4.7",
+        "label": {
+          "ar": "مليون أسرة مستفيدة",
+          "en": "Million families"
+        }
+      },
+      {
+        "value": {
+          "ar": "54 مليار جنيه",
+          "en": "EGP 54 bn"
+        },
+        "label": {
+          "ar": "الميزانية السنوية",
+          "en": "Annual budget"
+        }
+      },
+      {
+        "value": {
+          "ar": "4+ مليارات جنيه",
+          "en": "EGP 4+ bn"
+        },
+        "label": {
+          "ar": "صُرفت في أكتوبر 2026",
+          "en": "Paid in October 2026"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تحصل الأسر محدودة الدخل على مبلغ منتظم يساعدها على تغطية احتياجاتها الأساسية.",
+      "en": "Low income families get a regular payment that helps them cover basic needs."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/egypt-disburses-egp-4-bln-to-47-million-families-under-takaful-karama-in-oct/"
+    }
+  },
+  {
+    "id": "knowledge-bank",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": false,
+    "regions": [],
+    "graphic": "campus",
+    "title": {
+      "ar": "بنك المعرفة المصري",
+      "en": "Egyptian Knowledge Bank"
+    },
+    "location": {
+      "ar": "منصة رقمية متاحة في كل أنحاء مصر",
+      "en": "Online platform, available across Egypt"
+    },
+    "metric": {
+      "ar": "إطلاق بنك المعرفة في 14 نوفمبر 2015",
+      "en": "Launched on 14 November 2015"
+    },
+    "summary": {
+      "ar": "مكتبة رقمية وطنية تضم كتباً ومجلات علمية وموادّ تعليمية من ناشرين عالميين.",
+      "en": "A national digital library with books, science journals and learning material from major publishers."
+    },
+    "overview": {
+      "ar": "أطلقت رئاسة الجمهورية بنك المعرفة المصري في 14 نوفمبر 2015 لبناء مجتمع متعلم. وتضم المكتبة دوريات علمية وكتباً إلكترونية ومجلات وبرامج تعليمية وقواعد بيانات ومكتبات فيديو وصور. وتشير الصفحة إلى شراكات مع ناشرين مثل سبرينجر نيتشر ونيشونال جيوجرافيك. ووُقّعت الاتفاقات في 12 نوفمبر 2015، وكان الإعداد الفني متوقعاً أن يستغرق 8 أسابيع.",
+      "en": "The Presidency launched the Egyptian Knowledge Bank on 14 November 2015 to help build an educated society. The library holds scientific journals, e-books, magazines, educational programmes, databases, and video and photo libraries. The page names publishers such as Springer-Nature and National Geographic. Agreements were signed on 12 November 2015, and the technical set-up was expected to take 8 weeks."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "14 نوفمبر 2015",
+          "en": "14 Nov 2015"
+        },
+        "label": {
+          "ar": "تاريخ الإطلاق",
+          "en": "Launch date"
+        }
+      },
+      {
+        "value": {
+          "ar": "12 نوفمبر 2015",
+          "en": "12 Nov 2015"
+        },
+        "label": {
+          "ar": "توقيع الاتفاقات",
+          "en": "Agreements signed"
+        }
+      },
+      {
+        "value": {
+          "ar": "8 أسابيع",
+          "en": "8 weeks"
+        },
+        "label": {
+          "ar": "مدة الإعداد المتوقعة",
+          "en": "Expected set-up time"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يستطيع الطلاب والباحثون الوصول إلى مصادر علمية كانت صعبة المنال أو مكلفة.",
+      "en": "Students and researchers can reach sources that were hard to find or costly to buy."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egypt/society/education/egyptian-knowledge-bank/"
+    }
+  },
+  {
+    "id": "hepatitis-c",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": true,
+    "regions": [],
+    "graphic": "health",
+    "title": {
+      "ar": "القضاء على فيروس سي: المستوى الذهبي لمنظمة الصحة العالمية",
+      "en": "Eliminating Hepatitis C: WHO Gold Tier"
+    },
+    "location": {
+      "ar": "جميع محافظات مصر",
+      "en": "Nationwide"
+    },
+    "metric": {
+      "ar": "فحص نحو 63 مليون مواطن وخفض تكلفة العلاج من 900 إلى 40 دولاراً",
+      "en": "About 63 million screened; treatment cost cut from $900 to $40"
+    },
+    "summary": {
+      "ar": "مصر أول دولة تبلغ المستوى الذهبي لمنظمة الصحة العالمية في مكافحة التهاب الكبد الوبائي سي.",
+      "en": "Egypt became the first country to reach the WHO gold tier on the road to eliminating hepatitis C."
+    },
+    "overview": {
+      "ar": "أعلن وزير الصحة أن تقرير منظمة الصحة العالمية لعام 2026 يؤكد نجاح مصر في مواجهة فيروس سي. فحصت مصر نحو 63 مليون مواطن فوق 12 عاماً. وتصنيع الأدوية محلياً خفّض تكلفة العلاج من 900 دولار إلى 40 دولاراً للمريض. وتهدف مصر إلى مواصلة العمل لتحقيق هدف العالم بالقضاء على المرض بحلول 2030.",
+      "en": "Egypt's health minister said a 2026 WHO report confirms Egypt's success against hepatitis C. Egypt screened around 63 million citizens aged over 12. Local manufacturing cut the cost of treatment from $900 to $40 per patient. Egypt aims to keep working toward the global goal of eliminating the disease by 2030."
+    },
+    "stats": [
+      {
+        "value": "63",
+        "label": {
+          "ar": "مليون مواطن خضعوا للفحص",
+          "en": "Million people screened"
+        }
+      },
+      {
+        "value": {
+          "ar": "900 إلى 40 دولاراً",
+          "en": "$900 to $40"
+        },
+        "label": {
+          "ar": "تكلفة علاج المريض",
+          "en": "Treatment cost per patient"
+        }
+      },
+      {
+        "value": {
+          "ar": "الأول",
+          "en": "1st"
+        },
+        "label": {
+          "ar": "دولة تبلغ المستوى الذهبي",
+          "en": "Country to reach gold tier"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحصل المصابون على علاج منخفض التكلفة، ويقل خطر انتقال المرض إلى غيرهم.",
+      "en": "People with the virus can get low cost treatment, and the risk of passing it on falls."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/health-minister-who-2026-report-cements-egypt-s-global-leadership-in-eliminating-hepatitis-c/"
+    }
+  },
+  {
+    "id": "womens-health-initiative",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": false,
+    "regions": [],
+    "graphic": "health",
+    "title": {
+      "ar": "المبادرة الرئاسية لصحة المرأة",
+      "en": "Presidential Initiative for Women's Health"
+    },
+    "location": {
+      "ar": "جميع محافظات مصر",
+      "en": "Nationwide"
+    },
+    "metric": {
+      "ar": "67.035 مليون زيارة مسجلة منذ يوليو 2019",
+      "en": "67.035 million visits recorded since July 2019"
+    },
+    "summary": {
+      "ar": "مبادرة رئاسية تقدم الكشف والمتابعة الصحية للنساء في أنحاء مصر.",
+      "en": "A presidential initiative that offers health screening and follow-up to women across Egypt."
+    },
+    "overview": {
+      "ar": "بدأت المبادرة الرئاسية لصحة المرأة في يوليو 2019. وبحسب وزارة الصحة، سُجلت 67.035 مليون زيارة حتى فبراير 2026. شملت الزيارات 23.2 مليون فحص أول و30.3 مليون زيارة متابعة و13.4 مليون استشارة طارئة. كما خضعت 890 ألف سيدة لفحوص متقدمة.",
+      "en": "The Presidential Women's Health Initiative began in July 2019. The Health Ministry says 67.035 million visits had been recorded by February 2026. They include 23.2 million first-time screenings, 30.3 million follow-up visits and 13.4 million emergency consultations. In addition, 890,000 women had advanced examinations."
+    },
+    "stats": [
+      {
+        "value": "67.035",
+        "label": {
+          "ar": "مليون زيارة",
+          "en": "Million visits"
+        }
+      },
+      {
+        "value": "23.2",
+        "label": {
+          "ar": "مليون فحص أول",
+          "en": "Million first-time screenings"
+        }
+      },
+      {
+        "value": "890,000",
+        "label": {
+          "ar": "سيدة أجرين فحوصاً متقدمة",
+          "en": "Women with advanced exams"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يساعد الكشف المبكر النساء على اكتشاف المشكلات الصحية في وقت يسهل فيه العلاج.",
+      "en": "Early screening helps women find health problems while they are easier to treat."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/health-ministry-67-million-visits-recorded-under-presidential-women-s-health-initiative/"
+    }
+  },
+  {
+    "id": "bedaya",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": false,
+    "regions": [],
+    "graphic": "health",
+    "title": {
+      "ar": "مبادرة بداية جديدة لبناء الإنسان",
+      "en": "Bedaya: A New Beginning for Human Development"
+    },
+    "location": {
+      "ar": "جميع محافظات مصر",
+      "en": "Nationwide"
+    },
+    "metric": {
+      "ar": "33.6 مليون حالة حصلت على خدمات حتى أكتوبر 2024",
+      "en": "33.6 million cases served by October 2024"
+    },
+    "summary": {
+      "ar": "مبادرة رئاسية لبناء الإنسان تقدم خدمات صحية وتوعوية وتدريبية.",
+      "en": "A presidential initiative for building people, with health, awareness and training services."
+    },
+    "overview": {
+      "ar": "قال وزير الصحة في أكتوبر 2024 إن خدمات مبادرة بداية وصلت إلى 33,646,157 حالة. وقد استفاد 8,697,628 مواطناً في أربعة أيام فقط. وتشمل المبادرة أيضاً تدريباً وتمكيناً للسيدات، إذ وصلت هذه الخدمات إلى 22,234 مستفيدة. والأرقام تقدمها الجهات الحكومية.",
+      "en": "In October 2024 the Health Minister said Bedaya services had reached 33,646,157 cases. In the previous four days alone, 8,697,628 citizens benefited. The initiative also offers women's empowerment and training, which reached 22,234 beneficiaries. The figures are reported by government bodies."
+    },
+    "stats": [
+      {
+        "value": "33.6",
+        "label": {
+          "ar": "مليون حالة",
+          "en": "Million cases"
+        }
+      },
+      {
+        "value": "8.7",
+        "label": {
+          "ar": "مليون مستفيد في 4 أيام",
+          "en": "Million people in 4 days"
+        }
+      },
+      {
+        "value": "22,234",
+        "label": {
+          "ar": "مستفيدة من التدريب والتمكين",
+          "en": "Women in empowerment and training"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تصل الخدمات إلى المواطنين في مجالات الصحة والتوعية والتدريب في مكان واحد.",
+      "en": "People can reach health, awareness and training services through one initiative."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/health-minister-presidential-initiative-bedaya-services-reach-336-million/"
+    }
+  },
+  {
+    "id": "digital-egypt",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": false,
+    "regions": [],
+    "graphic": "city",
+    "title": {
+      "ar": "منصة مصر الرقمية",
+      "en": "Digital Egypt Platform"
+    },
+    "location": {
+      "ar": "منصة إلكترونية لكل المواطنين",
+      "en": "Online platform for all citizens"
+    },
+    "metric": {
+      "ar": "242 خدمة حكومية رقمية والمستهدف أكثر من 270 بنهاية 2026",
+      "en": "242 digital services now, more than 270 targeted by end of 2026"
+    },
+    "summary": {
+      "ar": "منصة تتيح خدمات حكومية عبر الإنترنت بدلاً من الذهاب إلى المكاتب.",
+      "en": "A platform that offers government services online instead of at counters."
+    },
+    "overview": {
+      "ar": "قال وزير الاتصالات في يوليو 2026 إن مصر الرقمية ستوسع خدماتها إلى أكثر من 270 خدمة بنهاية 2026، بدلاً من 242 خدمة حالياً. والهدف نحو 450 خدمة بحلول 2030. وتسعى الدولة إلى تبسيط الإجراءات وتسريع إنجاز المعاملات.",
+      "en": "In July 2026 the Communications Minister said Digital Egypt will grow to more than 270 services by the end of 2026, up from 242 now. The goal is around 450 services by 2030. The aim is to simplify procedures and speed up transactions."
+    },
+    "stats": [
+      {
+        "value": "242",
+        "label": {
+          "ar": "خدمة حالياً",
+          "en": "Services today"
+        }
+      },
+      {
+        "value": "270+",
+        "label": {
+          "ar": "مستهدف نهاية 2026",
+          "en": "Target, end of 2026"
+        }
+      },
+      {
+        "value": "450",
+        "label": {
+          "ar": "مستهدف 2030",
+          "en": "Target for 2030"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يوفر المواطن الوقت والجهد عند إنجاز أوراقه من هاتفه أو حاسوبه.",
+      "en": "People save time and effort by handling paperwork from a phone or computer."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/communications-minister-egypt-to-offer-more-than-270-digital-government-services-by-end-2026/"
+    }
+  },
+  {
+    "id": "nexsat-1",
+    "pillar": "future",
+    "sector": "industry",
+    "featured": false,
+    "regions": [],
+    "graphic": "factory",
+    "title": {
+      "ar": "القمر الصناعي نكسات 1 ووكالة الفضاء المصرية",
+      "en": "NExSat-1 Satellite and the Egyptian Space Agency"
+    },
+    "location": {
+      "ar": "مركز تجميع واختبار الأقمار الصناعية، وكالة الفضاء المصرية",
+      "en": "Satellite Assembly, Integration and Test Center, Egyptian Space Agency"
+    },
+    "metric": {
+      "ar": "قمر صناعي مصري تجريبي وزنه 67 كيلوجراماً",
+      "en": "A 67 kg experimental Egyptian satellite"
+    },
+    "summary": {
+      "ar": "قمر لرصد الأرض بُني واختُبر في مصر بخبرة أكثر من 60 مهندساً.",
+      "en": "An Earth observation satellite built and tested in Egypt by more than 60 engineers."
+    },
+    "overview": {
+      "ar": "أعلنت وكالة الفضاء المصرية في فبراير 2024 نجاح إطلاق القمر التجريبي نكسات 1 من الصين. طورته الهيئة القومية للاستشعار من البعد وعلوم الفضاء مع شركة برلين سبيس تكنولوجيز الألمانية. وعمل على بنائه واختباره أكثر من 60 مهندساً وخبيراً في مركز التجميع والاختبار التابع للوكالة. ويُوصف المركز بأنه أول خطوة لتوطين صناعة الأقمار الصناعية في مصر وأفريقيا.",
+      "en": "In February 2024 the Egyptian Space Agency announced the successful launch of the experimental satellite NExSat-1 from China. It was developed by Egypt's National Authority for Remote Sensing and Space Sciences with Germany's Berlin Space Technologies. A team of more than 60 engineers and experts built and tested it at the agency's assembly and test center. The center is described as the first step to localizing satellite manufacturing in Egypt and in Africa."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "67 كجم",
+          "en": "67 kg"
+        },
+        "label": {
+          "ar": "وزن القمر",
+          "en": "Satellite weight"
+        }
+      },
+      {
+        "value": "60+",
+        "label": {
+          "ar": "مهندس وخبير",
+          "en": "Engineers and experts"
+        }
+      },
+      {
+        "value": {
+          "ar": "مصر وألمانيا",
+          "en": "Egypt and Germany"
+        },
+        "label": {
+          "ar": "شريكان في التطوير",
+          "en": "Development partners"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يتعلم المهندسون المصريون بناء الأقمار الصناعية داخل البلاد بدلاً من الاعتماد على الخارج.",
+      "en": "Egyptian engineers learn to build satellites at home instead of relying on imports."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/nexsat-1-successfully-launched-from-china-signals-received/"
+    }
+  },
+  {
+    "id": "olympic-city",
+    "pillar": "belonging",
+    "sector": "human",
+    "featured": false,
+    "regions": [
+      "capital"
+    ],
+    "graphic": "campus",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Administrative_Capital_Stadium.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Administrative_Capital_Stadium.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "استاد العاصمة الإدارية الجديدة أثناء الإنشاء",
+        "en": "The New Administrative Capital stadium under construction"
+      },
+      "credit": {
+        "author": "Crosskimo",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:New_Administrative_Capital_Stadium.jpg"
+      }
+    },
+    "title": {
+      "ar": "مدينة مصر الدولية للألعاب الأولمبية",
+      "en": "Egypt International Olympic City"
+    },
+    "location": {
+      "ar": "العاصمة الإدارية الجديدة",
+      "en": "New Administrative Capital"
+    },
+    "metric": {
+      "ar": "استاد مخطط لـ 90,000 متفرج",
+      "en": "A stadium planned for 90,000 spectators"
+    },
+    "summary": {
+      "ar": "مدينة رياضية متكاملة في العاصمة الإدارية بمعايير دولية.",
+      "en": "A full-service sports city in the New Administrative Capital built to international standards."
+    },
+    "overview": {
+      "ar": "تُوصف المدينة بأنها أكبر مدينة رياضية متكاملة الخدمات في الشرق الأوسط. وتضم استاداً دولياً يسع 90,000 متفرج وصالتين مغطاتين تسعان 15,000 و8,000 متفرج. وتشمل مجمعات رياضية أولمبية للسباحة والفروسية والتنس والاسكواش، ومسجداً يسع 500 مصلٍّ. وتفقدها الرئيس السيسي في نوفمبر 2020 أثناء الإنشاء.",
+      "en": "The city is described as the largest full-service sports city across the Middle East. It has an international stadium for 90,000 spectators and two indoor halls for 15,000 and 8,000 spectators. It also has Olympic sports complexes for swimming, equestrian, tennis and squash. President Sisi toured it during construction in November 2020."
+    },
+    "stats": [
+      {
+        "value": "90,000",
+        "label": {
+          "ar": "متفرج في الاستاد (بحسب خطة 2020)",
+          "en": "Stadium spectators (2020 plan)"
+        }
+      },
+      {
+        "value": "15,000",
+        "label": {
+          "ar": "متفرج في الصالة الكبرى",
+          "en": "Seats in the larger hall"
+        }
+      },
+      {
+        "value": "8,000",
+        "label": {
+          "ar": "متفرج في الصالة الثانية",
+          "en": "Seats in the second hall"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يحصل الرياضيون الشباب على ملاعب وصالات بمعايير دولية للتدريب والمنافسة.",
+      "en": "Young athletes get international standard venues for training and competing."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/sisi-inspects-egypt-intl-city-for-olympic-games-in-new-capital/"
+    }
+  },
+  {
+    "id": "sharm-museum",
+    "pillar": "identity",
+    "sector": "culture",
+    "featured": false,
+    "regions": [
+      "sharm"
+    ],
+    "graphic": "museum",
+    "title": {
+      "ar": "متحف شرم الشيخ",
+      "en": "Sharm El-Sheikh Museum"
+    },
+    "location": {
+      "ar": "شرم الشيخ، جنوب سيناء",
+      "en": "Sharm El-Sheikh, South Sinai"
+    },
+    "metric": {
+      "ar": "5,200 قطعة أثرية مختارة",
+      "en": "5,200 selected artefacts"
+    },
+    "summary": {
+      "ar": "أول متحف للآثار المصرية في شرم الشيخ، ويعرض قطعاً من كنوز توت عنخ آمون.",
+      "en": "The first museum of Egyptian antiquities in Sharm El-Sheikh, with pieces from Tutankhamun's treasures."
+    },
+    "overview": {
+      "ar": "يعرض المتحف 5,200 قطعة أثرية مختارة من مخازن الآثار في مصر. ويضم 10 قطع من كنوز الملك توت عنخ آمون عُرضت قبل انتقالها إلى المتحف المصري الكبير. وتبلغ مساحة الموقع 191,000 متر مربع، وبه ثلاث قاعات عرض ومنطقة ترفيهية. واستؤنف البناء عام 2018 بتكلفة 812 مليون جنيه.",
+      "en": "The museum displays 5,200 selected artefacts drawn from storerooms across Egypt. It shows 10 artefacts from the treasures of King Tutankhamun before they moved to the Grand Egyptian Museum. The site covers 191,000 square metres and has three exhibition halls and an entertainment zone. Construction resumed in 2018 at a cost of 812 million pounds."
+    },
+    "stats": [
+      {
+        "value": "5,200",
+        "label": {
+          "ar": "قطعة أثرية",
+          "en": "Artefacts"
+        }
+      },
+      {
+        "value": "10",
+        "label": {
+          "ar": "قطع من كنوز توت عنخ آمون",
+          "en": "Tutankhamun pieces"
+        }
+      },
+      {
+        "value": {
+          "ar": "191,000 م²",
+          "en": "191,000 m²"
+        },
+        "label": {
+          "ar": "مساحة الموقع",
+          "en": "Site area"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يجد زوار البحر الأحمر وسيناء تاريخ مصر القديم إلى جانب السياحة الشاطئية.",
+      "en": "Visitors to South Sinai can discover ancient Egyptian history alongside the beach."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egypt/tourism/cultural-tourism/museums/sharm-el-sheikh-museum/"
+    }
+  },
+  {
+    "id": "tahrir-square",
+    "pillar": "identity",
+    "sector": "culture",
+    "featured": true,
+    "regions": [
+      "cairo"
+    ],
+    "graphic": "arts",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tahrir_square_obelisk_2022_05.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tahrir_square_obelisk_2022_05.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "مسلة رمسيس الثاني في ميدان التحرير عام 2022",
+        "en": "The Ramses II obelisk in Tahrir Square, 2022"
+      },
+      "credit": {
+        "author": "Onceinawhile",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Tahrir_square_obelisk_2022_05.jpg"
+      }
+    },
+    "title": {
+      "ar": "تطوير ميدان التحرير: المسلة والكباش",
+      "en": "Tahrir Square Development: Obelisk and Rams"
+    },
+    "location": {
+      "ar": "ميدان التحرير، وسط القاهرة",
+      "en": "Tahrir Square, Downtown Cairo"
+    },
+    "metric": {
+      "ar": "مسلة رمسيس الثاني بارتفاع 19 متراً",
+      "en": "A 19 metre obelisk of Ramses II"
+    },
+    "summary": {
+      "ar": "نقل مسلة وتماثيل كباش أثرية إلى ميدان التحرير لتحويله إلى معرض مفتوح.",
+      "en": "An ancient obelisk and ram statues were placed in Tahrir Square, turning it into an open air showcase."
+    },
+    "overview": {
+      "ar": "أعلنت وزارة السياحة والآثار في فبراير 2020 تركيب مسلة رمسيس الثاني في ميدان التحرير. اكتُشفت المسلة، بارتفاع 19 متراً، في موقع صان الحجر الأثري بمحافظة الشرقية. وفي مايو 2020 أُعلن تركيب أربعة تماثيل كباش أثرية بالقرب من المسلة بعد ترميمها. وتأتي الخطوة ضمن تطوير الميدان.",
+      "en": "In February 2020 the Tourism and Antiquities Ministry announced the installation of the Ramses II obelisk in Tahrir Square. The 19 metre obelisk was discovered at the San Al Hagar archaeological site in Sharqia Governorate. In May 2020 it was announced that four ancient ram statues were installed near the obelisk. This is part of the square's development."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "19 م",
+          "en": "19 m"
+        },
+        "label": {
+          "ar": "ارتفاع المسلة",
+          "en": "Obelisk height"
+        }
+      },
+      {
+        "value": "4",
+        "label": {
+          "ar": "تماثيل كباش",
+          "en": "Ram statues"
+        }
+      },
+      {
+        "value": "2020",
+        "label": {
+          "ar": "عام التركيب",
+          "en": "Year installed"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يرى المارة وسط القاهرة قطعاً أثرية حقيقية في ميدان مفتوح مجاناً.",
+      "en": "People in downtown Cairo can see real antiquities in an open square, free of charge."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/ramses-ii-obelisk-successfully-installed-in-tahrir/"
+    }
+  },
+  {
+    "id": "holy-family-trail",
+    "pillar": "identity",
+    "sector": "culture",
+    "featured": false,
+    "regions": [
+      "north-sinai",
+      "assiut"
+    ],
+    "graphic": "arts",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Sts._Sergius_and_Bacchus_(Abu_Serga)_in_Old_Cairo%2C_4th_century_(6)_(52087425914).jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_Sts._Sergius_and_Bacchus_(Abu_Serga)_in_Old_Cairo%2C_4th_century_(6)_(52087425914).jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "كنيسة أبي سرجة في مصر القديمة، إحدى محطات مسار العائلة المقدسة",
+        "en": "The Church of Abu Serga in Old Cairo, one of the stops on the Holy Family Trail"
+      },
+      "credit": {
+        "author": "Richard Mortel",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Church_of_Sts._Sergius_and_Bacchus_(Abu_Serga)_in_Old_Cairo,_4th_century_(6)_(52087425914).jpg"
+      }
+    },
+    "title": {
+      "ar": "مسار العائلة المقدسة",
+      "en": "Holy Family Trail"
+    },
+    "location": {
+      "ar": "من شمال سيناء إلى أسيوط",
+      "en": "From North Sinai to Assiut"
+    },
+    "metric": {
+      "ar": "مسار طوله 3,500 كم ذهاباً وإياباً و25 موقعاً",
+      "en": "A 3,500 km round trip route with 25 sites"
+    },
+    "summary": {
+      "ar": "مشروع قومي لتطوير المواقع التي مرت بها العائلة المقدسة في مصر.",
+      "en": "A national project to develop the sites that the Holy Family passed through in Egypt."
+    },
+    "overview": {
+      "ar": "يمتد مسار العائلة المقدسة من شمال سيناء إلى أسيوط بطول 3,500 كم ذهاباً وإياباً. وتهدف الخطة التنفيذية إلى تطوير 25 موقعاً أثرياً على المسار. ودخلت العائلة مصر هرباً من هيرودس عبر صحراء سيناء. وتذكر الصفحة أنها مكثت نحو ستة أشهر وعشرة أيام في الكهف.",
+      "en": "The Holy Family Trail runs from North Sinai to Assiut and extends for 3,500 km as a round trip. The executive plan aims to develop 25 archaeological sites along the route. The family entered Egypt through the Sinai desert, fleeing Herod. The page says they stayed about six months and ten days in the cave."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "3,500 كم",
+          "en": "3,500 km"
+        },
+        "label": {
+          "ar": "طول المسار ذهاباً وإياباً",
+          "en": "Round trip length"
+        }
+      },
+      {
+        "value": "25",
+        "label": {
+          "ar": "موقعاً للتطوير",
+          "en": "Sites to develop"
+        }
+      },
+      {
+        "value": {
+          "ar": "6 أشهر",
+          "en": "6 months"
+        },
+        "label": {
+          "ar": "مدة الإقامة في الكهف",
+          "en": "Stay in the cave"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "تتحسن زيارة المواقع الدينية والأثرية، وتزداد فرص السياحة الدينية للمجتمعات القريبة منها.",
+      "en": "Visits to the religious and historic sites get better, and nearby communities gain from religious tourism."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/egypt/tourism/religious-tourism/the-holy-family-in-its-journey-to-egypt/"
+    }
+  },
+  {
+    "id": "king-salman-university",
+    "pillar": "future",
+    "sector": "human",
+    "featured": true,
+    "regions": [
+      "tor",
+      "sharm"
+    ],
+    "graphic": "campus",
+    "title": {
+      "ar": "جامعة الملك سلمان الدولية",
+      "en": "King Salman International University"
+    },
+    "location": {
+      "ar": "الطور ورأس سدر وشرم الشيخ، جنوب سيناء",
+      "en": "El-Tor, Ras Sudr and Sharm El-Sheikh, South Sinai"
+    },
+    "metric": {
+      "ar": "56 برنامجًا أكاديميًا في ثلاثة فروع بجنوب سيناء",
+      "en": "56 academic programmes across three branches in South Sinai"
+    },
+    "summary": {
+      "ar": "جامعة في جنوب سيناء تحمل اسم خادم الحرمين الشريفين، اتُّفق على إنشائها ضمن برنامج الملك سلمان لتنمية سيناء.",
+      "en": "A university in South Sinai named after the Custodian of the Two Holy Mosques, agreed under the King Salman Program for the Development of Sinai."
+    },
+    "overview": {
+      "ar": "افتتح الرئيس عبد الفتاح السيسي جامعة الملك سلمان الدولية، وهي من مشروعات المشروع القومي لتنمية شبه جزيرة سيناء. تقدم الجامعة 56 برنامجًا أكاديميًا في 16 مجالًا، منها الذكاء الاصطناعي والطاقة المتجددة والطب وإدارة الفنادق. ولها ثلاثة فروع: الطور على 355 فدانًا وفيه 8 كليات، ورأس سدر على 330 فدانًا، وشرم الشيخ على 35 فدانًا. وُقّع اتفاق إنشائها في الطور خلال زيارة الملك سلمان بن عبد العزيز للقاهرة في أبريل 2016، باستثمارات 300 مليون دولار.",
+      "en": "President Abdel Fattah El-Sisi inaugurated King Salman International University, one of the projects of the national plan to develop the Sinai Peninsula. It offers 56 academic programmes in 16 fields, among them artificial intelligence, renewable energy, medicine and hotel management. It has three branches: El-Tor on 355 feddans with 8 faculties, Ras Sudr on 330 feddans, and Sharm El-Sheikh on 35 feddans. The agreement to establish it in El-Tor was signed during King Salman bin Abdulaziz’s visit to Cairo in April 2016, with investments of $300 million."
+    },
+    "stats": [
+      {
+        "value": "56",
+        "label": {
+          "ar": "برنامجًا أكاديميًا",
+          "en": "Academic programmes"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "ar": "فروع في جنوب سيناء",
+          "en": "Branches in South Sinai"
+        }
+      },
+      {
+        "value": {
+          "ar": "300 مليون دولار",
+          "en": "$300 million"
+        },
+        "label": {
+          "ar": "استثمارات اتفاق عام 2016",
+          "en": "Investment in the 2016 agreement"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يدرس شباب سيناء وباقي المحافظات تخصصات حديثة قرب بيوتهم، وتنشأ حول الجامعة وظائف وخدمات.",
+      "en": "Young people from Sinai and other governorates study modern subjects close to home, and jobs and services grow around the campus."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/ar/%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D8%A9/%D8%B4%D8%A6%D9%88%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D9%82%D9%88%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD%D8%A7%D8%AA-%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%D8%A9/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D8%B3%D9%84%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9/"
+    }
+  },
+  {
+    "id": "acwa-wind",
+    "pillar": "future",
+    "sector": "energy",
+    "featured": false,
+    "regions": [
+      "hurghada"
+    ],
+    "graphic": "grid",
+    "title": {
+      "ar": "مزرعة رياح أكوا باور جنوب الغردقة",
+      "en": "ACWA Power Wind Farm, South Hurghada"
+    },
+    "location": {
+      "ar": "جنوب الغردقة، البحر الأحمر",
+      "en": "South of Hurghada, Red Sea"
+    },
+    "metric": {
+      "ar": "مزرعة رياح بقدرة 2 جيجاوات، الأكبر في مصر",
+      "en": "A 2 GW wind farm, the largest in Egypt"
+    },
+    "summary": {
+      "ar": "شركة أكوا باور السعودية تستثمر في أكبر مزرعة رياح في مصر، باتفاقية شراء طاقة مع الشركة المصرية لنقل الكهرباء.",
+      "en": "Saudi company ACWA Power is investing in Egypt’s largest wind farm, under a power purchase agreement with the Egyptian Electricity Transmission Company."
+    },
+    "overview": {
+      "ar": "في فبراير 2025 حصلت شركة أكوا باور السعودية على اتفاقية شراء طاقة مع الشركة المصرية لنقل الكهرباء لمشروع رياح جنوب الغردقة. يبلغ الاستثمار 8.6 مليار ريال سعودي، أي نحو 2.29 مليار دولار، لمزرعة رياح بقدرة 2 جيجاوات هي الأكبر في مصر. وتتيح الاتفاقية للشركة تطوير المحطة وتمويلها وبناءها وتملّكها وتشغيلها لمدة 25 عامًا. أعلن ذلك وزير الطاقة السعودي في معرض مصر للطاقة 2025، وذكر أن شركات سعودية أطلقت خمسة مشروعات للطاقة المتجددة في مصر بقدرة إجمالية 1.696 جيجاوات. وفي مشروع آخر، أتمّت أكوا باور تمويل مزرعة رياح بقدرة 1,100 ميجاوات في محافظة السويس تملك فيها 70 في المئة.",
+      "en": "In February 2025 ACWA Power secured a power purchase agreement with the Egyptian Electricity Transmission Company for a wind project south of Hurghada. The investment is 8.6 billion Saudi riyals, about $2.29 billion, for a 2 GW wind farm, the largest in Egypt. The deal lets the company develop, finance, build, own and operate the plant for 25 years. The Saudi Minister of Energy announced it at the Egypt Energy Show 2025. He also said Saudi companies have launched five renewable energy projects in Egypt with a combined 1.696 GW. Separately, ACWA Power closed financing for a 1,100 MW wind project in Suez Governorate, in which it holds 70 percent."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "2 جيجاوات",
+          "en": "2 GW"
+        },
+        "label": {
+          "ar": "قدرة المزرعة",
+          "en": "Wind farm capacity"
+        }
+      },
+      {
+        "value": {
+          "ar": "2.29 مليار دولار",
+          "en": "$2.29 billion"
+        },
+        "label": {
+          "ar": "إجمالي الاستثمار تقريبًا",
+          "en": "Total investment, approximately"
+        }
+      },
+      {
+        "value": {
+          "ar": "25 عامًا",
+          "en": "25 years"
+        },
+        "label": {
+          "ar": "مدة التملك والتشغيل",
+          "en": "Ownership and operation period"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "كهرباء نظيفة تدخل الشبكة المصرية باستثمار سعودي، وتوفّر وقودًا كان سيُحرق في محطات تقليدية.",
+      "en": "Clean electricity enters Egypt’s grid through Saudi investment, saving fuel that would otherwise be burned in conventional plants."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/media-center/news/229-bln-agreement-with-saudi-acwa-power-for-2-gw-wind-farm/"
+    }
+  },
+  {
+    "id": "azhar-saudi",
+    "pillar": "identity",
+    "sector": "culture",
+    "featured": true,
+    "regions": [
+      "cairo"
+    ],
+    "graphic": "arts",
+    "image": {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Architectural_views_and_courtyard_details_of_the_Al-Azhar_Mosque_in_Cairo_01.jpg?width=1280",
+      "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Architectural_views_and_courtyard_details_of_the_Al-Azhar_Mosque_in_Cairo_01.jpg?width=330",
+      "position": "center",
+      "alt": {
+        "ar": "صحن الجامع الأزهر عام 2011، قبل أعمال الترميم",
+        "en": "The courtyard of Al-Azhar Mosque in 2011, before the restoration"
+      },
+      "credit": {
+        "author": "CumaliOnal",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Architectural_views_and_courtyard_details_of_the_Al-Azhar_Mosque_in_Cairo_01.jpg"
+      }
+    },
+    "title": {
+      "ar": "ترميم الجامع الأزهر ومدينة البعوث الإسلامية",
+      "en": "Al-Azhar Mosque Restoration and the Islamic Missions City"
+    },
+    "location": {
+      "ar": "الجامع الأزهر، القاهرة",
+      "en": "Al-Azhar Mosque, Cairo"
+    },
+    "metric": {
+      "ar": "أكبر ترميم للجامع الأزهر منذ نحو 1000 عام",
+      "en": "The largest restoration of Al-Azhar Mosque in about 1000 years"
+    },
+    "summary": {
+      "ar": "ترميم شامل للجامع الأزهر بدأ بتوجيه من الملك عبد الله بن عبد العزيز، وافتتحه الرئيس السيسي وولي العهد السعودي عام 2018.",
+      "en": "A full restoration of Al-Azhar Mosque, begun on the direction of King Abdullah bin Abdulaziz and opened by President El-Sisi and the Saudi Crown Prince in 2018."
+    },
+    "overview": {
+      "ar": "في عام 2014 بدأ الجامع الأزهر أكبر ترميم وتحديث له منذ نحو 1000 عام. وفي العام نفسه علم الملك عبد الله بن عبد العزيز، من تقارير فنية مستفيضة لخبراء في منظمة اليونسكو، بحاجة الأزهر إلى ترميم شامل، فأمر بدراسة المشروع على الفور. جدّدت الأعمال البنية التحتية للجامع كاملة: الأرضيات والأثاث وشبكات الإضاءة والمياه والصرف والإطفاء والتهوية والصوت، بخامات تماثل المستخدمة في الحرم المكي، وتحت إشراف وزارة الآثار. وفي 6 مارس 2018 افتتح الرئيس عبد الفتاح السيسي وولي العهد الأمير محمد بن سلمان أعمال الترميم بعد اكتمالها، وقد استغرقت أكثر من ثلاث سنوات. وفي أبريل 2016 وضع الملك سلمان حجر الأساس لمدينة البعوث الإسلامية الجديدة للطلاب الوافدين، بمنحة من الملك الراحل عبد الله، على 170 فدانًا خصصها الرئيس.",
+      "en": "In 2014 Al-Azhar Mosque began its largest restoration and modernisation in about 1000 years. That year King Abdullah bin Abdulaziz learned, from detailed reports by UNESCO experts, that Al-Azhar needed a comprehensive restoration, and ordered the project studied at once. The work renewed the mosque’s infrastructure in full: floors, furniture, lighting, water, drainage, fire protection, ventilation and sound, with materials like those used in the Grand Mosque in Mecca, under the supervision of the Ministry of Antiquities. On 6 March 2018 President Abdel Fattah El-Sisi and Crown Prince Mohammed bin Salman opened the completed restoration, which took more than three years. In April 2016 King Salman laid the foundation stone of the new Islamic Missions City for foreign students, built with a grant from the late King Abdullah on 170 feddans allocated by the President."
+    },
+    "stats": [
+      {
+        "value": "2018",
+        "label": {
+          "ar": "افتتاح أعمال الترميم في 6 مارس",
+          "en": "Restoration opened on 6 March"
+        }
+      },
+      {
+        "value": {
+          "ar": "+3 سنوات",
+          "en": "3+ years"
+        },
+        "label": {
+          "ar": "مدة أعمال الترميم",
+          "en": "Duration of the works"
+        }
+      },
+      {
+        "value": {
+          "ar": "170 فدانًا",
+          "en": "170 feddans"
+        },
+        "label": {
+          "ar": "خُصصت لمدينة البعوث الجديدة",
+          "en": "Allocated to the new Missions City"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "يصلّي الناس ويدرسون في جامع عمره أكثر من ألف عام وقد تجددت مرافقه، ويجد الطلاب الوافدون مدينة تخدمهم.",
+      "en": "People pray and study in a mosque more than a thousand years old with renewed facilities, and foreign students get a city built to serve them."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/ar/%D9%85%D8%B5%D8%B1/%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9/%D9%85%D8%B9%D8%A7%D9%84%D9%85-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1/"
+    }
+  },
+  {
+    "id": "egypt-saudi-partnership",
+    "pillar": "belonging",
+    "sector": "industry",
+    "featured": false,
+    "regions": [],
+    "graphic": "logistics",
+    "title": {
+      "ar": "الشراكة الاقتصادية المصرية السعودية",
+      "en": "The Egypt-Saudi Economic Partnership"
+    },
+    "location": {
+      "ar": "مصر والمملكة العربية السعودية",
+      "en": "Egypt and Saudi Arabia"
+    },
+    "metric": {
+      "ar": "أكثر من 2,900 مشروع سعودي في مصر باستثمارات تقترب من 30 مليار دولار",
+      "en": "More than 2,900 Saudi projects in Egypt, with investments approaching $30 billion"
+    },
+    "summary": {
+      "ar": "السعودية من أكبر المستثمرين العرب في مصر، والتبادل التجاري بين البلدين تجاوز 7.5 مليار دولار.",
+      "en": "Saudi Arabia is one of the largest Arab investors in Egypt, and trade between the two countries has passed $7.5 billion."
+    },
+    "overview": {
+      "ar": "بحسب الهيئة العامة للاستعلامات، للسعودية في مصر أكثر من 2,900 مشروع في القطاعات الإنتاجية والخدمية باستثمارات تقترب من 30 مليار دولار، وتعمل جهات مشتركة على رفع الاستثمار السعودي المباشر إلى 50 مليار دولار. وتجاوز التبادل التجاري بين البلدين 7.5 مليار دولار. وأثمرت زيارة الملك سلمان للقاهرة في أبريل 2016 أكثر من 60 اتفاقية، منها جامعة الملك سلمان الدولية، وقرض ميسّر بقيمة 120 مليون دولار لتطوير مستشفى قصر العيني، و100 مليون دولار لتوسعة محطة كهرباء غرب القاهرة البالغة قدرتها 650 ميجاوات. وفي سبتمبر 2024 أعلن ولي العهد خططًا لأن يستثمر صندوق الاستثمارات العامة 5 مليارات دولار في مصر كمرحلة أولى.",
+      "en": "According to the State Information Service, Saudi Arabia has more than 2,900 projects in Egypt across productive and service sectors, with investments approaching $30 billion, and joint bodies are working to raise Saudi direct investment to $50 billion. Trade between the two countries exceeded $7.5 billion. King Salman’s visit to Cairo in April 2016 produced more than 60 agreements, including King Salman International University, a $120 million concessional loan to develop Kasr Al-Ainy Hospital, and $100 million for the expansion of the 650 MW West Cairo power plant. In September 2024 the Crown Prince announced plans for the Public Investment Fund to invest $5 billion in Egypt as a first phase."
+    },
+    "stats": [
+      {
+        "value": {
+          "ar": "30 مليار دولار",
+          "en": "$30 billion"
+        },
+        "label": {
+          "ar": "استثمارات سعودية تقترب من هذا الرقم",
+          "en": "Saudi investments approaching this figure"
+        }
+      },
+      {
+        "value": "2,900+",
+        "label": {
+          "ar": "مشروعًا سعوديًا في مصر",
+          "en": "Saudi projects in Egypt"
+        }
+      },
+      {
+        "value": {
+          "ar": "7.5 مليار دولار",
+          "en": "$7.5 billion"
+        },
+        "label": {
+          "ar": "تبادل تجاري تجاوز هذا الرقم",
+          "en": "Trade exceeded this figure"
+        }
+      }
+    ],
+    "impact": {
+      "ar": "استثمارات تفتح مصانع ومشروعات ووظائف في مصر، وسوق سعودية واسعة أمام الصادرات المصرية.",
+      "en": "Investment that opens factories, projects and jobs in Egypt, and a large Saudi market for Egyptian exports."
+    },
+    "source": {
+      "url": "https://sis.gov.eg/en/international-relations/bilateral-relations/saudi-arabia/"
+    }
+  },
+  {
     "id": "water-treatment",
     "pillar": "belonging",
     "sector": "water",
@@ -1804,6 +4211,48 @@ export const MORE_REGIONS = {
     "en": "Toshka",
     "lon": 31.5,
     "lat": 22.8
+  },
+  "north-sinai": {
+    "ar": "شمال سيناء",
+    "en": "North Sinai",
+    "lon": 33.8,
+    "lat": 31.1
+  },
+  "mahalla": {
+    "ar": "المحلة الكبرى",
+    "en": "El Mahalla El Kubra",
+    "lon": 31.17,
+    "lat": 30.97
+  },
+  "assiut": {
+    "ar": "أسيوط",
+    "en": "Assiut",
+    "lon": 31.18,
+    "lat": 27.18
+  },
+  "east-oweinat": {
+    "ar": "شرق العوينات",
+    "en": "East Oweinat",
+    "lon": 28.5,
+    "lat": 22.5
+  },
+  "sharm": {
+    "ar": "شرم الشيخ",
+    "en": "Sharm El-Sheikh",
+    "lon": 34.33,
+    "lat": 27.91
+  },
+  "tor": {
+    "ar": "الطور",
+    "en": "El-Tor",
+    "lon": 33.62,
+    "lat": 28.24
+  },
+  "hurghada": {
+    "ar": "جنوب الغردقة",
+    "en": "South Hurghada",
+    "lon": 33.85,
+    "lat": 26.95
   }
 };
 
@@ -2036,6 +4485,356 @@ export const MORE_MESSAGES = {
     "sustain": {
       "ar": "حديقة حضرية كبيرة تضيف مساحة خضراء داخل القاهرة، والسياحة الثقافية مصدر دخل متجدد لا يستنزف الموارد.",
       "en": "A large urban park adds green space inside Cairo, and cultural tourism is a lasting source of income that does not use up resources."
+    }
+  },
+  "sphinx-airport": {
+    "scale": {
+      "ar": "طاقة 1.2 مليون راكب في السنة تعادل نحو 3,300 راكب في اليوم الواحد في المتوسط.",
+      "en": "1.2 million passengers a year works out to roughly 3,300 passengers a day on average."
+    },
+    "sustain": {
+      "ar": "ربط القاهرة جوًا بشرم الشيخ والأقصر وأسوان يدعم السياحة، وهي مصدر مهم للوظائف والعملة الأجنبية.",
+      "en": "Linking Cairo by air to Sharm El Sheikh, Luxor and Aswan supports tourism, an industry that brings jobs and foreign currency."
+    }
+  },
+  "sinai-railway": {
+    "scale": {
+      "ar": "خط بطول 500 كم يساوي تقريبًا ثلاثة أمثال المسافة بين القاهرة والإسكندرية.",
+      "en": "A 500 km line is roughly three times the distance from Cairo to Alexandria."
+    },
+    "sustain": {
+      "ar": "القطار يربط سيناء بباقي البلاد ويدعم التنمية والوظائف، وينقل البضائع بوسيلة أقل ازدحاما من الطرق.",
+      "en": "Rail ties Sinai to the rest of the country, supports development and jobs, and moves goods without crowding the roads."
+    }
+  },
+  "galala-road": {
+    "scale": {
+      "ar": "طول الطريق 82 كم، أي ما يقارب مسافة سباقَي ماراثون متتاليين (الماراثون نحو 42 كم).",
+      "en": "At 82 km the road is nearly as long as two marathons run back to back (a marathon is about 42 km)."
+    },
+    "sustain": {
+      "ar": "الطرق الجديدة تفتح أراضي خارج الوادي المزدحم أمام السكن والسياحة والعمل.",
+      "en": "New roads open land beyond the crowded Nile valley to housing, tourism and work."
+    }
+  },
+  "iconic-tower": {
+    "scale": {
+      "ar": "385 مترا تقارب ضعفين ونصف ارتفاع الهرم الأكبر الأصلي البالغ نحو 146 مترا.",
+      "en": "385 metres is about two and a half times the original height of the Great Pyramid, about 146 metres."
+    },
+    "sustain": {
+      "ar": "حي أعمال جديد يخفف الزحام عن القاهرة القديمة ويقدم فرص عمل في الخدمات المالية.",
+      "en": "A new business district eases crowding in old Cairo and offers jobs in financial services."
+    }
+  },
+  "islamic-cultural-center": {
+    "scale": {
+      "ar": "476 ألف متر مربع تعادل نحو 68 ملعب كرة قدم، بافتراض أن مساحة الملعب 7,000 متر مربع.",
+      "en": "476,000 square metres is about 68 football pitches, if one pitch is about 7,000 square metres."
+    },
+    "sustain": {
+      "ar": "مركز ثقافي ودعوي يحفظ الهوية الدينية والثقافية في مدينة جديدة ويقدم فرص عمل في الخدمات والصيانة.",
+      "en": "A cultural and religious centre keeps identity alive in a new city and provides jobs in services and maintenance."
+    }
+  },
+  "nativity-cathedral": {
+    "scale": {
+      "ar": "63 ألف متر مربع تعادل نحو 9 ملاعب كرة قدم تقريبا بافتراض 7,000 متر مربع للملعب.",
+      "en": "63,000 square metres is about 9 football pitches, if one pitch is about 7,000 square metres."
+    },
+    "sustain": {
+      "ar": "يحفظ التنوع الثقافي والديني في المدن الجديدة ويدعم التماسك الاجتماعي.",
+      "en": "It keeps cultural and religious diversity alive in new cities and supports social cohesion."
+    }
+  },
+  "maspero-triangle": {
+    "scale": {
+      "ar": "936 وحدة سكن بديل تعني 936 أسرة تقريبا أصبح لها بيت جديد.",
+      "en": "936 alternative units means about 936 households have a new home."
+    },
+    "sustain": {
+      "ar": "تعمير أرض داخل القاهرة يقلل الحاجة إلى التمدد في الأراضي الزراعية.",
+      "en": "Building on land inside Cairo reduces the need to spread onto farmland."
+    }
+  },
+  "mahalla-textile": {
+    "scale": {
+      "ar": "2.5 مليون متر مربع تعادل نحو 350 ملعب كرة قدم بافتراض 7,000 متر مربع للملعب.",
+      "en": "2.5 million square metres is about 350 football pitches, if one pitch is about 7,000 square metres."
+    },
+    "sustain": {
+      "ar": "تصنيع القطن المصري محليا يخلق وظائف ويقلل الاعتماد على الاستيراد.",
+      "en": "Turning Egyptian cotton into yarn at home creates jobs and reduces imports."
+    }
+  },
+  "sme-industrial-complexes": {
+    "scale": {
+      "ar": "4,812 وحدة موزعة على 16 مجمعا تعني نحو 300 وحدة في المجمع الواحد في المتوسط.",
+      "en": "4,812 units spread over 16 complexes is about 300 units per complex on average."
+    },
+    "sustain": {
+      "ar": "تنظيم الورش الصغيرة في مجمعات يخلق وظائف رسمية ويحسن إدارة النفايات والبيئة.",
+      "en": "Moving small workshops into complexes creates formal jobs and makes waste and environmental control easier."
+    }
+  },
+  "east-port-said": {
+    "scale": {
+      "ar": "المركز الثالث عالميا يعني أن ميناء شرق بورسعيد يسبقه ميناءان فقط في هذا المؤشر.",
+      "en": "Third place worldwide means only two ports rank ahead of East Port Said in this index."
+    },
+    "sustain": {
+      "ar": "موانئ فعالة تقلل وقت انتظار السفن واستهلاك الوقود وتدعم صناعة تصديرية.",
+      "en": "Efficient ports cut ship waiting times and fuel use and support export industry."
+    }
+  },
+  "julius-nyerere-dam": {
+    "scale": {
+      "ar": "تسع توربينات بقدرة 235 ميجاوات لكل منها تعطي 2,115 ميجاوات، أي أن كل توربين وحده يعادل نحو أحد عشر بالمئة من قدرة المحطة.",
+      "en": "Nine turbines of 235 MW each give 2,115 MW, so each single turbine is about one ninth (11 percent) of the plant."
+    },
+    "sustain": {
+      "ar": "الكهرباء المائية مصدر متجدد لا يحرق وقودا، وتبني الخبرة المصرية في هذه المشروعات فرص عمل وتصديرا للخدمات الهندسية.",
+      "en": "Hydropower is a renewable source that burns no fuel, and this work builds jobs and engineering exports for Egypt."
+    }
+  },
+  "assiut-hydrocracking": {
+    "scale": {
+      "ar": "الديزل المتوقع (2.8 مليون طن) أكبر من المازوت المحول (2.5 مليون طن) لأن المجمع يعالج أيضا 1.2 مليون طن من المقطرات الوسطى، فالرقمان ليسا نسبة تحويل مباشرة.",
+      "en": "The 2.8 million tons of diesel is more than the 2.5 million tons of mazut because the complex also processes 1.2 million tons of middle distillates, so the two figures are not a simple conversion rate."
+    },
+    "sustain": {
+      "ar": "ديزل بمعيار يورو 5 أنظف في الاحتراق، ويقلل الاعتماد على الاستيراد.",
+      "en": "Euro V diesel burns cleaner, and making it at home reduces import dependence."
+    }
+  },
+  "east-oweinat": {
+    "scale": {
+      "ar": "190 ألف فدان تعادل نحو 800 كيلومتر مربع (الفدان نحو 4,200 متر مربع)، أي نحو 2.4 ضعف مساحة المرحلة الأولى البالغة 80 ألف فدان.",
+      "en": "190,000 feddans is about 800 square kilometres (one feddan is about 4,200 square metres), or about 2.4 times the 80,000 feddans of stage one."
+    },
+    "sustain": {
+      "ar": "يعزز الأمن الغذائي بزراعة القمح محليا، ويستخدم مياه جوفية فيحتاج إدارة حذرة للمياه.",
+      "en": "It supports food security by growing wheat at home, and because it uses groundwater it needs careful water management."
+    }
+  },
+  "abydos-solar": {
+    "scale": {
+      "ar": "500 ميجاوات لخدمة 256 ألف أسرة تعني نحو 2 كيلوواط من قدرة المحطة لكل أسرة.",
+      "en": "500 MW shared across 256,000 households is about 2 kilowatts of plant capacity per household."
+    },
+    "sustain": {
+      "ar": "تحل الطاقة الشمسية محل حرق الوقود وتخفض انبعاثات ثاني أكسيد الكربون.",
+      "en": "Solar power replaces burning fuel and cuts carbon dioxide emissions."
+    }
+  },
+  "canal-sugar": {
+    "scale": {
+      "ar": "إذا كانت 900 ألف طن تغطي 20% من الاستهلاك، فالاستهلاك المحلي يقارب 4.5 مليون طن سنويا (900 ألف ÷ 0.2).",
+      "en": "If 900,000 tons covers 20% of consumption, then national consumption is roughly 4.5 million tons a year (900,000 divided by 0.2)."
+    },
+    "sustain": {
+      "ar": "يوفر عملة أجنبية ويخلق وظائف في صعيد مصر، ويقول المصنع إنه يعيد استخدام المياه وثاني أكسيد الكربون.",
+      "en": "It saves foreign currency and creates jobs in Upper Egypt, and the company says it treats wastewater and reuses carbon dioxide."
+    }
+  },
+  "natural-gas-homes": {
+    "scale": {
+      "ar": "7 ملايين وحدة في 8 سنوات تعني نحو 875 ألف وحدة سنويا، أي نحو 2,400 وحدة كل يوم.",
+      "en": "Seven million homes in eight years is about 875,000 a year, or roughly 2,400 homes every day."
+    },
+    "sustain": {
+      "ar": "الغاز الطبيعي أنظف احتراقًا من البنزين والسولار، وهو غاز منتج داخل مصر.",
+      "en": "Natural gas burns cleaner than petrol and diesel, and it is produced inside Egypt."
+    }
+  },
+  "national-veal-project": {
+    "scale": {
+      "ar": "رفع الإنتاج من 100 كيلو إلى 400 كيلو يعني أن الوحدة الواحدة تنتج لحما أكثر بأربعة أضعاف.",
+      "en": "Going from 100 kg to 400 kg means each production unit gives four times as much meat."
+    },
+    "sustain": {
+      "ar": "يعزز الأمن الغذائي ويوفر العملة الأجنبية ويخلق دخلا في الريف.",
+      "en": "It supports food security, saves foreign currency and creates income in villages."
+    }
+  },
+  "regional-power-links": {
+    "scale": {
+      "ar": "الخطوط الثلاثة مع الأردن وليبيا والسودان تبلغ 1,000 ميجاوات (550 + 150 + 300) أي بقدر المرحلة الأولى من كابل اليونان.",
+      "en": "The three links to Jordan, Libya and Sudan add up to 1,000 MW (550 + 150 + 300), the same as the first phase of the Greece cable."
+    },
+    "sustain": {
+      "ar": "تبادل الكهرباء يسمح باستخدام أفضل للطاقة المتجددة ويقلل الحاجة لمحطات احتياطية.",
+      "en": "Sharing power allows better use of renewable energy and fewer back-up plants."
+    }
+  },
+  "sinai-agriculture": {
+    "scale": {
+      "ar": "239 ألف من 1.1 مليون فدان تعني أن نحو خمس المساحة (نحو 22%) زرع حتى مارس 2022.",
+      "en": "239,000 out of 1.1 million feddans means about one fifth (roughly 22%) was cultivated by March 2022."
+    },
+    "sustain": {
+      "ar": "يزيد الغذاء المنتج محليا ويوفر فرص عمل ويعتمد على الري الحديث لتوفير المياه.",
+      "en": "It adds home-grown food and jobs, and modern irrigation helps save water."
+    }
+  },
+  "el-mahsama-plant": {
+    "scale": {
+      "ar": "مليون متر مكعب يوميا لكل 60 ألف فدان يعني نحو 17 مترا مكعبا يوميا لكل فدان (1,000,000 ÷ 60,000).",
+      "en": "One million cubic metres a day for 60,000 feddans is about 17 cubic metres a day per feddan (1,000,000 divided by 60,000)."
+    },
+    "sustain": {
+      "ar": "إعادة استخدام المياه تحمي الموارد المائية المحدودة في مصر.",
+      "en": "Reusing water protects Egypt's limited water resources."
+    }
+  },
+  "takaful-karama": {
+    "scale": {
+      "ar": "54 مليار جنيه على 4.7 مليون أسرة يعني نحو 11,500 جنيه لكل أسرة في السنة في المتوسط.",
+      "en": "EGP 54 billion shared among 4.7 million families is about EGP 11,500 per family a year on average."
+    },
+    "sustain": {
+      "ar": "حماية الأسر من الفقر تساعد الأطفال على البقاء في التعليم وتدعم اقتصاداً أكثر استقراراً.",
+      "en": "Protecting families from poverty helps children stay in education and supports a steadier economy."
+    }
+  },
+  "knowledge-bank": {
+    "scale": {
+      "ar": "أُطلق البنك بعد يومين فقط من توقيع الاتفاقات مع الناشرين.",
+      "en": "The bank launched just two days after the agreements with publishers were signed."
+    },
+    "sustain": {
+      "ar": "المعرفة الرقمية تقلل الحاجة إلى الطباعة والتنقل، وتبني مهارات تحتاجها الوظائف المستقبلية.",
+      "en": "Digital knowledge reduces printing and travel, and builds skills that future jobs need."
+    }
+  },
+  "hepatitis-c": {
+    "scale": {
+      "ar": "انخفضت تكلفة العلاج من 900 إلى 40 دولاراً، أي أن العلاج صار أرخص بأكثر من 20 مرة.",
+      "en": "Treatment now costs $40 instead of $900, which is more than 20 times cheaper."
+    },
+    "sustain": {
+      "ar": "الأفراد الأصحاء أقدر على التعلم والعمل، وتقل أعباء المرض على الاقتصاد والأسر.",
+      "en": "Healthy people can learn and work more, which lowers the burden of illness on families and the economy."
+    }
+  },
+  "womens-health-initiative": {
+    "scale": {
+      "ar": "من يوليو 2019 إلى فبراير 2026 نحو 79 شهراً، أي في المتوسط قرابة 850 ألف زيارة كل شهر.",
+      "en": "From July 2019 to February 2026 is about 79 months, so on average close to 850,000 visits every month."
+    },
+    "sustain": {
+      "ar": "صحة النساء تدعم استقرار الأسرة وقدرتها على العمل والتعلم.",
+      "en": "Women's health supports stable families and their ability to work and learn."
+    }
+  },
+  "bedaya": {
+    "scale": {
+      "ar": "8.7 مليون مستفيد في أربعة أيام يعني نحو 2.2 مليون شخص في اليوم.",
+      "en": "8.7 million people in four days is about 2.2 million people a day."
+    },
+    "sustain": {
+      "ar": "الاستثمار في صحة الإنسان ومهاراته يبني قوة عاملة قادرة على دعم اقتصاد مستدام.",
+      "en": "Investing in people's health and skills builds a workforce that can support a sustainable economy."
+    }
+  },
+  "digital-egypt": {
+    "scale": {
+      "ar": "هدف 450 خدمة بحلول 2030 يقارب ضعف الخدمات الحالية وعددها 242.",
+      "en": "The 2030 goal of 450 services is almost double today's 242."
+    },
+    "sustain": {
+      "ar": "الخدمات الرقمية تقلل التنقل والورق، وتخفض الانبعاثات والتكلفة.",
+      "en": "Digital services cut travel and paper, which lowers emissions and cost."
+    }
+  },
+  "nexsat-1": {
+    "scale": {
+      "ar": "وزن القمر 67 كيلوجراماً، أي ما يقارب وزن شخص بالغ.",
+      "en": "At 67 kg the satellite weighs about as much as one adult."
+    },
+    "sustain": {
+      "ar": "صور الأقمار الصناعية تساعد في متابعة المياه والزراعة والبيئة وتخطيط المدن.",
+      "en": "Satellite images help track water, farming and the environment, and plan cities."
+    }
+  },
+  "olympic-city": {
+    "scale": {
+      "ar": "الاستاد والصالتان معاً يتسعون لـ 113,000 متفرج (90,000 + 15,000 + 8,000).",
+      "en": "The stadium and both halls together can hold 113,000 spectators (90,000 + 15,000 + 8,000)."
+    },
+    "sustain": {
+      "ar": "الرياضة تدعم صحة الشباب، وتفتح فرصاً في السياحة الرياضية والخدمات.",
+      "en": "Sport supports young people's health and opens jobs in sports tourism and services."
+    }
+  },
+  "sharm-museum": {
+    "scale": {
+      "ar": "مساحة 191,000 م² تعادل نحو 27 ملعب كرة قدم (بحساب نحو 7,000 م² للملعب تقريباً).",
+      "en": "191,000 m² is roughly 27 football pitches (taking a pitch as about 7,000 m²)."
+    },
+    "sustain": {
+      "ar": "المتاحف تنوّع السياحة وتوفر وظائف دائمة في المدينة على مدار العام.",
+      "en": "Museums diversify tourism and create year-round jobs in the city."
+    }
+  },
+  "tahrir-square": {
+    "scale": {
+      "ar": "ارتفاع 19 متراً يعادل نحو مبنى من ست طوابق (بحساب 3 أمتار للطابق تقريباً).",
+      "en": "19 metres is about the height of a six storey building (at roughly 3 metres a floor)."
+    },
+    "sustain": {
+      "ar": "حماية الآثار وعرضها في أماكن عامة يحافظ على التراث ويدعم السياحة الثقافية.",
+      "en": "Protecting and showing antiquities in public places preserves heritage and supports cultural tourism."
+    }
+  },
+  "holy-family-trail": {
+    "scale": {
+      "ar": "قطع 3,500 كم بسرعة 70 كم في الساعة يستغرق نحو 50 ساعة.",
+      "en": "Driving 3,500 km at 70 km per hour would take about 50 hours."
+    },
+    "sustain": {
+      "ar": "السياحة الثقافية والدينية توزع الدخل على محافظات كثيرة وتخلق وظائف محلية.",
+      "en": "Cultural and religious tourism spreads income across many governorates and creates local jobs."
+    }
+  },
+  "king-salman-university": {
+    "scale": {
+      "ar": "الفروع الثلاثة معًا 720 فدانًا (355 + 330 + 35)، أي نحو 3 كيلومترات مربعة، باعتبار الفدان نحو 4,200 متر مربع.",
+      "en": "The three branches together cover 720 feddans (355 + 330 + 35), about 3 square kilometres, taking a feddan as roughly 4,200 square metres."
+    },
+    "sustain": {
+      "ar": "جامعة في سيناء تجذب السكان والاستثمار إلى أرض ظلت قليلة السكان، وتخرّج كوادر في الطاقة المتجددة والسياحة والزراعة الصحراوية.",
+      "en": "A university in Sinai draws people and investment to a thinly populated land, and trains graduates in renewable energy, tourism and desert agriculture."
+    }
+  },
+  "acwa-wind": {
+    "scale": {
+      "ar": "2 جيجاوات تساوي 2,000 ميجاوات، أي نحو مرة وثلث القدرة العاملة في مجمع بنبان الشمسي البالغة 1,465 ميجاوات.",
+      "en": "2 GW is 2,000 MW, about one and a third times the 1,465 MW operating at the Benban solar park."
+    },
+    "sustain": {
+      "ar": "الرياح مورد محلي لا ينضب، والاستثمار المشترك فيه يقرّب مصر من أهدافها في الطاقة المتجددة ويربط اقتصاد البلدين.",
+      "en": "Wind is a local resource that never runs out, and joint investment in it brings Egypt closer to its renewable energy goals and ties the two economies together."
+    }
+  },
+  "azhar-saudi": {
+    "scale": {
+      "ar": "170 فدانًا تساوي نحو 714 ألف متر مربع، أي ما يقارب 100 ملعب كرة قدم، باعتبار الفدان نحو 4,200 متر مربع والملعب نحو 7,000.",
+      "en": "170 feddans is about 714,000 square metres, close to 100 football pitches, taking a feddan as roughly 4,200 square metres and a pitch as roughly 7,000."
+    },
+    "sustain": {
+      "ar": "صون الأزهر يحفظ تراثًا إسلاميًا حيًّا، ورعاية طلابه الوافدين تبقي مصر مقصدًا للعلم وجسرًا بين الشعوب.",
+      "en": "Preserving Al-Azhar protects a living Islamic heritage, and caring for its foreign students keeps Egypt a destination for learning and a bridge between peoples."
+    }
+  },
+  "egypt-saudi-partnership": {
+    "scale": {
+      "ar": "30 مليار دولار على 2,900 مشروع تعني في المتوسط نحو 10 ملايين دولار للمشروع الواحد.",
+      "en": "$30 billion across 2,900 projects is about $10 million per project on average."
+    },
+    "sustain": {
+      "ar": "اقتصادان متكاملان على ضفتي البحر الأحمر: اتساع الاستثمار والتجارة بينهما يجعل كليهما أقدر على مواجهة الأزمات.",
+      "en": "Two complementary economies on either shore of the Red Sea: wider investment and trade between them make both better able to weather crises."
     }
   },
   "water-treatment": {

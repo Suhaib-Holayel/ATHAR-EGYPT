@@ -3,7 +3,8 @@ export default {
   content: { relative: true, files: ['./index.html', './src/**/*.{js,jsx}'] },
   theme: {
     extend: {
-      // Every brand value lives in CSS variables (src/index.css); Tailwind only points at them.
+      // Every value lives in CSS variables (src/index.css); Tailwind only points at them.
+      // The names are historical: "nile" is the ink, "alabaster" the page, "vault" the black sections.
       colors: {
         alabaster: 'rgb(var(--c-alabaster) / <alpha-value>)',
         nile: {
@@ -17,6 +18,11 @@ export default {
           dark: 'rgb(var(--c-gold-dark) / <alpha-value>)',
           soft: 'rgb(var(--c-gold-soft) / <alpha-value>)',
         },
+        accent: {
+          DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
+          hover: 'rgb(var(--c-accent-hover) / <alpha-value>)',
+        },
+        link: 'rgb(var(--c-link) / <alpha-value>)',
         verified: 'rgb(var(--c-verified) / <alpha-value>)',
         hairline: 'rgb(var(--c-hairline) / <alpha-value>)',
       },
@@ -24,22 +30,31 @@ export default {
         sans: ['var(--font-sans)'],
         display: ['var(--font-display)'],
       },
+      // Apple's weights: semibold for emphasis, bold only for the largest type.
+      fontWeight: { bold: '600', extrabold: '700' },
       transitionTimingFunction: {
         out: 'var(--ease-out)',
       },
-      borderRadius: { sm: '1px', DEFAULT: '2px', md: '2px', lg: '2px', xl: '3px', '2xl': '3px', '3xl': '4px' },
+      // Generous, continuous-feeling corners: 10 for fields, 18 to 28 for tiles, full for buttons.
+      borderRadius: { sm: '10px', DEFAULT: '12px', md: '12px', lg: '14px', xl: '18px', '2xl': '22px', '3xl': '28px' },
       boxShadow: {
-        card: '0 1px 0 rgb(11 31 58 / 0.03)',
-        lift: '0 18px 40px -24px rgb(11 31 58 / 0.35)',
+        card: 'none',
+        lift: '0 24px 48px -24px rgb(0 0 0 / 0.28)',
       },
       keyframes: {
         fadeUp: {
           '0%': { opacity: '0', transform: 'translateY(12px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+        rise: { '0%': { opacity: '0', transform: 'translateY(8px) scale(0.98)' }, '100%': { opacity: '1', transform: 'translateY(0) scale(1)' } },
+        pageIn: { '0%': { opacity: '0', transform: 'translateY(14px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease-out both',
+        'fade-in': 'fadeIn 0.2s ease-out both',
+        rise: 'rise 0.26s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'page-in': 'pageIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
   },

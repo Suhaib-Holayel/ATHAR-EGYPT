@@ -1,0 +1,263 @@
+/* Motion, loading states, touch sizing, contrast and print. Brand tokens stay in index.css. */
+
+/* ---- Keyboard: jump past the navigation ---- */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: rgb(var(--c-nile));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: top var(--dur-ui) var(--ease-out);
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---- Touch: Apple's guidance is a 44 pt target on phones, 28 pt at the very least ---- */
+.chip {
+  min-height: 2rem;
+}
+@media (pointer: coarse) {
+  .chip {
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+  }
+  .icon-btn {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+/* ---- Map pins are focusable, so they need a visible focus mark ---- */
+.map-pin:focus-visible .pin-dot {
+  stroke: rgb(var(--c-nile));
+  stroke-width: 3;
+}
+
+/* ---- Images: a moving sheen until the photo arrives ---- */
+.shimmer {
+  background-image: linear-gradient(100deg, rgb(var(--c-nile)) 30%, rgb(var(--c-nile-700)) 50%, rgb(var(--c-nile)) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+/* Drawn scenes trace their own lines the first time they are seen. No fill mode, so the art
+   rests fully drawn whether or not the animation ran. */
+.art-draw path,
+.art-draw line {
+  animation: artDraw 1.5s var(--ease-out);
+}
+@keyframes artDraw {
+  from {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---- Section headings rise into place once ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Hero: the one orchestrated moment. Egypt draws itself, the Nile runs north, the sites light up. ---- */
+.hero-in {
+  animation: heroIn 0.7s var(--ease-out) both;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.hero-map .hm-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hmDraw 1.6s var(--ease-out) 0.2s forwards;
+}
+.hero-map .hm-nile {
+  animation-duration: 1.3s;
+  animation-delay: 0.9s;
+}
+.hero-map .hm-delta {
+  animation-duration: 0.7s;
+  animation-delay: 1.9s;
+}
+@keyframes hmDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hero-map .hm-pin {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hmPin 0.5s var(--ease-out) forwards;
+}
+@keyframes hmPin {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* The hero pins breathe three times and then rest: no endless motion at the edge of the eye. */
+.hero-map .pin-pulse {
+  animation-iteration-count: 3;
+}
+.hero-map .hm-fade {
+  animation: flow 1.6s linear infinite, hmFade 0.6s ease-out both;
+}
+@keyframes hmFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.live-dot {
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.like-pop {
+  animation: likePop 0.35s var(--ease-out);
+}
+@keyframes likePop {
+  40% {
+    transform: scale(1.45);
+  }
+}
+.tour-fill {
+  transform: scaleX(0);
+  animation: tourFill linear forwards;
+}
+@keyframes tourFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---- Stillness: the visitor's system setting, or "Calm motion" in the site settings ---- */
+html[data-calm='1'] {
+  scroll-behavior: auto;
+}
+html[data-calm='1'] *,
+html[data-calm='1'] *::before,
+html[data-calm='1'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+html[data-calm='1'] .reveal {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Increased contrast: muted text goes to full ink and hairlines darken ---- */
+@media (prefers-contrast: more) {
+  [class*='text-nile/'] {
+    color: rgb(var(--c-nile)) !important;
+  }
+  [class*='text-white/'] {
+    color: #fff !important;
+  }
+  [class*='border-hairline'],
+  .hairline-card {
+    border-color: rgb(var(--c-nile) / 0.55) !important;
+  }
+}
+
+/* ---- Print: a tool page, or a single plaque as a one-page sheet ---- */
+@media print {
+  html {
+    font-size: 92% !important;
+  }
+  body {
+    overflow: visible !important;
+    background: #fff;
+  }
+  .page-root {
+    position: static !important;
+    overflow: visible !important;
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html:not([data-print='plaque']) .plaque-root {
+    display: none !important;
+  }
+  html[data-print='plaque'] #root > *:not(.plaque-root) {
+    display: none !important;
+  }
+  html[data-print='plaque'] .plaque-root,
+  html[data-print='plaque'] .plaque-root > aside {
+    position: static !important;
+    max-width: none;
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+    transform: none !important;
+    visibility: visible !important;
+    background: #fff;
+  }
+  html[data-print='plaque'] .plaque-body {
+    overflow: visible !important;
+  }
+}
+
+/* ---- Apple-style shapes: every chip and icon button is a pill; icons on a blue button are white ---- */
+.chip,
+.icon-btn {
+  border-radius: 980px;
+}
+.bg-accent .text-gold,
+.bg-accent svg {
+  color: #fff;
+}

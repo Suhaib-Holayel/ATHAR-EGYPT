@@ -1,24 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { Code2, Award, ShieldCheck, X } from 'lucide-react';
 import Emblem from './Emblem.jsx';
+import { useEscape, useLockScroll } from '../hooks.js';
 import { useLang } from '../i18n.js';
 
 export default function AboutModal({ open, onClose }) {
   const { tx } = useLang();
   const closeRef = useRef(null);
 
+  useEscape(open, onClose);
+  useLockScroll(open);
   useEffect(() => {
-    if (!open) return undefined;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [open, onClose]);
+    if (open) closeRef.current?.focus();
+  }, [open]);
 
   if (!open) return null;
 
@@ -66,15 +60,15 @@ export default function AboutModal({ open, onClose }) {
             <Emblem className="h-11 w-11" />
             <div>
               <h2 id="about-title" className="font-display text-2xl leading-none text-nile">
-                {tx('عن أثر والمنهجية', 'About Athar & Methodology')}
+                {tx('عن أثر والمنهجية', 'About Athar and its methodology')}
               </h2>
-              <p className="mt-1 text-xs text-nile/50">أَثَر | ATHAR | {tx('أثر مصر', "Egypt's Impact Chronicle")}</p>
+              <p className="mt-1 text-xs text-nile/65">أَثَر | ATHAR | {tx('أثر مصر', "Egypt's Impact Chronicle")}</p>
             </div>
           </div>
           <button
             ref={closeRef}
             onClick={onClose}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-white hover:border-gold"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-white hover:border-nile/45"
             aria-label={tx('إغلاق', 'Close')}
           >
             <X className="h-5 w-5" />
@@ -90,7 +84,7 @@ export default function AboutModal({ open, onClose }) {
               <p className="mt-2 text-sm leading-loose text-nile/75">{body}</p>
             </section>
           ))}
-          <p className="px-1 text-xs leading-relaxed text-nile/45">
+          <p className="px-1 text-xs leading-relaxed text-nile/65">
             {tx(
               'تنويه: «أثر» مشروع طلابي مستقل مقدَّم للمسابقة، وليس موقعًا رسميًا لأي جهة حكومية.',
               'Note: Athar is an independent student project submitted to the competition; it is not an official website of any government body.'

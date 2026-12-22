@@ -56,7 +56,7 @@ function HallIntro({ hall, index, innerRef }) {
       </p>
       <h2 className="mt-2 font-display text-5xl leading-tight text-white sm:text-6xl">{t(p)}</h2>
       <p className="mt-4 max-w-md text-lg leading-relaxed text-white/60">{t(HALL_TEXT[hall.key])}</p>
-      <p className="mt-6 text-sm text-white/40">
+      <p className="mt-6 text-sm text-white/55">
         {tx(`${hall.items.length} قطع معروضة`, `${hall.items.length} exhibits`)}
       </p>
     </section>
@@ -75,12 +75,12 @@ function Exhibit({ item, number, onOpen }) {
         style={{ background: 'radial-gradient(ellipse 50% 60% at 50% 0%, rgb(var(--c-gold) / 0.16), transparent 70%)' }}
         aria-hidden="true"
       />
-      <p className="relative mb-3 text-xs font-semibold tabular-nums text-white/40">
+      <p className="relative mb-3 text-xs font-semibold tabular-nums text-white/55">
         {tx('القطعة', 'Exhibit')} {pad(number)} / {pad(TOTAL)}
       </p>
       <button
         onClick={() => (item.image ? view(item) : onOpen(item))}
-        className="group relative block overflow-hidden rounded-sm ring-1 ring-gold/40 transition-shadow duration-200 ease-out hover:ring-gold focus-visible:ring-2 focus-visible:ring-gold"
+        className="group relative block overflow-hidden rounded-3xl ring-1 ring-white/15 transition-shadow duration-200 ease-out hover:ring-white/40 focus-visible:ring-2 focus-visible:ring-white"
         style={{ boxShadow: '0 30px 60px -20px rgb(0 0 0 / 0.8)' }}
         aria-label={
           item.image
@@ -89,9 +89,9 @@ function Exhibit({ item, number, onOpen }) {
         }
         tabIndex={-1}
       >
-        <Media item={item} className="block aspect-[4/3] max-h-[32vh] w-full [@media(max-height:700px)]:max-h-[22vh]" />
+        <Media item={item} plate sizes="(min-width: 640px) 460px, 80vw" className="block aspect-[4/3] max-h-[32vh] w-full [@media(max-height:700px)]:max-h-[22vh]" />
         {item.image && (
-          <span className="absolute bottom-2 end-2 inline-flex items-center gap-1.5 rounded-sm bg-vault/75 px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors duration-200 group-hover:bg-gold group-hover:text-vault">
+          <span className="absolute bottom-2 end-2 inline-flex items-center gap-1.5 rounded-full bg-black/60 backdrop-blur px-2.5 py-1.5 text-[0.6875rem] font-bold text-white transition-colors duration-200 group-hover:bg-gold group-hover:text-vault">
             <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
             {tx('كبّر الصورة', 'Enlarge photo')}
           </span>
@@ -99,17 +99,17 @@ function Exhibit({ item, number, onOpen }) {
       </button>
 
       {/* the plaque */}
-      <div className="relative mt-5 rounded-sm border-t-2 border-gold bg-alabaster p-5 text-nile">
+      <div className="relative mt-5 rounded-3xl bg-white p-6 text-nile">
         <div className="flex items-baseline gap-3">
           <span className="font-display text-4xl leading-none text-gold-dark">{t(lead.value)}</span>
-          <span className="text-xs font-semibold leading-snug text-nile/60">{t(lead.label)}</span>
+          <span className="text-xs font-semibold leading-snug text-nile/65">{t(lead.label)}</span>
         </div>
         <h3 className="mt-3 text-lg font-extrabold leading-snug">{t(item.title)}</h3>
         {MESSAGES[item.id] && (
           <p className="mt-2 text-sm leading-relaxed text-nile/75 [@media(max-height:700px)]:line-clamp-2">{t(MESSAGES[item.id].scale)}</p>
         )}
-        <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-nile/55">
-          <MapPin className="h-3.5 w-3.5 text-gold-dark" aria-hidden="true" />
+        <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-nile/65">
+          <MapPin className="h-3.5 w-3.5 text-nile/65" aria-hidden="true" />
           {t(item.location)}
         </p>
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-hairline pt-3">
@@ -119,7 +119,7 @@ function Exhibit({ item, number, onOpen }) {
           </span>
           <button
             onClick={() => onOpen(item)}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-nile px-3.5 py-2 text-xs font-bold text-white transition-colors duration-200 hover:bg-nile-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-accent-hover"
             aria-haspopup="dialog"
           >
             <BookOpen className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -131,7 +131,7 @@ function Exhibit({ item, number, onOpen }) {
   );
 }
 
-const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
+const Corridor = forwardRef(function Corridor({ onOpen, onHall }, ref) {
   const { t, tx, isAr } = useLang();
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
@@ -201,6 +201,11 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
   useLayoutEffect(() => {
     measure();
   }, [measure]);
+
+  // Tell the navbar which hall the visitor is standing in.
+  useEffect(() => {
+    onHall?.(HALLS[active]?.key ?? null);
+  }, [active, onHall]);
 
   useEffect(() => {
     let raf = 0;
@@ -307,8 +312,8 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
             {HALLS.map((h, i) => (
               <span
                 key={h.key}
-                className={`truncate text-[11px] font-bold transition-colors duration-200 sm:text-xs ${
-                  i === active ? 'text-gold' : 'text-white/35'
+                className={`truncate text-[0.6875rem] font-bold transition-colors duration-200 sm:text-xs ${
+                  i === active ? 'text-gold' : 'text-white/55'
                 }`}
               >
                 {PILLARS[h.key].chapter} · {t(PILLARS[h.key])}
@@ -322,13 +327,13 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
 
         {/* walk controls */}
         <div className="absolute inset-x-0 bottom-[2.2vh] z-10 flex items-center justify-center gap-3 px-4">
-          <button onClick={() => step(-1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-gold hover:text-gold" aria-label={tx('السابق', 'Previous')}>
+          <button onClick={() => step(-1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-nile/45 hover:text-gold" aria-label={tx('السابق', 'Previous')}>
             {isAr ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
           </button>
           <span className="min-w-[5.5rem] text-center text-xs font-semibold tabular-nums text-white/60" aria-live="polite">
             {pos ? `${pad(pos)} / ${pad(TOTAL)}` : tx('المدخل', 'Entrance')}
           </span>
-          <button onClick={() => step(1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-gold hover:text-gold" aria-label={tx('التالي', 'Next')}>
+          <button onClick={() => step(1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-nile/45 hover:text-gold" aria-label={tx('التالي', 'Next')}>
             {isAr ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
           </button>
           <a href="#explore" className="ms-3 text-xs font-semibold text-white/50 underline-offset-4 hover:text-gold hover:underline">
@@ -353,7 +358,7 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
                 `Three halls and ${TOTAL} exhibits chosen from the ${ALL} projects in the index, each with an official source you can open. Scroll down to walk the gallery.`
               )}
             </p>
-            <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white/45">
+            <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white/55">
               <ArrowDown className="h-4 w-4 text-gold" aria-hidden="true" />
               {tx('مرّر للتجوّل، أو استخدم الأسهم', 'Scroll to walk, or use the arrows')}
             </span>
@@ -388,21 +393,21 @@ const Corridor = forwardRef(function Corridor({ onOpen }, ref) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#thinktank"
-                className="inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-3 text-sm font-bold text-vault transition-colors duration-200 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-bold text-vault transition-colors duration-200 hover:bg-white"
               >
                 <Lightbulb className="h-4 w-4" aria-hidden="true" />
                 {tx('ضع فكرتك', 'Add your idea')}
               </a>
               <a
                 href="#wall"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-gold"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-nile/45"
               >
                 <PenLine className="h-4 w-4" aria-hidden="true" />
                 {tx('اكتب حلمك', 'Write your dream')}
               </a>
               <a
                 href="#explore"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-gold"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-bold text-white transition-colors duration-200 hover:border-nile/45"
               >
                 {tx('فهرس المعرض', 'Gallery index')}
               </a>

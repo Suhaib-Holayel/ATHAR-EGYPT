@@ -1,0 +1,20 @@
+{
+  "name": "أَثَر | ATHAR: أثر مصر",
+  "short_name": "أثر ATHAR",
+  "description": "سجل رقمي موثق لإنجازات مصر الحديثة. A verified chronicle of Egypt's modern milestones.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "اختبر معلوماتك · Quiz", "url": "/#/quiz" },
+    { "name": "جواز المعرض · Passport", "url": "/#/passport" },
+    { "name": "مصر بالأرقام · Numbers", "url": "/#/numbers" }
+  ]
+}

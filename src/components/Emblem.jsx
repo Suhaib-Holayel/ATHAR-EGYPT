@@ -2,7 +2,7 @@
 export default function Emblem({ className = 'h-10 w-10' }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#0B1F3A" />
+      <rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#1D1D1F" />
       <path d="M24 10 L38 36 H10 Z" fill="none" stroke="#C59B27" strokeWidth="2.4" strokeLinejoin="round" />
       <path d="M17 23.5 H31" stroke="#C59B27" strokeWidth="1.4" opacity=".7" />
       <path d="M13.6 29.8 H34.4" stroke="#C59B27" strokeWidth="1.4" opacity=".7" />

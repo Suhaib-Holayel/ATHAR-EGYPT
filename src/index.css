@@ -2,53 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---- Brand tokens (from the brief), colours as RGB triplets so Tailwind can apply opacity ---- */
+/* ---- Design tokens. Colours are RGB triplets so Tailwind can apply opacity. ----
+   The look follows Apple's: neutral greys, one interactive blue, black feature sections.
+   Gold is kept for the Athar emblem and for figures, the one place the brand speaks. */
 :root {
-  --c-alabaster: 250 249 246; /* #FAF9F6 canvas */
-  --c-nile: 11 31 58; /* #0B1F3A brand ink */
-  --c-nile-800: 19 43 77;
-  --c-nile-700: 28 58 99;
-  --c-vault: 5 14 28; /* gallery darkness */
-  --c-gold: 197 155 39; /* #C59B27 pharaonic gold */
-  --c-gold-dark: 138 106 20; /* gold for text on light (AA) */
-  --c-gold-soft: 246 239 217;
-  --c-verified: 5 150 105; /* #059669 */
-  --c-hairline: 229 231 235; /* #E5E7EB */
-  --font-sans: 'Cairo', system-ui, sans-serif;
-  --font-display: 'Amiri', 'Cairo', serif;
+  --c-alabaster: 245 245 247; /* #F5F5F7 page */
+  --c-nile: 29 29 31; /* #1D1D1F ink */
+  --c-nile-800: 44 44 46;
+  --c-nile-700: 66 66 69;
+  --c-vault: 0 0 0; /* black feature sections */
+  --c-gold: 197 155 39; /* #C59B27 */
+  --c-gold-dark: 138 106 20; /* #8A6A14: gold as text on light, 4.6:1 */
+  --c-gold-soft: 247 241 225;
+  --c-accent: 0 113 227; /* #0071E3 buttons, 4.7:1 under white text */
+  --c-accent-hover: 0 119 237;
+  --c-link: 0 102 204; /* #0066CC links, 5.1:1 on the page */
+  --c-verified: 4 120 87; /* #047857 */
+  --c-hairline: 210 210 215; /* #D2D2D7 */
+  /* San Francisco on Apple devices; Inter and IBM Plex Sans Arabic elsewhere. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Arabic', 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Arabic', 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-ui: 200ms;
-  --nav-h: 72px;
+  --nav-h: 52px;
 }
 
 @layer base {
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 68px;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-alabaster text-nile font-sans antialiased;
+    font-feature-settings: 'kern', 'liga', 'calt';
   }
   ::selection {
-    background: #c59b27;
-    color: #fff;
+    background: rgb(var(--c-accent) / 0.22);
   }
   :focus-visible {
-    outline: 2px solid #c59b27;
+    outline: 3px solid rgb(var(--c-accent) / 0.6);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.18em] text-gold-dark;
+  /* Large type: semibold and tightly tracked in Latin; Arabic is never letter-spaced. */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.022em;
   }
-  html[dir='rtl'] .eyebrow {
+  html[dir='rtl'] .font-display {
+    font-weight: 700;
     letter-spacing: 0;
-    @apply text-sm;
+    line-height: 1.25;
   }
+  .eyebrow {
+    @apply text-base font-semibold text-gold-dark;
+  }
+  /* A tile: white on the grey page, no border, large corners. */
   .hairline-card {
-    @apply bg-white border border-hairline rounded-2xl shadow-card;
+    @apply bg-white rounded-3xl;
+  }
+  /* Gold used as Apple uses a product colour: a soft gradient across one line of large type. */
+  .gold-text {
+    background: linear-gradient(90deg, #8a6a14, #a8811c 50%, #8a6a14);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
@@ -80,13 +102,4 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .pin-pulse,
-  .flow-dash,
-  .animate-fade-up {
-    animation: none !important;
-  }
-}
+/* Reduced motion, calm mode, increased contrast and print live in extra.css. */

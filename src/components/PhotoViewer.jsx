@@ -1,20 +1,25 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, ExternalLink, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { isTop, useEscape, useLockScroll } from '../hooks.js';
 import { useLang } from '../i18n.js';
 
 const MIN = 1;
 const MAX = 4;
 const HOME = { z: 1, x: 0, y: 0 };
 
-// Full-screen photo viewer: zoom with the buttons, the wheel or a double tap, drag to pan.
-export default function PhotoViewer({ item, onClose, onPlaque }) {
-  const { t, tx } = useLang();
+// Full-screen photo viewer: zoom with the buttons, the wheel or a double tap, drag to pan,
+// and step to the next photograph in the gallery.
+export default function PhotoViewer({ item, onClose, onPlaque, onStep }) {
+  const { t, tx, isAr } = useLang();
   const [view, setView] = useState(HOME);
   const [dragging, setDragging] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const stage = useRef(null);
   const drag = useRef(null);
   const closeRef = useRef(null);
   const open = Boolean(item?.image);
+  const layer = useEscape(open, onClose);
+  useLockScroll(open);
 
   // Keep the photo from being dragged further than its zoomed edge.
   const clamp = useCallback((v) => {
@@ -31,32 +36,33 @@ export default function PhotoViewer({ item, onClose, onPlaque }) {
   const pan = useCallback((dx, dy) => setView((v) => clamp({ ...v, x: v.x + dx, y: v.y + dy })), [clamp]);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open) return;
     setView(HOME);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    // Capture phase, so Escape closes the viewer without also closing the panel beneath it.
+    setLoaded(false);
+  }, [open, item]);
+  useEffect(() => {
+    if (open) closeRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        e.stopImmediatePropagation();
-        onClose();
-      } else if (e.key === '+' || e.key === '=') zoomBy(1.3);
+      if (!isTop(layer)) return;
+      const side = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      if (e.key === '+' || e.key === '=') zoomBy(1.3);
       else if (e.key === '-') zoomBy(1 / 1.3);
       else if (e.key === '0') setView(HOME);
-      else if (e.key === 'ArrowLeft') pan(60, 0);
-      else if (e.key === 'ArrowRight') pan(-60, 0);
+      // At normal size the arrows turn the page; when zoomed in they move the photo.
+      else if (side && view.z === 1) onStep?.(isAr ? -side : side);
+      else if (side) pan(-side * 60, 0);
       else if (e.key === 'ArrowUp') pan(0, 60);
       else if (e.key === 'ArrowDown') pan(0, -60);
       else return;
       e.preventDefault();
     };
-    window.addEventListener('keydown', onKey, true);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey, true);
-    };
-  }, [open, item, onClose, zoomBy, pan]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, layer, view.z, isAr, onStep, zoomBy, pan]);
 
   if (!open) return null;
   const { image } = item;
@@ -78,11 +84,15 @@ export default function PhotoViewer({ item, onClose, onPlaque }) {
   };
 
   const tool =
-    'inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white transition-colors duration-200 hover:border-gold hover:text-gold disabled:opacity-30';
+    'inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors duration-200 hover:border-nile/45 hover:text-gold disabled:opacity-30';
+  const side =
+    'absolute top-1/2 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-vault/60 text-white transition-colors duration-200 hover:border-nile/45 hover:text-gold';
+  const Prev = isAr ? ChevronRight : ChevronLeft;
+  const Next = isAr ? ChevronLeft : ChevronRight;
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex flex-col bg-vault/95 text-white"
+      className="fixed inset-0 z-[70] flex flex-col bg-black/90 text-white backdrop-blur-2xl animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label={tx(`صورة: ${t(item.title)}`, `Photo: ${t(item.title)}`)}
@@ -106,28 +116,42 @@ export default function PhotoViewer({ item, onClose, onPlaque }) {
         </div>
       </div>
 
-      <div
-        ref={stage}
-        className={`relative min-h-0 flex-1 touch-none select-none overflow-hidden ${
-          view.z > 1 ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
-        }`}
-        onWheel={(e) => zoomBy(e.deltaY < 0 ? 1.2 : 1 / 1.2)}
-        onDoubleClick={() => setView((v) => (v.z > 1 ? HOME : { z: 2.5, x: 0, y: 0 }))}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-      >
-        <img
-          src={image.src}
-          alt={t(image.alt)}
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-contain"
-          style={{
-            transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.z})`,
-            transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
-          }}
-        />
+      <div className="relative min-h-0 flex-1">
+        {onStep && view.z === 1 && (
+          <>
+            <button className={`${side} start-3`} onClick={() => onStep(-1)} aria-label={tx('الصورة السابقة', 'Previous photo')}>
+              <Prev className="h-6 w-6" />
+            </button>
+            <button className={`${side} end-3`} onClick={() => onStep(1)} aria-label={tx('الصورة التالية', 'Next photo')}>
+              <Next className="h-6 w-6" />
+            </button>
+          </>
+        )}
+        <div
+          ref={stage}
+          className={`absolute inset-0 touch-none select-none overflow-hidden ${
+            view.z > 1 ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
+          } ${loaded ? '' : 'shimmer'}`}
+          onWheel={(e) => zoomBy(e.deltaY < 0 ? 1.2 : 1 / 1.2)}
+          onDoubleClick={() => setView((v) => (v.z > 1 ? HOME : { z: 2.5, x: 0, y: 0 }))}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+        >
+          <img
+            key={image.src}
+            src={image.src}
+            alt={t(image.alt)}
+            draggable={false}
+            onLoad={() => setLoaded(true)}
+            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+            style={{
+              transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.z})`,
+              transition: dragging ? 'none' : 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms',
+            }}
+          />
+        </div>
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 px-4 py-3 sm:px-6">
@@ -145,13 +169,13 @@ export default function PhotoViewer({ item, onClose, onPlaque }) {
           </a>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden text-xs text-white/45 sm:inline">
-            {tx('انقر مرتين أو استخدم العجلة للتكبير، واسحب للتحريك', 'Double-click or use the wheel to zoom, drag to move')}
+          <span className="hidden text-xs text-white/55 lg:inline">
+            {tx('انقر مرتين أو استخدم العجلة للتكبير، والأسهم للصورة التالية', 'Double-click or use the wheel to zoom, arrows for the next photo')}
           </span>
           {onPlaque && (
             <button
               onClick={() => onPlaque(item)}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-gold px-3.5 py-2 text-xs font-bold text-nile transition-colors duration-200 hover:bg-gold-soft"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3.5 py-2 text-xs font-bold text-nile transition-colors duration-200 hover:bg-gold-soft"
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               {tx('اقرأ اللوحة', 'Read the plaque')}
