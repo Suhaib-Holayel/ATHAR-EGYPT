@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Stamp } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Landmark, Stamp } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -43,5 +43,12 @@ export const TOOLS = [
     ar: 'سجل المصادر',
     en: 'Source register',
     sub: { ar: 'قائمة بكل مصدر رسمي يستند إليه المعرض، قابلة للنسخ والطباعة.', en: 'A list of every official source behind the gallery, ready to copy or print.' },
+  },
+  {
+    key: 'obelisk',
+    icon: Landmark,
+    ar: 'السطر الأخير',
+    en: 'The Last Register',
+    sub: { ar: 'انزل على مسلّة نُقشت عليها حكاية مصر، واكتب في قاعدتها سطرك الأخير.', en: 'Descend an obelisk carved with Egypt’s story, and carve your own line at its base.' },
   },
 ];
