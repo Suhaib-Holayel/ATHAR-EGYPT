@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Stamp } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Stamp, SunMoon } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -43,5 +43,12 @@ export const TOOLS = [
     ar: 'سجل المصادر',
     en: 'Source register',
     sub: { ar: 'قائمة بكل مصدر رسمي يستند إليه المعرض، قابلة للنسخ والطباعة.', en: 'A list of every official source behind the gallery, ready to copy or print.' },
+  },
+  {
+    key: 'day',
+    icon: SunMoon,
+    ar: 'يوم، مرّتين',
+    en: 'One Day, Twice',
+    sub: { ar: 'يوم عائلة مصرية مرّتين: كما كان وكما صار. اسحب الخط لترى ما تغيّر.', en: 'One Egyptian family’s day, told twice: as it was and as it is. Drag the line to see what changed.' },
   },
 ];
