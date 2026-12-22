@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, Droplet, GitCompareArrows, HelpCircle, Landmark, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, Droplet, Gauge, GitCompareArrows, HelpCircle, Landmark, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -78,5 +78,12 @@ export const TOOLS = [
     ar: 'السطر الأخير',
     en: 'The Last Register',
     sub: { ar: 'انزل على مسلّة نُقشت عليها حكاية مصر، واكتب في قاعدتها سطرك الأخير.', en: 'Descend an obelisk carved with Egypt’s story, and carve your own line at its base.' },
+  },
+  {
+    key: 'grid',
+    icon: Gauge,
+    ar: 'ساعة الذروة',
+    en: 'Peak Hour',
+    sub: { ar: 'أدِر الربط الكهربائي بين مصر والسعودية ليوم كامل، وأبقِ الأضواء مضاءة في البلدين.', en: 'Run the Egypt-Saudi power link for one day, and keep the lights on in both countries.' },
   },
 ];
