@@ -4,6 +4,7 @@ import { BarChart3, BookMarked, Camera, Droplet, GitCompareArrows, HelpCircle, L
 export const TOOLS = [
   {
     key: 'letters',
+    exp: { bg: '#F2EFE8', ink: '#1B1B1B', accent: '#1D3FBB' },
     icon: Mail,
     ar: 'رسائل إلى البيت',
     en: 'Letters Home',
@@ -53,6 +54,7 @@ export const TOOLS = [
   },
   {
     key: 'facts',
+    exp: { bg: '#EDEBE6', ink: '#111111', accent: '#B00500' },
     icon: Newspaper,
     ar: 'مكتب التحقّق',
     en: 'The Fact Desk',
@@ -60,6 +62,7 @@ export const TOOLS = [
   },
   {
     key: 'day',
+    exp: { bg: '#0D3B7A', ink: '#FFFFFF', accent: '#F5C400' },
     icon: SunMoon,
     ar: 'يوم، مرّتين',
     en: 'One Day, Twice',
@@ -67,6 +70,7 @@ export const TOOLS = [
   },
   {
     key: 'drop',
+    exp: { bg: '#D9CBB3', ink: '#2A2118', accent: '#1F5F8B' },
     icon: Droplet,
     ar: 'قطرة واحدة',
     en: 'One Drop',
@@ -74,6 +78,7 @@ export const TOOLS = [
   },
   {
     key: 'obelisk',
+    exp: { bg: '#2B2624', ink: '#F0EDE6', accent: '#C98B7B' },
     icon: Landmark,
     ar: 'السطر الأخير',
     en: 'The Last Register',

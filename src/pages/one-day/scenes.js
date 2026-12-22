@@ -101,8 +101,8 @@ export const HOURS = [
     coda: { ar: 'بيتان على ضفتين، وخط واحد بينهما.', en: 'Two homes on two shores, and one line between them.' },
     before: { ar: 'شبكة كهرباء هنا، وشبكة هناك، والبحر الأحمر بينهما.', en: 'One grid here, one grid there, and the Red Sea between them.' },
     now: {
-      ar: 'ربط كهربائي يصل الشبكتين عبر البحر الأحمر، من بدر شرق القاهرة إلى تبوك والمدينة المنورة.',
-      en: 'A power link joining the two grids across the Red Sea, from Badr east of Cairo to Tabuk and Madinah.',
+      ar: 'ربط كهربائي يُبنى بين الشبكتين، من بدر شرق القاهرة إلى تبوك والمدينة المنورة، بكابل بحري تحت مياه خليج العقبة.',
+      en: 'A power link being built between the two grids, from Badr east of Cairo to Tabuk and Madinah, with a submarine cable beneath the Gulf of Aqaba.',
     },
     figures: (a, t) => ({ now: stat(a, 0, t), extra: stat(a, 1, t) }),
   },

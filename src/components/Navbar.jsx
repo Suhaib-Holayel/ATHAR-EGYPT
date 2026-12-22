@@ -189,20 +189,31 @@ export default function Navbar({ onPillar, hall }) {
               aria-haspopup="true"
               className={`${link(false)} inline-flex items-center gap-1`}
             >
-              {tx('الأدوات', 'Tools')}
+              {tx('التجارب والأدوات', 'Experiences')}
               <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${menu === 'more' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             {menu === 'more' && (
-              <div className={`${sheet} w-80 p-2`}>
-                {TOOLS.map((tool) => (
-                  <button key={tool.key} onClick={() => go(() => openPage(tool.key))} className={item}>
-                    <tool.icon className="mt-0.5 h-5 w-5 shrink-0 text-nile/75" strokeWidth={1.75} aria-hidden="true" />
-                    <span>
-                      <span className="block text-sm font-semibold text-nile">{t(tool)}</span>
-                      <span className="block text-xs leading-relaxed text-nile/65">{t(tool.sub)}</span>
-                    </span>
-                  </button>
-                ))}
+              <div className={`${sheet} grid w-[40rem] grid-cols-[1.4fr_1fr] gap-2 p-2`}>
+                <div>
+                  <p className="px-3 pb-1 pt-2 text-xs font-semibold text-nile/65">{tx('التجارب', 'Experiences')}</p>
+                  {TOOLS.filter((tool) => tool.exp).map((tool) => (
+                    <button key={tool.key} onClick={() => go(() => openPage(tool.key))} className={item}>
+                      <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ background: tool.exp.accent }} aria-hidden="true" />
+                      <span>
+                        <span className="block text-sm font-semibold text-nile">{t(tool)}</span>
+                        <span className="block text-xs leading-relaxed text-nile/65">{t(tool.sub)}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="border-s border-hairline ps-2">
+                  <p className="px-3 pb-1 pt-2 text-xs font-semibold text-nile/65">{tx('أدوات', 'Tools')}</p>
+                  {TOOLS.filter((tool) => !tool.exp).map((tool) => (
+                    <button key={tool.key} onClick={() => go(() => openPage(tool.key))} className={item}>
+                      <tool.icon className="mt-0.5 h-4 w-4 shrink-0 text-nile/65" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="text-sm font-semibold text-nile">{t(tool)}</span>
+                    </button>
+                  ))}
                 <div className="mt-1 border-t border-hairline pt-1">
                   <button onClick={() => go(startTour)} className={item}>
                     <PlayCircle className="mt-0.5 h-5 w-5 shrink-0 text-nile/75" strokeWidth={1.75} aria-hidden="true" />
@@ -212,6 +223,7 @@ export default function Navbar({ onPillar, hall }) {
                     <Info className="mt-0.5 h-5 w-5 shrink-0 text-nile/75" strokeWidth={1.75} aria-hidden="true" />
                     <span className="text-sm font-semibold text-nile">{tx('عن أثر والمنهجية', 'About and methodology')}</span>
                   </button>
+                </div>
                 </div>
               </div>
             )}
