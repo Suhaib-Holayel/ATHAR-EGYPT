@@ -90,5 +90,6 @@ export const TOOLS = [
     ar: 'ساعة الذروة',
     en: 'Peak Hour',
     sub: { ar: 'أدِر الربط الكهربائي بين مصر والسعودية ليوم كامل، وأبقِ الأضواء مضاءة في البلدين.', en: 'Run the Egypt-Saudi power link for one day, and keep the lights on in both countries.' },
+    exp: { bg: '#101010', ink: '#E8E5DC', accent: '#39D98A' },
   },
 ];

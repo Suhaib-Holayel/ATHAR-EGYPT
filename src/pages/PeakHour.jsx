@@ -31,7 +31,7 @@ const CSS = `
 .ph-root ::selection{background:rgba(57,217,138,.35)}
 .ph-scan{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
 .ph-display{font-family:'Handjet','IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:.9;letter-spacing:.01em}
-.ph-mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.ph-mono{font-family:'JetBrains Mono','IBM Plex Sans Arabic',ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .ph-label{font-family:'JetBrains Mono','IBM Plex Sans Arabic',monospace;font-size:.75rem;font-weight:600;color:var(--ph-dim)}
 .ph-root[dir=ltr] .ph-label{text-transform:uppercase;letter-spacing:.12em}
 .ph-root[dir=rtl] .ph-label{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.8125rem}
