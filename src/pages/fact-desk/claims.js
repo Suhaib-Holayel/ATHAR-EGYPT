@@ -3,6 +3,8 @@
 // that figure on purpose (a year moved, or a quantity multiplied or halved); the desk says so on its
 // label and the reveal shows the real figure next to it.
 
+import { fitNoun } from '../../ar-count.js';
+
 const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
 const SCALES = [1, 1e3, 1e6, 1e9];
 
@@ -74,7 +76,8 @@ export function alter(real, rng = Math.random) {
     const en = format(p.en.value * factor, p.en.raw);
     const same = Math.abs(Number(ar.replace(/,/g, '')) * scale - Number(en.replace(/,/g, ''))) < 1e-6 * Math.abs(p.en.value) * 10;
     if (same && ar !== p.ar.raw && en !== p.en.raw) {
-      return { ar: swap(real.ar, p.ar, ar), en: swap(real.en, p.en, en) };
+      // The counted Arabic word follows the new number: "3 سنوات" times 10 is "30 سنة".
+      return { ar: fitNoun(swap(real.ar, p.ar, ar), p.ar.at, ar), en: swap(real.en, p.en, en) };
     }
   }
   return null;

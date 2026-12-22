@@ -2,10 +2,22 @@
 import assert from 'node:assert/strict';
 import { ACHIEVEMENTS } from '../../data/achievements.js';
 import { alter, buildRound, makeClaim, sourcesOf } from './claims.js';
+import { fitNoun } from '../../ar-count.js';
 
 const pair = (v) => (v && typeof v === 'object' ? v : { ar: String(v), en: String(v) });
 const words = (s) => s.replace(/\d[\d,]*(?:\.\d+)?/g, '#');
 const nums = (s) => (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => Number(n.replace(/,/g, '')));
+
+// The real Arabic figure with the shown number put in, and its counted word fitted to that number.
+const NUM = /\d[\d,]*(?:\.\d+)?/g;
+function agreed(real, shown) {
+  const a = [...real.matchAll(NUM)];
+  const b = [...shown.matchAll(NUM)];
+  const k = a.findIndex((m, i) => m[0] !== b[i]?.[0]);
+  if (k < 0) return real;
+  const at = a[k].index;
+  return fitNoun(real.slice(0, at) + b[k][0] + real.slice(at + a[k][0].length), at, b[k][0]);
+}
 
 const pool = ACHIEVEMENTS.filter((item) => sourcesOf(item).length);
 assert.ok(pool.length >= 8, `only ${pool.length} projects can make claims`);
@@ -35,7 +47,9 @@ function checkAltered(id, realPair, shownPair) {
     const real = realPair[lang];
     const shown = shownPair[lang];
     assert.notEqual(shown, real, `${id} ${lang}: altered claim equals the real figure`);
-    assert.equal(words(shown), words(real), `${id} ${lang}: wording changed, not only a number`);
+    // Arabic may also change the counted word after the number, to agree with it ("3 سنوات" to "30 سنة").
+    const expected = lang === 'ar' ? agreed(real, shown) : real;
+    assert.equal(words(shown), words(expected), `${id} ${lang}: wording changed, not only a number`);
     const changed = nums(shown).filter((n, i) => n !== nums(real)[i]);
     assert.equal(changed.length, 1, `${id} ${lang}: exactly one number must change (${real} -> ${shown})`);
   }

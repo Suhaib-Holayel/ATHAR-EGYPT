@@ -2,11 +2,17 @@
 // achievements.js at runtime and never typed here. A side with no figure in the data is told
 // in words only, and those words carry no numbers.
 
-// "$900 to $40" or "900 إلى 40 دولاراً" -> ['$900', '$40'] / ['900', '40 دولاراً'].
+import { fitNoun, unitAfter } from '../../ar-count.js';
+
+// "$900 to $40" or "900 إلى 40 دولاراً" -> ['$900', '$40'] / ['900 دولار', '40 دولاراً'].
+// A bare first number borrows the second one's counted word, in the form its own number needs.
 export function splitPair(value) {
   if (typeof value !== 'string') return null;
   const parts = value.split(/\s+(?:to|إلى)\s+/);
-  return parts.length === 2 && parts[0] && parts[1] ? parts : null;
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  const unit = /^[\d,]+(?:\.\d+)?$/.test(parts[0].trim()) ? unitAfter(parts[1]) : null;
+  if (unit) parts[0] = fitNoun(`${parts[0].trim()} ${unit}`, 0, parts[0].trim());
+  return parts;
 }
 
 const stat = (a, i, t) => (a.stats[i] ? { value: t(a.stats[i].value), label: t(a.stats[i].label) } : null);
