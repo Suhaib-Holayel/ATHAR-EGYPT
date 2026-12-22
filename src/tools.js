@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Stamp } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, Droplet, GitCompareArrows, HelpCircle, Stamp } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -43,5 +43,12 @@ export const TOOLS = [
     ar: 'سجل المصادر',
     en: 'Source register',
     sub: { ar: 'قائمة بكل مصدر رسمي يستند إليه المعرض، قابلة للنسخ والطباعة.', en: 'A list of every official source behind the gallery, ready to copy or print.' },
+  },
+  {
+    key: 'drop',
+    icon: Droplet,
+    ar: 'قطرة واحدة',
+    en: 'One Drop',
+    sub: { ar: 'تتبّع قطرة من النيل حتى البحر، وقرّر بنفسك كم مرة تُستخدم.', en: 'Follow a drop from the Nile to the sea, and decide how many times it is used.' },
   },
 ];
