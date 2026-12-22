@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, GitCompareArrows, HelpCircle, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, Droplet, GitCompareArrows, HelpCircle, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -64,5 +64,12 @@ export const TOOLS = [
     ar: 'يوم، مرّتين',
     en: 'One Day, Twice',
     sub: { ar: 'يوم عائلة مصرية مرّتين: كما كان وكما صار. اسحب الخط لترى ما تغيّر.', en: 'One Egyptian family’s day, told twice: as it was and as it is. Drag the line to see what changed.' },
+  },
+  {
+    key: 'drop',
+    icon: Droplet,
+    ar: 'قطرة واحدة',
+    en: 'One Drop',
+    sub: { ar: 'تتبّع قطرة من النيل حتى البحر، وقرّر بنفسك كم مرة تُستخدم.', en: 'Follow a drop from the Nile to the sea, and decide how many times it is used.' },
   },
 ];
