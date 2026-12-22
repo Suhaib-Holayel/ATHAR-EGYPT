@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, Camera, Droplet, GitCompareArrows, HelpCircle, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
+import { BarChart3, BookMarked, Camera, Droplet, GitCompareArrows, HelpCircle, Landmark, Mail, Newspaper, Stamp, SunMoon } from 'lucide-react';
 
 // The tool pages, listed once and reused by the navbar, the command palette, the home section and the footer.
 export const TOOLS = [
@@ -71,5 +71,12 @@ export const TOOLS = [
     ar: 'قطرة واحدة',
     en: 'One Drop',
     sub: { ar: 'تتبّع قطرة من النيل حتى البحر، وقرّر بنفسك كم مرة تُستخدم.', en: 'Follow a drop from the Nile to the sea, and decide how many times it is used.' },
+  },
+  {
+    key: 'obelisk',
+    icon: Landmark,
+    ar: 'السطر الأخير',
+    en: 'The Last Register',
+    sub: { ar: 'انزل على مسلّة نُقشت عليها حكاية مصر، واكتب في قاعدتها سطرك الأخير.', en: 'Descend an obelisk carved with Egypt’s story, and carve your own line at its base.' },
   },
 ];
